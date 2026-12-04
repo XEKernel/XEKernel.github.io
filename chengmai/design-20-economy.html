@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 · 经济循环与产业结构 — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" class="on" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 系统设计</div><h1 id="20-经济循环与产业结构">20 · 经济循环与产业结构</h1>
+<blockquote><strong>性质：横切篇，不是第 9 个系统。</strong> 经济不是新系统，而是 <code>04-population</code> / <code>05-employment</code> /<br><code>06-finance-land</code> 三个系统共同遵守的<strong>守恒约束与口径定义</strong>。D4「<code>ls scripts/sim/</code> = 8」不变。<br><strong>权威归属</strong>：资金守恒式（§二）、三次产业口径（§三）、企业实体字段（§四）以本篇为准；<br>岗位与升级条件以 <code>05</code> 为准；政府收支与债务以 <code>06</code> 为准；居民构成与迁移以 <code>04</code> 为准。</blockquote>
+<hr>
+<h2 id="一-为什么需要这一篇">一、为什么需要这一篇</h2>
+<p>三个系统各自都写了收支，但<strong>没有一处写出"钱在三个部门之间怎么转"</strong>：</p>
+<div class="tw"><table><thead><tr><th>已有</th><th>位置</th><th>缺什么</th></tr></thead><tbody><tr><td>政府收入与支出清单</td><td><code>06</code> §四</td><td>只有政府侧，没有居民与企业的进出</td></tr><tr><td>岗位、产出、升级条件</td><td><code>05</code> §二 / §4.5</td><td>有产出，没有「产出卖给谁」</td></tr><tr><td>家庭收入字段、人均消费支出</td><td><code>04</code> §五</td><td>字段在，<strong>口径未定</strong>（<code>04</code> §285 待定项）</td></tr><tr><td>面板「三次产业占比」</td><td><code>config/ui/panels.json</code></td><td>⚠ <strong>UI 已声明要显示，全仓没有定义怎么算</strong></td></tr></tbody></table></div>
+<p>最后一行是本篇最硬的缺口：<strong>面板要显示一个没人定义过的数</strong>。这类缺口必须在 B4 之前补掉， 否则实现时会各自发明一个算法，然后三个面板互相矛盾。</p>
+<hr>
+<h2 id="二-三个部门与资金闭环">二、三个部门与资金闭环</h2>
+<h3 id="2-1-部门划分">2.1 部门划分</h3>
+<div class="tw"><table><thead><tr><th>部门</th><th>对应数据</th><th>收入来源</th><th>支出方向</th></tr></thead><tbody><tr><td><strong>居民</strong></td><td><code>household</code>（≤357 万）</td><td>工资、汇款、经营收入</td><td>消费、租金/房贷、通勤、储蓄</td></tr><tr><td><strong>企业</strong></td><td><code>industry</code> + <code>job_slot</code>（≤5 万 / ≤30 万）</td><td>销售（本地消费 + 出口 + 政府采购）</td><td>工资、中间投入（建材/能源）、租金、税</td></tr><tr><td><strong>政府</strong></td><td><code>06</code> 的 treasury</td><td>税、土地出让金、转移支付、债</td><td>建设、维护、公共服务、补贴、债务月供</td></tr></tbody></table></div>
+<h3 id="2-2-每月一次的资金流-月边界结算">2.2 每月一次的资金流（月边界结算）</h3>
+<p>与 R30「月边界」一致：<strong>所有资金流在月初一次性结算</strong>，不逐日累计。 理由：逐日结算会让 100 万人口 × 30 天的乘法变成 3000 万次浮点运算，而结果差异不可见。</p>
+<div class="tw"><table><thead><tr><th>#</th><th>流向</th><th>公式（简）</th><th>结算方</th></tr></thead><tbody><tr><td>1</td><td>企业 → 居民</td><td><code>wage_bill = Σ(job_slot.filled × wage_by_skill)</code></td><td><code>05</code> 写，<code>04</code> 读</td></tr><tr><td>2</td><td>居民 → 企业</td><td><code>consumption = Σ(household.income × mpc(income_tier))</code></td><td><code>04</code> 写，<code>05</code> 读</td></tr><tr><td>3</td><td>居民 → 政府</td><td>房产税、契税、个人所得税（简化为消费/持有环节）</td><td><code>04</code> 写，<code>06</code> 读</td></tr><tr><td>4</td><td>企业 → 政府</td><td>增值税 = <code>output × vat_rate</code>；资源税</td><td><code>05</code> 写，<code>06</code> 读</td></tr><tr><td>5</td><td>政府 → 企业</td><td>建设合同（道路/市政投资）、招商补贴、政府采购</td><td><code>06</code> 写，<code>05</code> 读</td></tr><tr><td>6</td><td>政府 → 居民</td><td>转移支付（低保/保障房）、公共服务工资</td><td><code>06</code> 写，<code>04</code> 读</td></tr><tr><td>7</td><td>居民 → 外部</td><td>进口消费品（简化为固定比例泄漏）</td><td><code>04</code></td></tr><tr><td>8</td><td>外部 → 企业</td><td>出口订单（<code>export_demand</code>，见 §七）</td><td>外生</td></tr></tbody></table></div>
+<h3 id="2-3-三条守恒式-必须能断言">2.3 三条守恒式（必须能断言）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>守恒</th><th>说明</th></tr></thead><tbody><tr><td><strong>EC-1</strong></td><td><code>Σ居民收入 = Σ企业工资支出 + Σ政府转移支付 + Σ汇款</code></td><td>居民不会凭空多出钱</td></tr><tr><td><strong>EC-2</strong></td><td><code>Σ企业营收 = 本地消费 + 出口 + 政府采购</code></td><td>产出必须有买家，否则库存积压（见 §五 倒闭）</td></tr><tr><td><strong>EC-3</strong></td><td><code>Δtreasury = 收入 − 支出 − 债务月供</code></td><td>与 <code>06</code> §四 完全一致，不另立账</td></tr></tbody></table></div>
+<p>⚠ <strong>不允许"为了平衡而悄悄补差"</strong>。如果 EC-1 对不上，说明某个流向漏了或被重复计—— 这是<strong>实现 bug 的早期信号</strong>，不能用一个 <code>+ diff</code> 掩盖。B4 的验收里要有一条断言专门查它。</p>
+<h3 id="2-4-外部-是第四个边界-不是第四个部门">2.4 「外部」是第四个边界，不是第四个部门</h3>
+<p>转移支付（F85）、进口、出口、外出务工汇款都不在城市内部循环里。 它们统一进一个 <code>external</code> 账户：<strong>只作为边界条件，不模拟对方的决策</strong>。</p>
+<p>理由：模拟"省里怎么给钱""国际市场怎么变"没有意义——那些应该由 config 曲线（§八）给出。</p>
+<hr>
+<h2 id="三-三次产业-补上-industry_mix">三、三次产业：补上 industry_mix</h2>
+<h3 id="3-1-口径-先说清用哪个数">3.1 口径（先说清用哪个数）</h3>
+<div class="tw"><table><thead><tr><th>口径</th><th>用途</th><th>可行性</th></tr></thead><tbody><tr><td><strong>增加值</strong>（GDP 口径，与现实统计一致）</td><td><strong>面板显示</strong></td><td>需要中间投入系数，可算</td></tr><tr><td>就业人数</td><td>诊断与内部核对</td><td>直接可读，零成本</td></tr></tbody></table></div>
+<p><strong>结论：面板显示增加值占比，诊断面板并列显示就业占比。</strong> 不在 UI 上混用——两个数口径不同，混着看必然让人以为算错了。</p>
+<h3 id="3-2-门类映射-gb-t-4754-三大产业划分">3.2 门类映射（GB/T 4754 三大产业划分）</h3>
+<div class="tw"><table><thead><tr><th>产业</th><th>含哪些</th><th>本篇对应的子类</th></tr></thead><tbody><tr><td><strong>第一产业</strong></td><td>农、林、牧、渔</td><td><code>A</code> 农业用地上的经营单位</td></tr><tr><td><strong>第二产业</strong></td><td>采矿、制造、电力热力燃气及水生产供应、<strong>建筑</strong></td><td><code>M0</code> <code>M1</code> <code>M1b</code> <code>M2</code> <code>M3</code> <code>M3h</code> + 建筑业（建设活动本身）</td></tr><tr><td><strong>第三产业</strong></td><td>其余全部</td><td><code>M4</code> 物流仓储、<code>B</code> 商业办公、<code>A</code> 公共服务、交通、金融、房地产等</td></tr></tbody></table></div>
+<p>⚠ <strong>两个容易错的点</strong>：</p>
+<ol><li><strong><code>M0</code> 采矿属第二产业</strong>，不属第一产业。虽然它"从地里挖东西"，但国标把它归在采矿业（B 门类），</li></ol>
+<p>   属第二产业。做成第一产业会让资源型城市的产业结构数字明显失真。</p>
+<ol><li><strong><code>M4</code> 物流仓储属第三产业</strong>（交通运输、仓储和邮政业），不是工业。</li></ol>
+<p>   把物流算进工业，会让"工业占比"虚高。</p>
+<p>置信度：<strong>【条文引用】</strong>（GB/T 4754 的三大产业划分，未核纸质原文；映射关系是标准做法，可直接用）。</p>
+<h3 id="3-3-增加值怎么算">3.3 增加值怎么算</h3>
+<pre class="code" data-lang="text"><code>value_added(sector) = Σ over establishments:
+    output × (1 − intermediate_ratio[subtype])</code></pre>
+<p><code>intermediate_ratio</code> 按门类给（中间投入 / 总产出）。这是产业经济学里的常用近似， 但<strong>具体系数必须有出处或标【推测】</strong>——<code>config/sim/economy.json</code> 里每个值都要带 <code>_src</code> 字段。</p>
+<p>初版给一个数量级参考（<strong>全部标【推测】，未核对，不得直接进平衡调参</strong>）：</p>
+<div class="tw"><table><thead><tr><th>门类</th><th>中间投入比（推测）</th><th>说明</th></tr></thead><tbody><tr><td><code>M0</code> 采矿</td><td>0.45–0.55</td><td>能耗与耗材高</td></tr><tr><td><code>M1</code> 建材</td><td>0.60–0.70</td><td>原料占比高</td></tr><tr><td><code>M1b</code> 化工</td><td>0.65–0.75</td><td>原料 + 能耗</td></tr><tr><td><code>M2</code> 消费品</td><td>0.55–0.65</td><td>—</td></tr><tr><td><code>M3</code> 装备</td><td>0.55–0.65</td><td>—</td></tr><tr><td><code>M3h</code> 高新</td><td>0.40–0.50</td><td>附加值高</td></tr><tr><td><code>M4</code> 物流</td><td>0.50–0.60</td><td>燃油/人力</td></tr><tr><td><code>B</code> 商业办公</td><td>0.35–0.45</td><td>附加值最高</td></tr><tr><td><code>A</code> 公共服务</td><td>—</td><td>不计增加值（政府供给，按成本计）</td></tr></tbody></table></div>
+<p>⚠ <strong><code>A</code> 公共服务不计入三次产业占比的分母</strong>，否则学校医院多的城市会被算成"服务业发达"， 而那是因为它人口多、不是因为它服务输出强。<strong>这是口径选择，要写在面板的 tooltip 里</strong>。</p>
+<hr>
+<h2 id="四-企业实体-industry-扩展-不新建表">四、企业实体：industry 扩展，不新建表</h2>
+<h3 id="4-1-现状与问题">4.1 现状与问题</h3>
+<p><code>05</code> §5.1 的 <code>industry</code> 表是<strong>按 parcel 聚合</strong>的（<code>parcel_id</code> + <code>subtype</code> + <code>output</code>）。 这对"产出/税收"够用，但<strong>不够"点开一栋厂房看到里面有什么"</strong>（见 <code>21-inspect</code> §四）。</p>
+<p>三种做法对比：</p>
+<div class="tw"><table><thead><tr><th>方案</th><th>实体量</th><th>问题</th></tr></thead><tbody><tr><td>A 逐企业（firm，含集团/连锁）</td><td>数十万</td><td>集团与场所两层，存档爆炸，且集团决策无法模拟</td></tr><tr><td><strong>B 逐场所（establishment）</strong></td><td>≤5 万（= 现表规模）</td><td><strong>推荐</strong>：一个 parcel 上一个经营单位</td></tr><tr><td>C 只留聚合</td><td>5 万</td><td>点开只能看到"这里有 12 家厂"，看不出是什么</td></tr></tbody></table></div>
+<p><strong>选 B</strong>：<code>industry</code> 表本身就是 establishment 级别的（一个工业 parcel 通常一个厂区）， <strong>扩展字段即可，不新建表、不新增实体类型</strong>。</p>
+<h3 id="4-2-扩展字段-industry-表">4.2 扩展字段（industry 表）</h3>
+<div class="tw"><table><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>sector</code></td><td><code>u8</code></td><td>三次产业归属（1/2/3），<strong>由 <code>subtype</code> 推导，可不存</strong></td></tr><tr><td><code>employees</code></td><td><code>u32</code></td><td>实际在岗（与该地块 <code>job_slot.filled</code> 之和一致，作为校验）</td></tr><tr><td><code>revenue</code></td><td><code>u32</code></td><td>月营业额（百元）</td></tr><tr><td><code>firm_name_id</code></td><td><code>u32</code></td><td>可选，指向 <code>18-signage</code> 的招牌文字库（0 = 无）</td></tr><tr><td><code>chain_id</code></td><td><code>u16</code></td><td>连锁/集团标签（0 = 独立），<strong>只作显示，不参与模拟</strong></td></tr><tr><td><code>months_loss</code></td><td><code>u8</code></td><td>连续亏损月数（用于 §五 倒闭）</td></tr></tbody></table></div>
+<p>⚠ <strong><code>chain_id</code> 不做模拟</strong>：连锁集团在现实里有跨城调度能力，那需要"城市外部"的模型。 这里只用来让三栋"工商银行"长得一样、招牌一致（<code>15</code> 篇 C 类规则），不参与经营决策。 <strong>这是明确的简化，不是遗漏。</strong></p>
+<h3 id="4-3-存档影响">4.3 存档影响</h3>
+<p><code>industry</code> 表 +5 字段（<code>sector</code> 可推导，不存）⇒ 每条 +14 B，5 万条 = +0.7 MB。 <strong>影响可忽略，但格式变了 ⇒ <code>FORMAT_VERSION</code> +1</strong>，必须写迁移（新字段给默认值）。 按 <code>INDEX.md</code> §五，属<strong>高危改动</strong>，动手前需回 <code>decisions.md</code> 确认。</p>
+<hr>
+<h2 id="五-消费-营业额与倒闭-内需如何闭环">五、消费、营业额与倒闭（内需如何闭环）</h2>
+<h3 id="5-1-居民消费">5.1 居民消费</h3>
+<pre class="code" data-lang="text"><code>consumption(household) = income × mpc(income_tier) − 固定支出（租金/通勤）</code></pre>
+<p><code>mpc</code>（边际消费倾向）随收入递减：低收入 0.85、中 0.70、高 0.55（【推测】）。 省钱的那部分进储蓄，<strong>储蓄不产生任何效果</strong>（不建模银行信贷，见 §九 待定）。</p>
+<h3 id="5-2-商业营业额从哪来">5.2 商业营业额从哪来</h3>
+<p>商业（<code>B</code>）的收入 = <strong>周边人口的消费</strong>，不是凭空生成：</p>
+<pre class="code" data-lang="text"><code>revenue(shop) = Σ over 可达人口:
+    population × per_capita_consumption × access_decay(distance) / 竞争店数</code></pre>
+<p>三项都要有：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>作用</th><th>缺了会怎样</th></tr></thead><tbody><tr><td><code>access_decay</code></td><td>距离衰减（步行 500 m 内为主）</td><td>商业会在全城平均分配，没有"商圈"</td></tr><tr><td><code>/ 竞争店数</code></td><td>同片区同类店分摊</td><td>一家店能吃掉全城消费</td></tr><tr><td><code>per_capita_consumption</code> 分层</td><td>富人区消费高</td><td>商业区不挑地段</td></tr></tbody></table></div>
+<p><strong>这解释了"商业为什么衰败"</strong>：人口外迁 → 可达人口减少 → 营业额掉 → <code>months_loss</code> 累计 → 倒闭 → 地块空置 → 地价跌 → 吸引新用途。<strong>闭环，不需要额外写"衰败机制"。</strong></p>
+<h3 id="5-3-倒闭与空置">5.3 倒闭与空置</h3>
+<div class="tw"><table><thead><tr><th>状态</th><th>触发</th><th>后果</th></tr></thead><tbody><tr><td>亏损 <code>months_loss 1–5</code></td><td>营业额 &lt; 成本</td><td>降薪/裁员（<code>job_slot.filled</code> 下降）</td></tr><tr><td><strong>濒临 <code>6–11</code></strong></td><td>连续亏损</td><td>招牌变暗、招租贴纸（表现层）</td></tr><tr><td><strong>倒闭 <code>12</code></strong></td><td>连续 12 个月亏损</td><td>企业退出，<code>job_slot</code> 清零，地块转空置</td></tr><tr><td>空置 <code>&amp;gt; 18 月</code></td><td>无人接手</td><td>地价下跌，用途可被 <code>zoning</code> 重判</td></tr></tbody></table></div>
+<p>⚠ <strong>不给"一键救助"按钮</strong>。救助只能通过已有的工具（补贴、改善交通、降低税负）， 否则玩家会退化成一出现问题就点按钮。</p>
+<hr>
+<h2 id="六-产业集聚-空间维度的规模效应">六、产业集聚：空间维度的规模效应</h2>
+<p><code>05</code> §4.5.2 的第 4 条升级条件写了"产业链配套"，但没写<strong>空间集聚本身带来什么</strong>。 而这是"为什么产业会成片、为什么开发区有效"的根本机制。</p>
+<h3 id="6-1-两种集聚-机制不同">6.1 两种集聚，机制不同</h3>
+<div class="tw"><table><thead><tr><th>类型</th><th>机制</th><th>量化（1 km tile 内）</th></tr></thead><tbody><tr><td><strong>同类集聚</strong>（localization）</td><td>共享劳动力池、中间品供应商、技术外溢</td><td><code>bonus ∝ log(1 + 同类岗位密度)</code></td></tr><tr><td><strong>上下游集聚</strong>（linkage）</td><td>运输成本下降</td><td><code>bonus ∝ 1/(1 + 上下游平均距离/2km)</code></td></tr></tbody></table></div>
+<p>⚠ <strong>对数而不是线性</strong>：集聚效益递减。线性会让一个超大园区强到其他地块无法竞争。</p>
+<h3 id="6-2-集聚的负反馈-这一条决定城市形态">6.2 集聚的负反馈（这一条决定城市形态）</h3>
+<p>集聚同时推高三件事：<strong>地价、拥堵、污染</strong>。三者都进 <code>05</code> §4.5.2 的第 5 条（租金可承受） 与 <code>07</code> 的环境指标 ⇒ <strong>企业外迁压力</strong>。</p>
+<p>这就是"腾笼换鸟"和"开发区在外围、老厂在城中"的机制来源，<strong>不需要额外写迁移规则</strong>： 条件不满足时 <code>05</code> 的升级逻辑已经会让企业搬走。</p>
+<h3 id="6-3-性能约束">6.3 性能约束</h3>
+<p><strong>只在月结算时按 1 km tile 聚合一次</strong>，不按企业两两计算。 5 万企业两两 = 12 亿对，不可行；按 2500 个 tile 聚合 = 2500 次，可忽略。 <strong>取舍已登记 <code>19-tradeoffs</code> A16</strong>（简化路径），不在本篇重复论证。</p>
+<hr>
+<h2 id="七-货运与对外经济">七、货运与对外经济</h2>
+<h3 id="7-1-货运不做逐车-沿用-08-的原则">7.1 货运不做逐车（沿用 08 的原则）</h3>
+<p><code>08</code> 定的是人的出行用 OD 聚合。货运同理：</p>
+<pre class="code" data-lang="text"><code>freight_od(tile_a → tile_b) = Σ 企业产出 × 单位货运量[sector] × 目的权重</code></pre>
+<p><strong>不生成逐辆货车</strong>，只生成<strong>路段货运流量</strong>，用于： ① 道路磨损与维护成本（<code>06</code> §四 的维护项）② 货车专用道/禁行的影响 ③ 港口铁路的分流</p>
+<p>⚠ 表现层可以有零星货车（<code>15</code> 篇的 <code>veh_truck</code>），但那是<strong>视觉采样</strong>，不承载数值。 这与 <code>11-scale</code>「代表性 agent」是同一条原则；取舍登记见 <code>19-tradeoffs</code> A18。</p>
+<h3 id="7-2-外贸节点">7.2 外贸节点</h3>
+<div class="tw"><table><thead><tr><th>节点</th><th>作用</th><th>对经济的影响</th></tr></thead><tbody><tr><td>港口（<code>port_container</code> 等）</td><td>降低进出口成本</td><td>提升 <code>export_share</code></td></tr><tr><td>铁路货运站（<code>rail_freight</code>）</td><td>陆路大宗</td><td>服务内陆型产业（煤化工、钢铁）</td></tr><tr><td>机场货运（<code>air_cargo</code>）</td><td>高价值小体积</td><td>只对 <code>M3h</code> 有效（芯片、医药）</td></tr></tbody></table></div>
+<p><strong>机制</strong>：<code>export_share = base + f(节点容量利用率, 到节点距离)</code>。 没有节点的城市只能做本地市场，产业上限被卡住——<strong>这是"沿海 vs 内陆"差异的可玩化</strong>。</p>
+<h3 id="7-3-出口需求是外生的">7.3 出口需求是外生的</h3>
+<p><code>export_demand</code> 由 config 曲线给出（§八），玩家<strong>不能直接控制</strong>，只能通过基建提高"抢到的份额"。 理由：让玩家能控制外需，等于让玩家控制天气。</p>
+<hr>
+<h2 id="八-外部变量-三个旋钮-不做经济周期">八、外部变量：三个旋钮，不做经济周期</h2>
+<div class="tw"><table><thead><tr><th>变量</th><th>影响</th><th>变化方式</th></tr></thead><tbody><tr><td><code>external_demand</code>（外部需求指数）</td><td>出口订单量</td><td>分段曲线，±30% 波动</td></tr><tr><td><code>commodity_price</code>（大宗商品价格）</td><td>原料成本（<code>05</code> 进口价）</td><td>慢变，±40%</td></tr><tr><td><code>interest_rate</code>（利率）</td><td>债务月供（<code>06</code> §五）</td><td>慢变，3%–7%</td></tr></tbody></table></div>
+<p>⚠ <strong>不做完整经济周期</strong>（基钦/朱格拉周期那类）。理由：周期需要"预期"和"投资决策"， 而我们的企业不做前瞻决策（<code>05</code> 是条件驱动）。<strong>做半套周期只会得到随机噪音，不是经济。</strong></p>
+<p>三个变量足够制造"这座城市也会遇到逆风"，而且是可解释的（面板能显示"外需下降 20%"）。</p>
+<hr>
+<h2 id="九-数据契约">九、数据契约</h2>
+<h3 id="9-1-新增-修改">9.1 新增/修改</h3>
+<div class="tw"><table><thead><tr><th>结构</th><th>变更</th><th>上限</th></tr></thead><tbody><tr><td><code>industry</code></td><td><strong>+5 字段</strong>（<code>employees</code> <code>revenue</code> <code>firm_name_id</code> <code>chain_id</code> <code>months_loss</code>）</td><td>≤5 万</td></tr><tr><td><code>economy_snapshot</code></td><td><strong>新建，只读快照</strong>，月结算产物</td><td>1 条 + 2500 tile 的集聚加成</td></tr><tr><td><code>external</code></td><td>4 个标量（需求指数/商品价/利率/进口泄漏率）</td><td>4</td></tr></tbody></table></div>
+<p><code>economy_snapshot</code> 是<strong>派生数据，不进存档</strong>（可由其他表重算）——与「派生日历不入存档」同理。 但 ⚠ <strong><code>industry.months_loss</code> 必须进存档</strong>：它是历史累积，不可重算。</p>
+<h3 id="9-2-bus-key">9.2 bus key</h3>
+<div class="tw"><table><thead><tr><th>key</th><th>方向</th><th>内容</th><th>谁读</th></tr></thead><tbody><tr><td><code>economy.gdp_by_sector</code></td><td>写</td><td>三次产业增加值（三个数）</td><td><code>06</code> 面板、评级</td></tr><tr><td><code>economy.industry_mix</code></td><td>写</td><td>三次产业占比（三个百分比）</td><td><strong><code>employment</code> 面板的 <code>industry_mix</code> 行</strong></td></tr><tr><td><code>economy.consumption_total</code></td><td>写</td><td>月消费总额</td><td><code>05</code> 商业需求</td></tr><tr><td><code>economy.cluster_bonus</code></td><td>写</td><td>按 tile 的集聚加成（0.8–1.3）</td><td><code>05</code> 升级判定</td></tr><tr><td><code>economy.export_share</code></td><td>写</td><td>出口份额（0–1）</td><td><code>05</code> 产出</td></tr><tr><td><code>economy.bankrupt_count</code></td><td>写</td><td>本月倒闭数</td><td><code>13</code> 里程碑、HUD 提示</td></tr></tbody></table></div>
+<p>⚠ <strong><code>economy.industry_mix</code> 是 UI 依赖的唯一来源</strong>：<code>employment</code> 面板的那一行只能读它， <strong>不许面板自己从 <code>industry</code> 表重算</strong>（否则口径会分叉，正是 <code>INDEX.md</code> §三 要防的）。</p>
+<h3 id="9-3-config-config-sim-economy-json">9.3 config（config/sim/economy.json）</h3>
+<pre class="code" data-lang="json"><code>{
+  "_note": "所有系数必须带 _src；无出处的一律标【推测】，未核对不得进平衡调参",
+  "intermediate_ratio": { "M0": 0.50, "M1": 0.65, "M1b": 0.70, "M2": 0.60,
+                          "M3": 0.60, "M3h": 0.45, "M4": 0.55, "B": 0.40 },
+  "mpc": { "low": 0.85, "mid": 0.70, "high": 0.55 },
+  "cluster": { "localization_k": 0.12, "linkage_k": 0.18, "decay_km": 2.0 },
+  "bankrupt_months": 12,
+  "vacant_months_to_rezone": 18,
+  "external": { "demand_curve": "default", "commodity": "default", "rate": [0.03, 0.07] }
+}</code></pre>
+<hr>
+<h2 id="十-验收点">十、验收点</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>断言</th><th>怎么验</th></tr></thead><tbody><tr><td><strong>EC-1</strong></td><td><code>Σ居民收入 − Σ(工资+转移+汇款)</code> 的绝对值 &lt; 0.1%</td><td>月结算后断言</td></tr><tr><td><strong>EC-2</strong></td><td><code>Σ企业营收 − (消费+出口+采购)</code> &lt; 0.1%</td><td>同上</td></tr><tr><td><strong>EC-3</strong></td><td>三次产业占比三项之和 = 100% ± 0.5%，且<strong>与就业口径并列显示时不互相矛盾</strong></td><td>面板 + 断言</td></tr><tr><td><strong>EC-4</strong></td><td><code>M0</code> 计入第二产业、<code>M4</code> 计入第三产业</td><td>单测（易错点）</td></tr><tr><td><strong>EC-5</strong></td><td>商业营业额随可达人口下降 50% 时，营业额下降幅度在 40–60% 之间（非线性可接受，方向必须对）</td><td>构造场景</td></tr><tr><td><strong>EC-6</strong></td><td>连续亏损 12 个月的企业确实退出，且 <code>job_slot</code> 同步清零</td><td>长跑 24 月</td></tr><tr><td><strong>EC-7</strong></td><td>集聚加成落在 <code>[0.8, 1.3]</code> 区间内，且同类密度翻倍时加成涨幅 &lt; 50%（递减）</td><td>断言</td></tr><tr><td><strong>EC-8</strong></td><td><code>FORMAT_VERSION</code> 迁移后旧档的 <code>industry</code> 新字段有合理默认（<code>months_loss=0</code>）</td><td>迁移回归（<code>bench/check_save_compat.py</code>）</td></tr></tbody></table></div>
+<hr>
+<h2 id="十一-待定-需开发者拍板">十一、待定（需开发者拍板）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>待定</th><th>卡在哪</th><th>建议</th></tr></thead><tbody><tr><td>1</td><td><code>04</code> §285 的"家庭收入主次"（工资 vs 汇款）</td><td>影响 EC-1 的构成</td><td><strong>以工资为主，汇款为补</strong>（外出务工是少数现象，且已建模为 <code>remittance</code>）</td></tr><tr><td>2</td><td>是否建模银行信贷（储蓄→贷款→投资）</td><td>加了就是第 4 个部门</td><td><strong>不做</strong>。政府债务（<code>06</code> §五）已提供"借钱搞基建"的玩法，居民储蓄建模收益远低于复杂度</td></tr><tr><td>3</td><td>中间投入系数是否要核对</td><td>影响增加值绝对值</td><td>先标【推测】跑通，平衡期再核（<strong>不影响口径正确性</strong>）</td></tr><tr><td>4</td><td>是否做"产业转移"（东部产业西迁的城际机制）</td><td>需要城市外部模型</td><td><strong>不做</strong>。城市是孤立的，外需波动（§八）已提供外部性</td></tr><tr><td>5</td><td><code>chain_id</code> 连锁是否影响采购成本</td><td>会影响 C 类建筑的意义</td><td><strong>不影响</strong>。连锁只做视觉一致性（<code>15</code> C 类规则），不做议价能力</td></tr></tbody></table></div>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-11-26</strong>：新建。起因：<code>industry_mix</code> 在 <code>config/ui/panels.json</code> 已被声明要显示，</li></ul>
+<p>  但全仓无定义；三个系统各自有收支却无资金闭环。本篇补：三部门资金流与三条守恒式、   三次产业口径（含 <code>M0</code>/<code>M4</code> 两个易错点）、<code>industry</code> 表扩展为企业场所、   消费→营业额→倒闭闭环、空间集聚、货运与外贸、三个外生变量；验收 EC-1~EC-8。</p><div class="pager"><a href="design-13-player-loop.html">← 13 · 玩家循环与游戏逻辑：怎么转起来</a><a href="design-21-inspect.html">21 · 对象详情与问题定位 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-为什么需要这一篇">一、为什么需要这一篇</a><a class="l2" href="#二-三个部门与资金闭环">二、三个部门与资金闭环</a><a class="l3" href="#2-1-部门划分">2.1 部门划分</a><a class="l3" href="#2-2-每月一次的资金流-月边界结算">2.2 每月一次的资金流（月边界结算）</a><a class="l3" href="#2-3-三条守恒式-必须能断言">2.3 三条守恒式（必须能断言）</a><a class="l3" href="#2-4-外部-是第四个边界-不是第四个部门">2.4 「外部」是第四个边界，不是第四个部门</a><a class="l2" href="#三-三次产业-补上-industry_mix">三、三次产业：补上 industry_mix</a><a class="l3" href="#3-1-口径-先说清用哪个数">3.1 口径（先说清用哪个数）</a><a class="l3" href="#3-2-门类映射-gb-t-4754-三大产业划分">3.2 门类映射（GB/T 4754 三大产业划分）</a><a class="l3" href="#3-3-增加值怎么算">3.3 增加值怎么算</a><a class="l2" href="#四-企业实体-industry-扩展-不新建表">四、企业实体：industry 扩展，不新建表</a><a class="l3" href="#4-1-现状与问题">4.1 现状与问题</a><a class="l3" href="#4-2-扩展字段-industry-表">4.2 扩展字段（industry 表）</a><a class="l3" href="#4-3-存档影响">4.3 存档影响</a><a class="l2" href="#五-消费-营业额与倒闭-内需如何闭环">五、消费、营业额与倒闭（内需如何闭环）</a><a class="l3" href="#5-1-居民消费">5.1 居民消费</a><a class="l3" href="#5-2-商业营业额从哪来">5.2 商业营业额从哪来</a><a class="l3" href="#5-3-倒闭与空置">5.3 倒闭与空置</a><a class="l2" href="#六-产业集聚-空间维度的规模效应">六、产业集聚：空间维度的规模效应</a><a class="l3" href="#6-1-两种集聚-机制不同">6.1 两种集聚，机制不同</a><a class="l3" href="#6-2-集聚的负反馈-这一条决定城市形态">6.2 集聚的负反馈（这一条决定城市形态）</a><a class="l3" href="#6-3-性能约束">6.3 性能约束</a><a class="l2" href="#七-货运与对外经济">七、货运与对外经济</a><a class="l3" href="#7-1-货运不做逐车-沿用-08-的原则">7.1 货运不做逐车（沿用 08 的原则）</a><a class="l3" href="#7-2-外贸节点">7.2 外贸节点</a><a class="l3" href="#7-3-出口需求是外生的">7.3 出口需求是外生的</a><a class="l2" href="#八-外部变量-三个旋钮-不做经济周期">八、外部变量：三个旋钮，不做经济周期</a><a class="l2" href="#九-数据契约">九、数据契约</a><a class="l3" href="#9-1-新增-修改">9.1 新增/修改</a><a class="l3" href="#9-2-bus-key">9.2 bus key</a><a class="l3" href="#9-3-config-config-sim-economy-json">9.3 config（config/sim/economy.json）</a><a class="l2" href="#十-验收点">十、验收点</a><a class="l2" href="#十一-待定-需开发者拍板">十一、待定（需开发者拍板）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

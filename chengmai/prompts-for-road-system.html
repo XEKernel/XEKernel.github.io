@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📋 开新会话用的提示词 · 道路修建系统（第七阶段） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" class="on" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="开新会话用的提示词-道路修建系统-第七阶段">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</h1>
+<blockquote><strong>这份是给「新会话 Agent」的</strong>，不是给人读的说明。<br><strong>用法</strong>：新建会话 → 把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 之间全部文字粘进去 → 不要改。<br><strong>版本</strong>：v7 · 2026-11-29 09:30 —— 收尾批已做完，两条待拍板<strong>已裁定</strong>（R39 / R40），本文件去实现它们。<br><strong>历史</strong>：v1 T1–T8 ／ v2 规划 ／ v3 T9–T11 ／ v4 拆分+补报告 ／ v5 T18–T23+A1 ／ v6 收尾。<br>与 <code>for-new-session.md</code> 的分工：那份是"V0 村庄"通用入口，<strong>这份专门给道路系统</strong>。</blockquote>
+<hr>
+<p>===== 开始 =====</p>
+<h1 id="任务-落实-r39-桥造价指数-与-r40-面数预算-补完-rd15-rd17">任务：落实 R39（桥造价指数）与 R40（面数预算），补完 RD15/RD17</h1>
+<p>你是 Godot 4 + C# 城市模拟游戏《城脉》（中国版城市天际线）v2 的新会话。 工作目录：<code>&amp;amp;lt;项目根&amp;amp;gt;</code> Godot：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　.NET：<code>dotnet</code>（<code>Chengmai.csproj</code>，net8.0）</p>
+<h2 id="第一件事-读这四份-按顺序">第一件事：读这四份（按顺序）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>文件</th><th>为什么</th></tr></thead><tbody><tr><td>1</td><td><code>docs/decisions.md</code> 的 <strong>R39 / R40</strong></td><td>⭐ <strong>本阶段的两个任务就是它们</strong>（已裁定，别重新讨论方案）</td></tr><tr><td>2</td><td><code>docs/reports/2026-11-29-道路系统收尾.md</code></td><td>39 条验收点现状（✅17 / 🟡5 / ⬜16 / ⛔1），<strong>§四 是"现在就是坏的"</strong></td></tr><tr><td>3</td><td><code>docs/design/02-road.md</code> §3.7 桥隧 + §五 RD4/RD21</td><td>造价与面数预算原文（已按 R39/R40 更新）</td></tr><tr><td>4</td><td><code>docs/design/19-tradeoffs.md</code> <strong>A23</strong></td><td>求面为什么不下沉 native、增量求面什么时候做</td></tr></tbody></table></div>
+<p><code>road/</code> <strong>8 个文件已用满</strong>（R38 上限），本阶段<strong>不要新增文件</strong>。</p>
+<h2 id="现状-2026-11-29-09-30-实测">现状（2026-11-29 09:30 实测）</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>断言</td><td><strong>41 组 / 419 条 / 0 失败</strong>（R1–R32）</td></tr><tr><td>契约</td><td>9/9（自检 10/10）</td></tr><tr><td>存档</td><td><code>FORMAT_VERSION = 5</code></td></tr><tr><td><code>road/</code></td><td>8 个文件（满）</td></tr><tr><td><code>RoadView.cs</code></td><td>213 行（T19 合批已做：路面按 <code>等级×结构×2km</code>、虚线 MultiMesh + <code>CustomAabb</code>）</td></tr></tbody></table></div>
+<h2 id="任务">任务</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>任务</th><th>要点</th><th>验收</th></tr></thead><tbody><tr><td><strong>W1</strong></td><td><strong>实现 R39：桥造价改物理量指数</strong></td><td><code>Bridges.CostMultiplier()</code> 现在档内<strong>线性插值</strong>（100 m→8.67×、200 m→10.33×=1.19×、900 m→20×）。改成 <strong>∝ L^1.5–2</strong>（主梁 ∝ 跨²、塔缆 ∝ 跨^1.5 加权）。<code>config/sim/road.json</code> 的 <code>bridge.cost_mult</code> 由「档内 [min,max] 区间」改为 <strong>指数 + 基准价</strong>（改配置形状 ⇒ 写 changelog；旧字段删掉，不要"两边都能读"）</td><td>① 探针打印 100 / 200 / 400 / 900 m 四点，<strong>跨径翻倍 ≥ ×2.5</strong> 成立 ② <code>R22</code>（存档往返）与 <code>R28</code>（桥隧）重跑通过 ③ <code>02</code> §3.7 造价表与 <code>25-cost</code> 单价口径同步</td></tr><tr><td><strong>W2</strong></td><td><strong>实现 R40：面数预算真的生效</strong></td><td>config 已改 <code>max_block_faces: 80000</code>（原 60000），但 <strong>全仓没有任何代码读这个键</strong> —— 它现在是装饰。要让它<strong>真的被读</strong>：求面后超预算时明确告警（headless 打印）或拒绝，别悄悄放过</td><td>① 断言：超预算时给出明确信号（不是崩溃）② <code>--bench-face 200</code> 的 7.5 万面落在 8 万预算内，不再报超</td></tr><tr><td><strong>W3</strong></td><td><strong>RD15 / RD17</strong>（收尾报告里两个 ⬜ 渲染项）</td><td>RD15：材质沿<strong>弧长</strong>重复（100 m 与 20 m 的虚实一致）；RD17：15 万段 LOD 下<strong>顶点 &lt; 800 万</strong>并打印统计。合批层（<code>RoadView</code>）已就位，缺 UV 与顶点计数</td><td>① 同一条路 20 m 与 100 m 的单位长度纹理重复次数一致 ② 打印 15 万段顶点估算 ≤ 800 万</td></tr><tr><td><strong>W5</strong></td><td><strong><code>R41</code> 落地：<code>village</code> 档</strong>（2026-12-01 已裁定）</td><td><code>config/sim/road.json</code> 4 → <strong>5 档</strong>：<code>village</code> 2 道 / 3.5 m / <strong>无路缘·无标线·无排水</strong> / 20 km/h；<code>local</code> 正名为城市支路 6–7 m。⚠ <strong>断面模板要允许 <code>curb</code> 为空</strong>，否则配置说村道、几何还是城市断面</td><td>断言：village 段无标线、无路缘、造价显著低于 local；<code>&amp;lt;6 m</code> 不生成中心线</td></tr><tr><td><strong>W4</strong></td><td><strong>T20 真旧档</strong>（仍 ⛔）</td><td>需要一份 <strong>2026-11-24 的真实 V3 存档</strong>（开发者提供）</td><td>读旧档不崩、路网为空、能继续画并再存。<strong>没有真档就写"阻塞，需开发者提供"，绝对不许造假档</strong></td></tr></tbody></table></div>
+<p><strong>明确不做</strong>（收尾报告已定）：RD5 A\*（B5）／RD9 parcel 标记（B3）／RD12 拆建筑（B3）／ RD22–RD31 地形（B1.5）／RD-C2·RD-C7 part 编辑（后续）／<code>accessibility</code> 增量重算（优化）。</p>
+<h2 id="硬约束">硬约束</h2>
+<div class="tw"><table><thead><tr><th>约束</th><th>内容</th><th>检查</th></tr></thead><tbody><tr><td><strong>DG5 + R38</strong></td><td><code>road/</code> ≤ 8 个，<strong>已满</strong>：W1/W2 一律并进现有 8 个之一</td><td>C7</td></tr><tr><td><strong>L5</strong></td><td>不许魔法数字；新变量必须进 <code>config/sim/road.json</code></td><td>C5</td></tr><tr><td><strong>§四</strong></td><td><code>sim/</code> 不许 <code>Vector3 / Node3D / MultiMesh / Input / get_tree</code>（<code>RoadView</code> 属 view，可用 Godot，但 MultiMesh 必须 Buffer 批量写）</td><td>C3 / C6C</td></tr><tr><td><strong>R37</strong></td><td>全 C#；<code>view/ui/tools</code> 不许新增 <code>.gd</code></td><td>C6B</td></tr><tr><td><strong>R6 / R35 / R21</strong></td><td>围合面用中线 / Lv2 推导不存盘只存覆盖 / SoA + 稳定 id</td><td>人工</td></tr></tbody></table></div>
+<h2 id="命令">命令</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                       # 必须 0 错 0 警告
+dotnet run --project bench/coretest                # 41 组基线
+dotnet run --project bench/coretest -- --bench-face 200   # 求面探针（W2 靠它）
+&amp;lt;项目根&amp;gt; --headless --path . --script tools/check_contract.gd
+&amp;lt;项目根&amp;gt; --headless --path . --script tools/check_contract.gd -- --self-test
+&amp;lt;项目根&amp;gt; --path . scenes/road_edit.tscn -- --demo
+python bench/lint_docs.py</code></pre>
+<h2 id="禁止事项">禁止事项</h2>
+<ol><li>❌ 重新讨论 R39 / R40 的方案（已拍板）。</li><li>❌ <code>road/</code> 加第 9 个文件。</li><li>❌ 在 <code>sim/</code> 用 <code>Vector3</code>/<code>Node3D</code>/<code>Input</code>。</li><li>❌ 数值写死（先加 config）。</li><li>❌ 改已有断言（R1–R32）让新代码变绿；新行为加新编号。</li><li>❌ 伪造真实存档（T20）。</li><li>❌ 顺手做"明确不做"那六条。</li></ol>
+<h2 id="交接备注">交接备注</h2>
+<ul><li><strong>仓库可能领先 origin 几个 commit</strong>（推送要 GitHub 加速）——先 <code>git status -sb</code>，别慌。</li><li>W1 是<strong>改配置形状</strong>：<code>bridge.cost_mult</code> 旧结构删掉，不留兼容分支（造价不存盘，旧存档不受影响）。</li><li>W2 的关键不是改数字，是<strong>让代码真的读它</strong>——<code>highway_no_at_grade</code> 上一轮就是这么被抓到的：配了、没人读，规则等于没写。</li><li>收尾报告 §四 还留着"<code>accessibility</code> 全量重算 86 ms"，那是优化项，不在本阶段。</li></ul>
+<p>===== 结束 =====</p>
+<blockquote>⚠ <strong>R44（2026-12-05）</strong>：任何「完成 / 做好」的结论<strong>不许自己写</strong>。断言全绿只能写 <code>🧪 已实现 · 待验收</code>；<code>✅ 已验收</code> 必须由开发者实机确认后写入 <code>docs/acceptance-log.md</code>。<strong>道路系统就是反例</strong>：419 条断言全绿，开发者上手连报四个缺陷。</blockquote><div class="pager"><a href="prompts-for-new-session.html">← 📋 开新会话用的提示词（通用入口）</a><a href="prompts-for-modeling-ai.html">🏗 交给建模 AI 的提示词 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#第一件事-读这四份-按顺序">第一件事：读这四份（按顺序）</a><a class="l2" href="#现状-2026-11-29-09-30-实测">现状（2026-11-29 09:30 实测）</a><a class="l2" href="#任务">任务</a><a class="l2" href="#硬约束">硬约束</a><a class="l2" href="#命令">命令</a><a class="l2" href="#禁止事项">禁止事项</a><a class="l2" href="#交接备注">交接备注</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

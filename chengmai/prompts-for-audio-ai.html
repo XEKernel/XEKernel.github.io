@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📋 开新会话用的提示词 · AI 音效 / BGM 制作 — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" class="on" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="开新会话用的提示词-ai-音效-bgm-制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</h1>
+<blockquote><strong>这份是给「做音频的 AI Agent」的</strong>（Suno / ElevenLabs / 音频生成类工具），不是给人读的说明。<br><strong>用法</strong>：把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 之间全部文字粘进去 → 不要改。<br><strong>建立于</strong>：2026-11-29。依据 <code>docs/design/10-presentation.md</code> <strong>§七 音频</strong>（重点 <strong>§7.3 / §7.3.1</strong>）。<br><strong>本版范围</strong>：<strong>只做 UI 音效 + BGM</strong>。环境音由开发者本人实地采集，<strong>不在你的任务里</strong>（文末附了给他的录制清单）。</blockquote>
+<hr>
+<p>===== 开始 =====</p>
+<h1 id="任务-为-城脉-制作-ui-音效-与-背景音乐-bgm">任务：为《城脉》制作 UI 音效 与 背景音乐（BGM）</h1>
+<h2 id="这是什么游戏-决定音色基调">这是什么游戏（决定音色基调）</h2>
+<p>《城脉》是一款<strong>中国城市模拟经营游戏</strong>（对标《城市：天际线》，但刻意做"中国城市"而不是北美郊区）。 玩家从一片空地开始，几十年里把村庄长成城市。核心体验是<strong>看城市活起来</strong>——不是打仗、不是文明扩张。</p>
+<p>⚠ <strong>这条决定音色</strong>：要"烟火气的日常"，不要"史诗感"。 任何听起来像《文明 6》主题曲、或者好莱坞灾难片铺垫的东西，都是错的。</p>
+<h2 id="先读这三节-都在仓库里">先读这三节（都在仓库里）</h2>
+<div class="tw"><table><thead><tr><th>文件</th><th>读哪部分</th><th>为什么</th></tr></thead><tbody><tr><td><code>docs/design/10-presentation.md</code></td><td><strong>§七 音频</strong>（重点 <strong>§7.3 / §7.3.1</strong>）</td><td>五条总线、BGM 的<strong>高度分档</strong>、素材来源</td></tr><tr><td><code>docs/design/13-player-loop.md</code></td><td>§20.1</td><td><strong>Voice 总线默认 0 %</strong>：玩家常边玩边听播客，语音抢耳朵是减分</td></tr><tr><td><code>docs/design/12-china-features.md</code></td><td>F20 / F46 / F115</td><td>声音要服务的场景（电动车流、广场舞、演出）</td></tr></tbody></table></div>
+<h2 id="你要做的只有两样">你要做的只有两样</h2>
+<div class="tw"><table><thead><tr><th>批次</th><th>内容</th><th>数量</th></tr></thead><tbody><tr><td><strong>A</strong></td><td><strong>UI 反馈音效</strong></td><td>5–7 个</td></tr><tr><td><strong>B</strong></td><td><strong>BGM（两个高度档 × 每档 3–4 首）</strong></td><td>6–8 首</td></tr></tbody></table></div>
+<p>❌ <strong>不要做环境音</strong>（车流/市场/施工/虫鸣/雨）。那是开发者实地录的——"中国的声音"素材库里根本没有。</p>
+<hr>
+<h2 id="a-ui-反馈音效-先做这个-最快验收">A · UI 反馈音效（先做这个，最快验收）</h2>
+<div class="tw"><table><thead><tr><th>id</th><th>用途</th><th>时长</th><th>要求</th></tr></thead><tbody><tr><td><code>ui_hover</code></td><td>悬停</td><td>≤ 0.15 s</td><td><strong>极轻</strong>，只在"进入"时响一次（连续划过不叠加）</td></tr><tr><td><code>ui_click</code></td><td>点击</td><td>≤ 0.12 s</td><td>干脆，木质/纸感；<strong>不要</strong>电子"滴滴"</td></tr><tr><td><code>ui_confirm</code></td><td>确认建造</td><td>0.3–0.6 s</td><td>有"落定感"，像盖章/压一下</td></tr><tr><td><code>ui_error</code></td><td>操作非法</td><td>0.2–0.4 s</td><td>提示但不刺耳（<strong>不要</strong> Windows 错误音那种）</td></tr><tr><td><code>ui_open</code> / <code>ui_close</code></td><td>面板开合</td><td>0.2–0.35 s</td><td>同族音色（同一套材质感）</td></tr></tbody></table></div>
+<p>⚠ <strong>五到七个够了，不要做二十个</strong>。这游戏每分钟点几十次，音色重复是必然的， 所以<strong>辨识度 &gt; 数量</strong>：这 7 个要听得出是"一家人"，但彼此绝不混淆。</p>
+<h2 id="b-bgm-两个高度档-每档-3-4-首-本任务重点">B · BGM：两个高度档，每档 3–4 首（<strong>本任务重点</strong>）</h2>
+<h3 id="为什么要分高度-不是我们发明的-是-cs1-实测的">为什么要分高度（不是我们发明的，是 CS1 实测的）</h3>
+<p>CS1 的 <code>AudioManager.cs</code>：环境音 12 条独立层，每层音量 = <code>邻近度 / (1 + 高度 × 0.002~0.004)</code>； 第 0 层是"高处/远景"层，音量随高度从 0 升到 1；<strong>音乐</strong>在城市幸福度 0–6 档之上， 当相机高度 <strong>&gt; 1400 m</strong> 时 <strong>索引 +7</strong>，切到"远观曲库"。</p>
+<p>开发者原话：<strong>"高处有一种远方声音的回响感，拉近能听到城市内部声音，不高不低就是正常背景音乐。"</strong></p>
+<h3 id="所以我们只要两档-不学-cs1-的-7-档-我们曲子少">所以我们只要两档（不学 CS1 的 7 档，我们曲子少）</h3>
+<div class="tw"><table><thead><tr><th>档</th><th>玩家在干什么</th><th>音色要求</th><th>交付</th></tr></thead><tbody><tr><td><strong>市景档</strong> <code>bgm_cityview_*</code></td><td>中低空，看得见街道与屋顶</td><td>完整配器、有节奏、中等密度；<strong>不吵</strong>，是背景不是主角</td><td><strong>3–4 首</strong>，各 90–120 s</td></tr><tr><td><strong>远观档</strong> <code>bgm_farview_*</code></td><td>高空，看城市轮廓天际线</td><td><strong>稀疏、留白、长混响</strong>——像"从山上听城市"；<strong>不要把市景曲降音量充数</strong></td><td><strong>3–4 首</strong>，各 120–180 s</td></tr></tbody></table></div>
+<h3 id="三条硬规则-2026-12-03-修订-上一版把限制加过头了">⭐ 三条硬规则（2026-12-03 修订，上一版把限制加过头了）</h3>
+<blockquote><strong>上一版翻车了</strong>：6 首交上来，市景三首全是 <strong>D 大调 / 72–80 BPM / 钢琴+吉他同族配器</strong>，<br>远观三首<strong>配器完全一样</strong>（只换了调与速度）——听感就是"一首曲子的三个版本"。<br>根因：上一版要求"同族不同密度、同调性中心、相近 BPM"，<strong>把差异压没了</strong>。现在改：</blockquote>
+<ol><li><strong>高度档不加调性约束</strong>：远观 / 市景是<strong>混音与密度</strong>的差别（混响、音区、留白），</li></ol>
+<p>   <strong>不是</strong>"同一首曲子的两版"。每首曲子<strong>自带独立调式与节奏</strong>，只需要"整体气质不打架"。</p>
+<ol><li><strong>同档内是四个"角色"，不是四个"变体"</strong>：</li></ol>
+<div class="tw"><table><thead><tr><th>档</th><th>角色</th><th>主导乐器</th><th>节奏型</th><th>情绪</th></tr></thead><tbody><tr><td>市景</td><td><strong>日常</strong></td><td>木吉他（指弹）</td><td>中速分解，无鼓或轻沙锤</td><td>平静、有生活气</td></tr><tr><td>市景</td><td><strong>繁忙</strong></td><td>电钢琴 + 贝斯</td><td><strong>walking bass</strong>，刷鼓/踩镲</td><td>忙碌、推进感</td></tr><tr><td>市景</td><td><strong>黄昏</strong></td><td>弦乐垫 + 口琴/长笛</td><td>稀疏长音，几乎无节奏</td><td>松弛、怀旧</td></tr><tr><td>市景</td><td><strong>夜</strong></td><td>低音提琴 + 电钢</td><td>慢，留白多</td><td>安静、微凉</td></tr><tr><td>远观</td><td><strong>清晨</strong></td><td>单音钢琴 + 泛音</td><td>无节奏，长音呼吸</td><td>清冷、开阔</td></tr><tr><td>远观</td><td><strong>正午</strong></td><td>宽弦乐（中低音区）</td><td>缓慢起伏</td><td>开阔、稳定</td></tr><tr><td>远观</td><td><strong>暮色</strong></td><td>大提琴独奏 + 弦垫</td><td>极慢</td><td>沉、有距离感</td></tr><tr><td>远观</td><td><strong>夜</strong></td><td>泛音、钟琴、长混响</td><td>几乎无节奏</td><td>空、远处灯火</td></tr></tbody></table></div>
+<ol><li><strong>量化差异判据（必须自检）</strong>：任意两首之间，<strong>至少 4 个维度不同</strong>——</li></ol>
+<p>   <strong>调式</strong> · <strong>BPM（差 ≥10）</strong> · <strong>主导乐器</strong> · <strong>节奏型</strong> · <strong>曲式长度</strong> · <strong>音区重心</strong>。</p>
+<h3 id="交付时必须附-差异矩阵-否则不收">⭐ 交付时必须附「差异矩阵」，否则不收</h3>
+<div class="tw"><table><thead><tr><th>id</th><th>调式</th><th>BPM</th><th>主导乐器</th><th>节奏型</th><th>情绪角色</th><th>音区重心</th></tr></thead><tbody><tr><td>bgm_cityview_a</td><td></td><td></td><td></td><td></td><td>日常/繁忙/黄昏/夜</td><td>低/中/高</td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p><strong>互换测试（自己先做）</strong>：把任意两首的标题对调，如果听不出区别 ⇒ <strong>不合格，重做</strong>。</p>
+<h3 id="音乐本体">音乐本体</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>要求</th></tr></thead><tbody><tr><td>调性</td><td><strong>D 大调或 G 大调</strong>（温和、不悲不亢）；远观档可用同调的关系小调</td></tr><tr><td>BPM</td><td><strong>70–84</strong>（慢，城建游戏不能催人）</td></tr><tr><td>编制</td><td>钢琴 / 木吉他 / 弦乐垫 / 轻打击；<strong>不要</strong>铜管齐奏、不要大鼓、不要人声</td></tr><tr><td>结构</td><td>不要"主歌副歌"，要<strong>可无限循环的氛围</strong>；情绪平，不要高潮</td></tr><tr><td>循环</td><td><strong>必须无缝</strong>：尾接首无爆音、无静音缝，并给出 loop 点（采样序号）</td></tr></tbody></table></div>
+<h2 id="技术规格-不达标会被退回">技术规格（不达标会被退回）</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>要求</th></tr></thead><tbody><tr><td>交付格式</td><td><strong>WAV 48 kHz / 24-bit</strong>（游戏内转 OGG Vorbis）</td></tr><tr><td>声道</td><td><strong>UI 单声道</strong>；<strong>BGM 立体声</strong></td></tr><tr><td>响度</td><td>BGM <strong>-20 LUFS</strong>（总线已压到 40 %）；UI <strong>-16 LUFS</strong>；<strong>峰值 ≤ -1 dBTP</strong></td></tr><tr><td>静音头</td><td>UI 开头不留空白（≤ 5 ms）</td></tr><tr><td>命名</td><td>全小写：<code>ui_click.ogg</code>、<code>bgm_cityview_a.ogg</code>、<code>bgm_farview_b.ogg</code></td></tr><tr><td>目录</td><td><code>assets/audio/ui/</code>、<code>assets/audio/music/</code></td></tr></tbody></table></div>
+<h2 id="必须附一张清单">必须附一张清单</h2>
+<p><code>assets/audio/audio_manifest.csv</code>，每个文件一行：</p>
+<pre class="code"><code>id,类别,时长秒,LUFS,峰值dBTP,循环(是/否),loop_start_samples,调性,BPM,来源,许可,备注
+bgm_cityview_a,music,104.0,-20.0,-1.4,是,0,D major,76,自生成,需确认商用,"市景档 钢琴+弦乐垫"</code></pre>
+<p><strong>没有这张表，音频不予入库。</strong></p>
+<h2 id="禁止事项">⚠ 禁止事项</h2>
+<ol><li>❌ <strong>史诗管弦 / 战鼓 / 大合唱</strong> —— 那是 4X 游戏。</li><li>❌ <strong>滥用"五声音阶 + 古筝笛子"</strong> —— 那是旅游宣传片。我们要<strong>当代中国的日常</strong>，不是"东方风情"。</li><li>❌ <strong>带歌词的人声</strong>（BGM 纯音乐）。</li><li>❌ <strong>远观档拿市景曲降音量糊弄</strong> —— 必须真的重做（撤中频、加尾巴）。</li><li>❌ 用《城市：天际线》的任何音频素材（项目铁律 R3）。</li><li>❌ 来源不明的素材：AI 生成要<strong>确认商用条款</strong>；音效库写清 CC0 / CC-BY。</li><li>❌ 用 TTS 硬唱（歌声合成是另一门技术）。</li></ol>
+<h2 id="交付顺序-重要">交付顺序（重要）</h2>
+<ol><li><strong>先只交</strong>：<code>ui_click</code> / <code>ui_confirm</code> / <code>ui_error</code> 三个 + <strong>市景档「日常」与「繁忙」两首</strong>（必须是两个不同角色，不是两个速度）。</li><li>开发者听过说"手感对"之后，再批量做剩下的。</li><li>远观档<strong>最后做</strong>，先交 1 首，确认"拉远听着像从山上看城市"再补。</li></ol>
+<p>⚠ 不要一次交 40 个文件。风格一旦跑偏，全部作废。</p>
+<h2 id="每条交付时说明三件事">每条交付时说明三件事</h2>
+<ul><li>这条<strong>在游戏里什么时候响</strong>（哪个操作 / 哪个高度档）</li><li>你<strong>用什么做的</strong>（生成模型 / 采样拼接 / 实录）</li><li><strong>许可</strong>是什么（可否商用、是否需署名）</li></ul>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="附-给开发者本人的环境音采集清单-不是给-ai-的">附：给开发者本人的环境音采集清单（不是给 AI 的）</h2>
+<p>按 <code>10</code> §7.2 的六层来，<strong>每层 2–3 条、每条 30–60 s、无音乐无解说、尽量少风噪</strong>。 手机录音即可，<strong>近场</strong>（2–15 m）——游戏只播相机附近的声源。</p>
+<div class="tw"><table><thead><tr><th>层</th><th>要录什么</th><th>条数</th></tr></thead><tbody><tr><td>底噪</td><td>街道/小区的城市低鸣（无具体声源）</td><td>2</td></tr><tr><td>交通</td><td>车流、偶尔喇叭、电动车驶过</td><td>3</td></tr><tr><td>施工</td><td>打桩、切割、塔吊</td><td>2</td></tr><tr><td>生活</td><td>菜市场、店铺音响、早餐摊</td><td>3</td></tr><tr><td>自然</td><td>虫鸣、鸟、风（公园/小区绿地）</td><td>3</td></tr><tr><td>事件</td><td>鞭炮、广场舞、龙舟鼓</td><td>2</td></tr></tbody></table></div>
+<p><strong>"素材库里绝对没有、但一听就是中国"的</strong>（优先录）： 电动车警报（循环"滴滴滴"）、菜市场讨价还价、广场舞大喇叭、洒水车走调八音盒、 收废品喇叭（"收——废品——"）、装修电钻、小区门口广播、学校广播操。</p>
+<p>⚠ 采集注意：</p>
+<ul><li><strong>不要录到可识别的对话内容</strong>（隐私）；人声要"模糊、听不清词"才好用；</li><li>每个场景<strong>录 3 分钟以上</strong>，回来剪（现场判断不了哪段能用）；</li><li>同一场景<strong>换 2–3 个位置</strong>各录一段（近/中/远），游戏按距离切换；</li><li>记下<strong>时间、地点、天气</strong>（雨天/晴天、白天/夜里能否复用）。</li></ul><div class="pager"><a href="prompts-for-modeling-ai.html">← 🏗 交给建模 AI 的提示词</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#这是什么游戏-决定音色基调">这是什么游戏（决定音色基调）</a><a class="l2" href="#先读这三节-都在仓库里">先读这三节（都在仓库里）</a><a class="l2" href="#你要做的只有两样">你要做的只有两样</a><a class="l2" href="#a-ui-反馈音效-先做这个-最快验收">A · UI 反馈音效（先做这个，最快验收）</a><a class="l2" href="#b-bgm-两个高度档-每档-3-4-首-本任务重点">B · BGM：两个高度档，每档 3–4 首（本任务重点）</a><a class="l3" href="#为什么要分高度-不是我们发明的-是-cs1-实测的">为什么要分高度（不是我们发明的，是 CS1 实测的）</a><a class="l3" href="#所以我们只要两档-不学-cs1-的-7-档-我们曲子少">所以我们只要两档（不学 CS1 的 7 档，我们曲子少）</a><a class="l3" href="#三条硬规则-2026-12-03-修订-上一版把限制加过头了">⭐ 三条硬规则（2026-12-03 修订，上一版把限制加过头了）</a><a class="l3" href="#交付时必须附-差异矩阵-否则不收">⭐ 交付时必须附「差异矩阵」，否则不收</a><a class="l3" href="#音乐本体">音乐本体</a><a class="l2" href="#技术规格-不达标会被退回">技术规格（不达标会被退回）</a><a class="l2" href="#必须附一张清单">必须附一张清单</a><a class="l2" href="#禁止事项">⚠ 禁止事项</a><a class="l2" href="#交付顺序-重要">交付顺序（重要）</a><a class="l2" href="#每条交付时说明三件事">每条交付时说明三件事</a><a class="l2" href="#附-给开发者本人的环境音采集清单-不是给-ai-的">附：给开发者本人的环境音采集清单（不是给 AI 的）</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

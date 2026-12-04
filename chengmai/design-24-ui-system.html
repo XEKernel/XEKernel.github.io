@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24 · UI 系统规范：缩放、组件、动效、状态 — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" class="on" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 系统设计</div><h1 id="24-ui-系统规范-缩放-组件-动效-状态">24 · UI 系统规范：缩放、组件、动效、状态</h1>
+<blockquote><strong>性质：UI 工程规范。</strong> 定义"界面里的零件怎么建、怎么响应、怎么缩放"。<br><strong>权威归属</strong>：缩放机制、组件尺寸、五态、动效时长、焦点与 IME、UI 性能预算以本篇为准。<br><strong>分工</strong>：<code>10-presentation</code> 管<strong>视觉语言</strong>（材质/配色/品牌呈现）；<code>22-ui-screens</code> 管<strong>界面清单与内容布局</strong>；<br>本篇管<strong>组件与交互机制</strong>。三者不重叠，改任何一层前先确认改的是哪一层。</blockquote>
+<hr>
+<h2 id="一-先说一条技术债-不解决-缩放和设置页都做不了">一、先说一条技术债（不解决，缩放和设置页都做不了）</h2>
+<p>2026-11-26 实测：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>现状</th></tr></thead><tbody><tr><td><code>position = Vector2(...)</code> 手写坐标</td><td><strong>38 处</strong>（<code>settings_page</code> 12 / <code>toolbar</code> 6 / <code>top_bar</code> 6 / <code>main_menu</code> 6 / <code>about_page</code> 3 / <code>hud</code> 2 / <code>ui_kit</code> 3）</td></tr><tr><td>使用 <code>Container</code>（VBox/HBox/Margin）</td><td><strong>0 处</strong></td></tr><tr><td>硬编码画布假设</td><td>设计 1920×1080，窗口 1600×900（<code>stretch/aspect=keep</code>）</td></tr></tbody></table></div>
+<p>⇒ <strong>后果</strong>：<code>22</code> §5.3 写了"UI 缩放 150% 不得错位"，但按现在的写法， 一旦缩放，所有绝对坐标元素会<strong>保持物理尺寸不变而互相重叠</strong>——这条验收现在必然不过。</p>
+<h3 id="1-1-三条路线">1.1 三条路线</h3>
+<div class="tw"><table><thead><tr><th>路线</th><th>做法</th><th>代价</th><th>判断</th></tr></thead><tbody><tr><td><strong>A 整体缩放</strong></td><td>整个 UI 层套一个缩放变换（等价 CSS <code>transform: scale()</code>）</td><td>低（一处改动）。但缩放 150% 时<strong>可见逻辑区域变小</strong>，左右栏会挤掉中间</td><td>✅ <strong>先做这个</strong></td></tr><tr><td>B 容器化</td><td>全部改用 <code>Container</code> + 锚点 + 最小尺寸</td><td>高（重写 7 个文件）。但缩放时能自动重排</td><td>做设置页时逐步替换</td></tr><tr><td>C 响应式</td><td>按分辨率切两套布局（标准 / 紧凑）</td><td>中</td><td>只在 <code>scr_boot</code> 与 <code>scr_hud</code> 需要</td></tr></tbody></table></div>
+<p><strong>结论</strong>：<strong>A 立即做</strong>（解除"缩不了"的封锁），<strong>B 随新界面推进</strong>（新界面一律用 Container，不再新增绝对坐标）， <strong>C 只给 HUD 与启动页</strong>（因为它们是常驻的）。</p>
+<p>⚠ <strong>硬规定：新增 UI 代码不许再用 <code>position = Vector2(...)</code> 摆放同级元素</strong>。 可以给"整体块"定位（如面板容器的左上角），但块内元素必须用 Container。 这条写进 <code>INDEX.md</code> 与验收（UIS-1）。</p>
+<hr>
+<h2 id="二-缩放与设计画布">二、缩放与设计画布</h2>
+<h3 id="2-1-逻辑单位-不是像素">2.1 逻辑单位（不是像素）</h3>
+<div class="tw"><table><thead><tr><th>概念</th><th>值</th><th>说明</th></tr></thead><tbody><tr><td><strong>设计画布</strong></td><td><strong>1920 × 1080</strong></td><td>所有 UI 坐标以此为单位，<strong>不读实际窗口尺寸</strong></td></tr><tr><td>逻辑单位</td><td>1 lu = 设计画布上的 1 px</td><td>代码里写的就是 lu</td></tr><tr><td>实际窗口</td><td>1600×900（默认）/ 任意</td><td>由 <code>stretch/aspect=keep</code> 等比映射</td></tr></tbody></table></div>
+<p>⚠ <strong>模板尺寸以 lu 计</strong>：36 lu 的按钮在 1080p 上是 36 px，在 4K 上会被放大到 72 px。 <strong>不要</strong>在代码里判断 <code>DisplayServer.window_get_size()</code> 来决定尺寸——那是分辨率适配，不是缩放。</p>
+<h3 id="2-2-三档缩放">2.2 三档缩放</h3>
+<div class="tw"><table><thead><tr><th>档</th><th><code>content_scale_factor</code></th><th>可见逻辑区</th><th>适用</th></tr></thead><tbody><tr><td>100%</td><td>1.00</td><td>1920×1080</td><td>默认</td></tr><tr><td>125%</td><td>1.25</td><td>1536×864</td><td>高 DPI / 视力不佳</td></tr><tr><td>150%</td><td>1.50</td><td><strong>1280×720</strong></td><td>大屏远距 / 低视力</td></tr></tbody></table></div>
+<p>⚠ <strong>150% 时可见逻辑区只有 1280×720</strong>，而当前 HUD 左栏占 412 lu（56+56+300）， 右栏 0，中间还剩 868 lu——<strong>够用，但公告类宽内容会挤</strong>。 ⇒ 150% 下必须验证：<strong>顶栏 4 项 + 城市名能放下</strong>（当前顶栏固定槽宽 170×4 + 城市名 ≈ 900 lu，超了）。 <strong>这是 150% 档的唯一硬冲突点</strong>，处置见 §2.4。</p>
+<h3 id="2-3-最小分辨率">2.3 最小分辨率</h3>
+<div class="tw"><table><thead><tr><th>分辨率</th><th>处置</th></tr></thead><tbody><tr><td>≥ 1600×900</td><td>标准布局</td></tr><tr><td>1280×720 – 1600×900</td><td><strong>紧凑模式</strong>：左栏 56+56+240、顶栏槽宽 150、底栏图标 40</td></tr><tr><td>&lt; 1280×720</td><td>⛔ <strong>不支持</strong>（启动时提示并退出，<code>22</code> §4.1 的失败路径）</td></tr></tbody></table></div>
+<h3 id="2-4-150-下的顶栏降级-必须写死-否则会挤爆">2.4 150% 下的顶栏降级（必须写死，否则会挤爆）</h3>
+<pre class="code" data-lang="text"><code>100% / 125%：城市名 + 4 个数据槽（各 170 lu）
+150%        ：城市名 + 4 个数据槽（各 130 lu），数值字号 h2 → subtitle
+150% 且宽度 &lt; 1400 lu：**隐藏温度**（最不关键的一项），保留 日期 / 收入 / 人口</code></pre>
+<p>⚠ 温度是唯一允许被隐藏的顶栏项，因为它是<strong>表现性信息</strong>（<code>13</code> §十四 已定顶栏 4 项，但没定降级顺序）。 ⚠ 降级顺序必须写进 <code>layout.json</code>，不许代码里硬编码：</p>
+<pre class="code" data-lang="json"><code>"top_bar": { "items": ["date","treasury","population","temperature"],
+             "drop_order": ["temperature"] }</code></pre>
+<h3 id="2-5-安全区">2.5 安全区</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>屏幕边距</td><td><strong>16 lu</strong>（避开显示器过扫描与圆角）</td></tr><tr><td>面板内边距</td><td>12 lu（四边）</td></tr><tr><td>行间距</td><td>4 lu（紧凑）/ 8 lu（常规）</td></tr></tbody></table></div>
+<hr>
+<h2 id="三-布局网格-hud">三、布局网格（HUD）</h2>
+<div class="tw"><table><thead><tr><th>区域</th><th>尺寸（lu）</th><th>备注</th></tr></thead><tbody><tr><td>顶栏高</td><td><strong>56</strong></td><td>城市名 + 4 槽 + 菜单按钮</td></tr><tr><td>底栏高</td><td><strong>96</strong></td><td>子工具 44 + 间距 8 + 工具组 44</td></tr><tr><td>左栏：组列宽</td><td><strong>56</strong></td><td>图标 44 + 双侧留白 6</td></tr><tr><td>左栏：视图列宽</td><td><strong>56</strong></td><td>同上</td></tr><tr><td>左栏：面板宽</td><td><strong>300</strong>（可拖到 240–420）</td><td>记住玩家宽度</td></tr><tr><td>右栏</td><td><strong>0（留白）</strong></td><td><code>22</code> §九</td></tr><tr><td>卡片宽</td><td><strong>280</strong>（跟随卡片）/ <strong>300</strong>（行人）/ <strong>220</strong>（悬停 L0）</td><td><code>21</code> §4.2</td></tr></tbody></table></div>
+<p>⚠ 所有数值都是 <code>layout.json</code> 的字段，<strong>不许写死在脚本</strong>。当前 <code>hud.gd</code> 里有 <code>RAIL_W</code>、<code>PANEL_W</code> 等常量， 应迁进 json（UIS-2 验收）。</p>
+<hr>
+<h2 id="四-组件规范">四、组件规范</h2>
+<blockquote>所有尺寸基于 <code>theme.json</code> 的 <code>spacing</code>（xs4/sm8/md12/lg20/xl32）与 <code>font_size</code> 七级。<br><strong>组件不许自带新数字</strong>——不够用就先加 token。</blockquote>
+<h3 id="4-1-按钮">4.1 按钮</h3>
+<div class="tw"><table><thead><tr><th>类型</th><th>高</th><th>内边距</th><th>字号</th><th>圆角</th><th>用途</th></tr></thead><tbody><tr><td><strong>主按钮</strong></td><td>36</td><td>md（12）</td><td>body 14</td><td>0</td><td>确认、保存</td></tr><tr><td><strong>次按钮</strong></td><td>32</td><td>md</td><td>body 14</td><td>0</td><td>取消、返回</td></tr><tr><td><strong>危险按钮</strong></td><td>36</td><td>md</td><td>body 14</td><td>0</td><td>删除、覆盖（底色用 accent）</td></tr><tr><td><strong>图标按钮（HUD）</strong></td><td>44×44</td><td>—</td><td>图标 22</td><td>0</td><td>底栏、左栏</td></tr><tr><td><strong>图标按钮（紧凑）</strong></td><td>38×38</td><td>—</td><td>图标 19</td><td>0</td><td>150% 或紧凑模式</td></tr><tr><td><strong>行内文字按钮</strong></td><td>24</td><td>sm（8）</td><td>small 12</td><td>0</td><td>"更多"、展开</td></tr></tbody></table></div>
+<p>⚠ <strong>直角为主</strong>（<code>radius.button = 0</code>）。圆角只给 toggle（14）/ 搜索框（6）——这是既定原则（反 AI 味）。 ⚠ <strong>最小点击区 44×44 lu</strong>（可访问性，<code>22</code> §5.3）：视觉上可以小，但热区不能小。</p>
+<h3 id="4-2-输入框">4.2 输入框</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>高</td><td>36</td></tr><tr><td>内边距</td><td>左右 12、上下 8</td></tr><tr><td>圆角</td><td>6（<strong>唯一的圆角输入</strong>，与搜索框一致）</td></tr><tr><td>占位文字</td><td><code>text_faint</code>（0.34 白）</td></tr><tr><td>光标</td><td>1 px，accent 色，闪烁 530 ms（系统惯例）</td></tr><tr><td>错误态</td><td>边框 1 px accent + 下方一行 small 红字</td></tr></tbody></table></div>
+<p>⚠ <strong>中文输入法见 §七</strong>，输入框与 IME 的配合是硬要求。</p>
+<h3 id="4-3-下拉-选择器">4.3 下拉 / 选择器</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>触发器</td><td>同次按钮（高 32），右侧带 ▾</td></tr><tr><td>面板</td><td>最大高 320 lu，超出滚动</td></tr><tr><td>行高</td><td>32</td></tr><tr><td>选中标记</td><td>左侧 2 lu 竖条（accent）+ 文字加粗</td></tr></tbody></table></div>
+<h3 id="4-4-滑块-政策面板用">4.4 滑块（政策面板用）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>轨道</td><td>高 4 lu，<code>rgba(255,255,255,0.12)</code></td></tr><tr><td>已填充</td><td>高 4 lu，accent</td></tr><tr><td>手柄</td><td>16×16 lu，<strong>圆角 0</strong>（保持直角语言）</td></tr><tr><td>数值框</td><td>右侧固定 72 lu 宽的输入框（<code>22</code> §4.9 要求可键盘输入）</td></tr><tr><td>吸附</td><td>政策税率吸附到 <strong>0.5%</strong> 步长（避免 12.37% 这种值）</td></tr></tbody></table></div>
+<h3 id="4-5-列表行">4.5 列表行</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>高</td><td>32（紧凑）/ 40（含两行文字）</td></tr><tr><td>悬停</td><td>底色 <code>rgba(255,255,255,0.06)</code></td></tr><tr><td>选中</td><td>底色 <code>rgba(255,255,255,0.10)</code> + 左侧 2 lu accent 竖条</td></tr><tr><td>分隔线</td><td>1 px <code>rgba(255,255,255,0.06)</code>，<strong>只在 40 高时加</strong></td></tr></tbody></table></div>
+<h3 id="4-6-表格-面板内的-kv-行">4.6 表格（面板内的 kv 行）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>行高</td><td>26</td></tr><tr><td>列对齐</td><td>键左对齐、值右对齐（数值）或左对齐（文本）</td></tr><tr><td>强调行</td><td>值用 accent 色（<code>panels.json</code> 的 <code>highlight</code>）</td></tr><tr><td>斑马纹</td><td><strong>不用</strong>（HUD 上会花）</td></tr></tbody></table></div>
+<h3 id="4-7-卡片-跟随卡片">4.7 卡片（跟随卡片）</h3>
+<p>见 <code>21</code> §4.2。本篇只补：<strong>卡片内边距 12、行距 4、标题行高 28</strong>。</p>
+<h3 id="4-8-工具提示">4.8 工具提示</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>延迟</td><td><strong>300 ms</strong>（<code>22</code> §4.6 可配置）</td></tr><tr><td>最大宽</td><td>320 lu，超出换行</td></tr><tr><td>字号</td><td>small 12</td></tr><tr><td>背景</td><td>不透明 94%（与 HUD 底板一致）</td></tr><tr><td>位置</td><td>光标右下 12 lu；贴边时翻向；<strong>不遮挡被指对象</strong></td></tr></tbody></table></div>
+<h3 id="4-9-图标规范-2026-11-27-补-这是-cs1-界面最值得学的一处">4.9 ⭐ 图标规范（2026-11-27 补，这是 CS1 界面最值得学的一处）</h3>
+<blockquote>开发者：「<strong>CS1 很多采用图标来代替文字</strong>」。</blockquote>
+<p>我们已经定了"可点元素只显示图标、文字进 tooltip"（<code>10</code> §6.1.3），但<strong>没有图标本身的设计规范</strong>—— 而那才是"看起来像专业工具还是像拼贴"的分界线。</p>
+<h4 id="4-9-1-五条硬规则">4.9.1 五条硬规则</h4>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>违反后果</th></tr></thead><tbody><tr><td>1</td><td><strong>单色线性图标</strong>（走 <code>stroke</code>，不填色），颜色由主题注入</td><td>彩色图标无法随主题切换，也无法做选中/禁用态</td></tr><tr><td>2</td><td><strong>24 × 24 网格，线宽 2 lu</strong>（视觉重心留 2 lu 内边距）</td><td>线宽不一 = 一排按钮像不同人画的</td></tr><tr><td>3</td><td><strong>必须缩到 16 px 还认得出</strong></td><td>密集列表与紧凑模式下会糊成色块</td></tr><tr><td>4</td><td><strong>一族一次画完</strong>（8 个工具组 = 一族，28 个面板 = 一族）</td><td>零散补画必然混风格</td></tr><tr><td>5</td><td><strong>禁用态不用"变灰的图标"</strong>，用同图标 + 40% 透明度 + tooltip 写原因</td><td>见 §5.1</td></tr></tbody></table></div>
+<p>⚠ 第 1 条最容易被违反：<strong>emoji 是彩色的</strong>，而彩色在深色底上会互相打架（这是当前占位期的已知代价， <code>10</code> §6.1.3 已注明）。真图标必须<strong>单色</strong>。</p>
+<h4 id="4-9-2-隐喻一致性-不要混用两套语汇">4.9.2 隐喻一致性：不要混用两套语汇</h4>
+<div class="tw"><table><thead><tr><th>语汇</th><th>例子</th><th>用在哪</th></tr></thead><tbody><tr><td><strong>实物剪影</strong></td><td>🏫 学校、🏥 医院、🌉 桥</td><td>建筑/设施类（玩家认得实物）</td></tr><tr><td><strong>剖面/符号</strong></td><td>道路断面、车道线、坡道箭头</td><td><strong>道路类</strong>（实物剪影在此无效——一条路没有剪影）</td></tr><tr><td><strong>抽象记号</strong></td><td>▶ 播放、⏸ 暂停、⟲ 重来</td><td>播放控制</td></tr></tbody></table></div>
+<p>⛔ <strong>同一族里不许混</strong>：道路组 6 个子工具<strong>全部用剖面语汇</strong>（路面分层、车道数、坡度）， 不要一个用"路的照片"、一个用"箭头"。这是图标成套感的核心。</p>
+<h4 id="4-9-3-图标清单-约-106-个-一次画完">4.9.3 图标清单（约 106 个，一次画完）</h4>
+<div class="tw"><table><thead><tr><th>位置</th><th>数量</th><th>备注</th></tr></thead><tbody><tr><td>顶栏</td><td>4</td><td>日期/收入/人口/温度</td></tr><tr><td>底部工具组</td><td>8</td><td>道路/区划/建筑/市政/服务/产业/地形/拆除</td></tr><tr><td>底部子工具</td><td><strong>50</strong></td><td>最大一批，按组分子目录</td></tr><tr><td>左侧面板组</td><td>8</td><td>总览/人口/经济/土地/交通/市政/环境/民生</td></tr><tr><td>左侧视图</td><td><strong>28</strong></td><td>每个面板一个</td></tr><tr><td>界面入口</td><td>8</td><td>菜单/存档/设置/关于/Mod/图表/通知/政策</td></tr></tbody></table></div>
+<p>⚠ <strong>子工具 50 个 + 视图 28 个是真正的量</strong>，其余都是小头。所以图标工作要<strong>按组并行</strong>， 不要"一张张画"。</p>
+<h4 id="4-9-4-交付格式">4.9.4 交付格式</h4>
+<pre class="code" data-lang="text"><code>assets/ui/icons/{family}/{name}.svg          源文件（24×24，stroke 2，currentColor）
+assets/ui/icons/{family}/{name}@2x.svg       或直接导出 48×48 PNG 图集
+config/ui/icons.json                          name → 语义 key 的映射（代码按 key 取）</code></pre>
+<p>⚠ <strong><code>currentColor</code> 是必须的</strong>：颜色由代码给，不由图标文件写死。 否则"选中态用 accent 色"这条做不了。</p>
+<p>⚠ 图标文件<strong>不进 git 的二进制白名单问题</strong>：SVG 是文本，可以入库；PNG 图集按 <code>assets/**</code> 规则忽略 （见 <code>.gitignore</code>）。</p>
+<h4 id="4-9-5-图标-数字-角标规则">4.9.5 图标 + 数字：角标规则</h4>
+<p>有些图标必须带数字，否则信息缺失（<code>21</code> §7.6 已定"只允许面板角标"）：</p>
+<div class="tw"><table><thead><tr><th>场景</th><th>角标</th><th>位置</th></tr></thead><tbody><tr><td>问题清单</td><td>未处理问题数</td><td>右上，红点 + 数字（&gt;99 显示 <code>99+</code>）</td></tr><tr><td>通知中心</td><td>未读条数</td><td>同上</td></tr><tr><td>政策面板</td><td>可解锁数</td><td>同上，accent 色</td></tr><tr><td>在建工程</td><td>排队数</td><td><strong>不做角标</strong>（顶栏已有"在建 12 / 排队 31"，重复会乱）</td></tr></tbody></table></div>
+<p>⚠ 角标<strong>不加在子工具上</strong>——子工具是操作，不是状态；给操作加角标会让人以为"这个工具坏了"。</p>
+<hr>
+<h2 id="五-状态-五态-三种数据态">五、状态：五态 + 三种数据态</h2>
+<h3 id="5-1-五态-每个可交互元素都要有">5.1 五态（每个可交互元素都要有）</h3>
+<div class="tw"><table><thead><tr><th>态</th><th>视觉</th><th>时长</th></tr></thead><tbody><tr><td><code>normal</code></td><td>底 <code>rgba(255,255,255,0.06)</code></td><td>—</td></tr><tr><td><code>hover</code></td><td>底 <code>0.10</code> + 文字提亮到 1.0</td><td>80 ms</td></tr><tr><td><code>pressed</code></td><td>底 <code>0.16</code>，<strong>整体下移 1 lu</strong></td><td>立即</td></tr><tr><td><code>disabled</code></td><td>底 <code>0.03</code> + 文字 0.26</td><td>—</td></tr><tr><td><strong><code>focus</code></strong></td><td><strong>外框 2 lu accent，内缩 2 lu</strong></td><td>立即</td></tr></tbody></table></div>
+<p>⚠ <code>disabled</code> <strong>必须给原因</strong>（不能只是灰掉）：按钮下方或 tooltip 写"需要 ¥500 万，当前 ¥120 万"。 灰按钮不给理由是玩家最讨厌的设计之一。</p>
+<p>⚠ <strong><code>focus</code> 只在键盘操作时显示</strong>（<code>focus_visible</code>）：鼠标点击不画焦点环，否则画面到处是框。</p>
+<h3 id="5-2-空态-三个要素缺一不可">5.2 空态（三个要素缺一不可）</h3>
+<div class="tw"><table><thead><tr><th>要素</th><th>说明</th></tr></thead><tbody><tr><td><strong>说明</strong></td><td>为什么空（"还没有存档"）</td></tr><tr><td><strong>动作</strong></td><td>一个可执行按钮（"开新游戏"）</td></tr><tr><td><strong>不装</strong></td><td>不放插画、不放"暂时没有数据哦"这种废话</td></tr></tbody></table></div>
+<p>⚠ 每个列表/面板都要有空态。当前 <code>panel_info</code> 在数值缺失时显示 <code>—</code>，那是<strong>数据缺失</strong>不是空态， 两者要分开：数据缺失 → 保持 <code>—</code>；列表真为空 → 空态。</p>
+<h3 id="5-3-加载态">5.3 加载态</h3>
+<div class="tw"><table><thead><tr><th>条件</th><th>表现</th></tr></thead><tbody><tr><td>&lt; 300 ms</td><td><strong>什么都不显示</strong>（避免闪烁）</td></tr><tr><td>≥ 300 ms</td><td>该区域一行 small"读取中…" + 顶部 2 lu 进度条</td></tr><tr><td>可预知进度</td><td>用进度条（如读档）</td></tr><tr><td>不可预知</td><td>用不确定态（循环条）</td></tr></tbody></table></div>
+<p>⛔ <strong>不用骨架屏</strong>：HUD 组件太小，骨架屏比内容还占地方。</p>
+<h3 id="5-4-错误态">5.4 错误态</h3>
+<div class="tw"><table><thead><tr><th>场景</th><th>表现</th></tr></thead><tbody><tr><td>列表读取失败</td><td>区域内一行错误摘要 + "重试"</td></tr><tr><td>操作失败（存档/读档）</td><td>确认框（<code>22</code> §4.15），<strong>说明后果</strong>（"存档未写入，原档未受影响"）</td></tr><tr><td>致命失败（Mod 崩溃）</td><td>该 Mod 标红禁用，<strong>不阻塞启动</strong></td></tr></tbody></table></div>
+<p>⚠ <strong>错误信息必须包含"下一步"</strong>，不能只说"失败了"。</p>
+<hr>
+<h2 id="六-动效">六、动效</h2>
+<h3 id="6-1-时长表-唯一权威">6.1 时长表（唯一权威）</h3>
+<div class="tw"><table><thead><tr><th>场景</th><th>时长</th><th>缓动</th></tr></thead><tbody><tr><td>hover / 颜色变化</td><td><strong>80 ms</strong></td><td>linear</td></tr><tr><td>状态切换（选中、展开）</td><td><strong>150 ms</strong></td><td>ease_out</td></tr><tr><td>面板进入/退出</td><td><strong>200 ms</strong></td><td>进 ease_out / 出 ease_in</td></tr><tr><td>界面转场（L0↔L2）</td><td><strong>300 ms</strong></td><td>ease_in_out</td></tr><tr><td>相机飞行（定位）</td><td><strong>1200 ms</strong></td><td>ease_in_out，可打断</td></tr><tr><td>通知侧滑入</td><td>250 ms / 停留 5 s / 250 ms 滑出</td><td>—</td></tr><tr><td>主菜单背景</td><td>极慢（≥20 s 循环）</td><td>linear</td></tr></tbody></table></div>
+<p>⚠ <strong>超过 300 ms 的界面转场一律不要</strong>：城建游戏里玩家一天要开关几十次面板， 400 ms 的动画一天会浪费两分钟。</p>
+<h3 id="6-2-禁用动效的场景-重要-违反会难用">6.2 禁用动效的场景（重要，违反会难用）</h3>
+<div class="tw"><table><thead><tr><th>场景</th><th>为什么不能动</th></tr></thead><tbody><tr><td><strong>跟随卡片位移</strong></td><td>用插值跟随（<code>21</code> §4.3），<strong>不做 200 ms 缓动</strong>——会"飘"</td></tr><tr><td><strong>数值刷新</strong></td><td>数字变化<strong>不做滚动/跳动</strong>，直接替换。滚动数字看着炫，但玩家要读的是值</td></tr><tr><td><strong>时间加速时的动画</strong></td><td>10x 速度下所有过渡按真实时间还是游戏时间？→ <strong>统一按真实时间</strong>，但<strong>数量减少</strong></td></tr><tr><td>鼠标悬停时的连续切换</td><td>连续划过 10 个按钮，每个都播 80 ms 会糊成一片 → hover 用<strong>即时</strong>（0 ms），只有非连续变化才 80 ms</td></tr></tbody></table></div>
+<h3 id="6-3-减少动画开关">6.3 减少动画开关</h3>
+<p><code>设置 → 界面 → 减少动画</code>（<code>22</code> §4.6）：开启后所有 ≥150 ms 的动画降到 <strong>0 ms</strong>， 相机飞行改为<strong>瞬移</strong>。这是前庭功能障碍玩家的必需项，不是可选。</p>
+<hr>
+<h2 id="七-焦点与键盘导航">七、焦点与键盘导航</h2>
+<div class="tw"><table><thead><tr><th>规则</th><th>说明</th></tr></thead><tbody><tr><td><strong>Tab 顺序</strong></td><td>按<strong>视觉顺序</strong>（上→下、左→右），不按节点树顺序。用 <code>focus_neighbor_*</code> 显式指定</td></tr><tr><td><strong>焦点环</strong></td><td>2 lu accent，内缩 2 lu（不遮挡内容）</td></tr><tr><td><strong>模态焦点陷阱</strong></td><td>打开模态（确认框/暂停菜单）时，Tab 循环<strong>限制在模态内</strong>，不能跑到背后的 HUD</td></tr><tr><td><strong>Esc 归还焦点</strong></td><td>关闭模态后，焦点回到<strong>打开它的那个控件</strong></td></tr><tr><td><strong>初始焦点</strong></td><td>每个界面打开时给一个<strong>明确默认</strong>（如确认框默认在"取消"，<code>22</code> §4.15）</td></tr><tr><td><strong>方向键</strong></td><td>列表/网格内可用方向键移动；<code>Home</code>/<code>End</code> 到首尾</td></tr></tbody></table></div>
+<p>⚠ <strong>不能有"孤儿焦点"</strong>：Tab 到某个控件时看不见焦点环 = 玩家迷失。</p>
+<hr>
+<h2 id="八-输入与中文输入法-ime">八、输入与中文输入法（IME）</h2>
+<blockquote>这是中文本土游戏必须处理、但英文教程从不提的一块。</blockquote>
+<h3 id="8-1-需要文字输入的地方-只有-4-处">8.1 需要文字输入的地方（只有 4 处）</h3>
+<div class="tw"><table><thead><tr><th>场景</th><th>长度上限</th><th>允许字符</th></tr></thead><tbody><tr><td>城市名</td><td><strong>16 字符</strong></td><td>中文/字母/数字/空格/<code>·</code> <code>-</code></td></tr><tr><td>存档备注</td><td>32 字符</td><td>同上</td></tr><tr><td>路名重命名</td><td><strong>12 字符</strong></td><td>同上</td></tr><tr><td>搜索（面板过滤）</td><td>32 字符</td><td>任意</td></tr></tbody></table></div>
+<p>⚠ <strong>长度按"字符"算，不按字节</strong>：一个汉字在 UTF-8 里是 3 字节， 若按字节限 16 会只让输入 5 个汉字。用 <code>String.length()</code>（Godot 4 返回字符数）。</p>
+<h3 id="8-2-ime-四条硬规则">8.2 IME 四条硬规则</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>违反后果</th></tr></thead><tbody><tr><td>1</td><td>输入框必须<strong>接收预编辑文本</strong>（pending/preedit），并<strong>在框内显示拼音</strong></td><td>玩家看不见自己在打什么</td></tr><tr><td>2</td><td>输入中文时<strong>不能用 <code>key_pressed(KEY_ENTER)</code> 判断提交</strong>——回车是"确认候选词"</td><td>拼音没上屏就提交，城市名变成"beijing"</td></tr><tr><td>3</td><td>提交用<strong>输入框的 <code>text_submitted</code> 信号</strong>（IME 完成后才触发）</td><td>同上</td></tr><tr><td>4</td><td>输入时<strong>禁用游戏快捷键</strong>（空格暂停、F5 存盘）</td><td>打"北京"时游戏暂停了</td></tr></tbody></table></div>
+<p>⚠ 第 4 条最容易漏：<code>Space</code> 是暂停键，而拼音输入时经常按空格选词。</p>
+<h3 id="8-3-非法字符">8.3 非法字符</h3>
+<p>禁 <code>\ / : * ? " &amp;lt; &amp;gt; |</code>（文件名与路径安全）+ 禁首尾空格 + 禁连续空格。 校验在<strong>失焦时</strong>做，不是逐字阻止（逐字阻止会让 IME 无法工作）。</p>
+<p>⚠ 城市名会进存档文件名，所以必须过滤。空名时回落到默认名（<code>22</code> §4.3）。</p>
+<hr>
+<h2 id="九-右键语义链与对象操作-按-cs1-2026-11-27-改">九、右键语义链与对象操作（按 CS1，2026-11-27 改）</h2>
+<blockquote>开发者：「<strong>道路修建逻辑和视角移动按照 CS1 的来</strong>」。<br>查 <code>reference/cs1-full-spec/08-ui-dataflow.md</code> §3.5 / §4.3，CS1 的右键是 <strong><code>Cancel</code></strong>，<br><strong>不弹上下文菜单</strong>。我上一版写的"右键菜单"是错的，已改。</blockquote>
+<h3 id="9-1-cs1-的右键语义链-确认">9.1 CS1 的右键语义链【确认】</h3>
+<div class="tw"><table><thead><tr><th>当前状态</th><th>右键行为</th></tr></thead><tbody><tr><td><strong>工具处于多段操作中</strong></td><td>⭐ <strong>取消当前这一个控制点</strong>（<code>CancelNode()</code>，工具保留）</td></tr><tr><td><strong>工具空闲</strong>（工具已选中但没在画）</td><td><strong>退出工具</strong> → <code>DefaultTool</code></td></tr><tr><td><strong>默认工具 + 面板打开</strong></td><td><strong>关闭面板</strong></td></tr><tr><td><strong>默认工具 + 信息视图</strong></td><td>切回 None</td></tr></tbody></table></div>
+<blockquote>右键粒度见源码 <code>NetTool.cs:329</code> → <code>CancelNode()</code>：<strong>按一个控制点回退</strong>，不是按"一段"。</blockquote>
+<p>⚠ <strong>关键：面板优先于工具</strong>【确认】。所以"按 Esc/右键想取消正在拉的路"会<strong>先关掉已打开的面板</strong>。 原文对这条的注释是"<strong>复刻时必须保留这个顺序，否则操作手感差异明显</strong>"。</p>
+<p>⚠ <strong>退出工具有三条等价路径</strong>：<code>Esc</code> / <strong>右键</strong> / <strong>再次点击同一个工具栏按钮</strong>。</p>
+<h3 id="9-2-旋转是中键-不是右键-2026-11-27-二次修正-源码实证">9.2 ⚠ 旋转是<strong>中键</strong>，不是右键（2026-11-27 二次修正，源码实证）</h3>
+<blockquote>上一版我写"右键拖 = 旋转"。<strong>查源码后是错的。</strong></blockquote>
+<p><code>DefaultSettings.cs:120</code>：</p>
+<pre class="code" data-lang="csharp"><code>public static readonly InputKey cameraMouseRotate =
+    SavedInputKey.Encode(KeyCode.Mouse2, control: false, shift: false, alt: false);</code></pre>
+<p><strong><code>Mouse2</code> 是鼠标中键</strong>（Unity：Mouse0 左 / Mouse1 右 / Mouse2 中）。 所以 CS1 的真实分工是：</p>
+<div class="tw"><table><thead><tr><th>键</th><th>职责</th></tr></thead><tbody><tr><td><strong>左键</strong></td><td>建造 / 选择</td></tr><tr><td><strong>右键</strong></td><td>⭐ <strong><code>Cancel</code></strong>（取消当前点或退出工具）——<strong>没有第二种含义</strong></td></tr><tr><td><strong>中键按住拖</strong></td><td>⭐ <strong>旋转视角</strong></td></tr></tbody></table></div>
+<p>⚠ <strong>所以"右键拖 vs 短按"的阈值区分根本不存在</strong>——那是我的臆测。CS1 用两个不同的键， <strong>不存在歧义，也不需要阈值</strong>。这比我原来那套方案更简单也更可靠。</p>
+<p>⚠ 但<strong>光标锁定</strong>这个细节保留（源码 <code>CameraController.cs:583</code>）：</p>
+<pre class="code" data-lang="csharp"><code>if (vector.magnitude &gt; 0.05f &amp;&amp; Cursor.visible)
+{
+    Cursor.visible = false;
+    Cursor.lockState = CursorLockMode.Locked;
+}</code></pre>
+<p><strong>按下中键开始转视角时，光标隐藏并锁定到屏幕中心</strong>；松开恢复。 ⚠ 这条对手感影响很大：不锁光标，鼠标会转出窗口，视角就停了。</p>
+<h3 id="9-3-对象操作放哪-底部操作条-不是右键菜单">9.3 对象操作放哪：<strong>底部操作条</strong>，不是右键菜单</h3>
+<p>CS1 选中一栋建筑后，<strong>操作按钮出现在底部面板</strong>，不是右键。我们照做：</p>
+<div class="tw"><table><thead><tr><th>选中对象</th><th>底部操作条显示</th></tr></thead><tbody><tr><td>建筑（已建成）</td><td>详情 · 拆除 · 重命名（小区）</td></tr><tr><td>建筑（在建）</td><td>详情 · 取消工程 · 设为优先</td></tr><tr><td>道路段</td><td>详情 · 升级 · 拆除</td></tr><tr><td>设施</td><td>详情 · 启停 · 拆除</td></tr><tr><td>空地/地块</td><td>详情 · 划区 · 出让</td></tr><tr><td>Agent/车辆</td><td>详情（<strong>只能看，不能操作</strong>，<code>21</code> §六）</td></tr></tbody></table></div>
+<p>⚠ <strong>操作条只在有选中时出现</strong>，且<strong>最多 4 个按钮</strong>（多了要收进"更多"）。 ⚠ 按钮文案<strong>动词化</strong>（"拆除"不是"确定"，<code>22</code> §六 已定）。</p>
+<p>⚠ <strong>不做右键菜单</strong>的理由（不只是"像 CS1"）： 右键在建造时是高频键（取消一段），<strong>弹菜单会打断连续建造</strong>—— 画一条长路时每画错一段就弹一次菜单，完全没法用。</p>
+<hr>
+<h2 id="九-五-交互总表-鼠标-键盘-选择-批量-2026-11-27-补">九·五 交互总表：鼠标 / 键盘 / 选择 / 批量（2026-11-27 补）</h2>
+<blockquote>开发者：「<strong>UI 方面应该还有欠缺</strong>」。<br><code>13</code> §三 只定了"三种基本动作"（拖笔画线 / 框选刷区 / 点放设施），<br>但<strong>没有一张表说清"哪个键在哪个状态下干什么"</strong>。这一节就是那张表。</blockquote>
+<h3 id="9-5-1-鼠标语义-按状态-不按按钮">9.5.1 鼠标语义（按<strong>状态</strong>，不按按钮）</h3>
+<p>⚠ <strong>同一个按键在不同状态含义不同</strong>，这是必须写死的，否则实现会互相打架。</p>
+<div class="tw"><table><thead><tr><th>状态</th><th>左键</th><th>右键</th><th><strong>中键按住拖</strong></th><th>滚轮</th></tr></thead><tbody><tr><td><strong>空闲</strong>（无工具无选中）</td><td><strong>选中</strong>光标下对象</td><td>关面板（若有）</td><td>⭐ <strong>旋转视角</strong>（光标锁定）</td><td>朝光标缩放</td></tr><tr><td><strong>空闲 + 有选中</strong></td><td>选中另一个 / 空白取消</td><td>关面板 / 取消选中</td><td>旋转视角</td><td>缩放</td></tr><tr><td><strong>工具态</strong>（已选子工具）</td><td><strong>落点/执行</strong></td><td>⭐ <strong>退出工具</strong></td><td>旋转视角</td><td>缩放</td></tr><tr><td><strong>正在画</strong>（多段操作中）</td><td>落下这一段</td><td>⭐ <strong>取消当前这一点</strong>（工具保留）</td><td>旋转视角</td><td>缩放</td></tr><tr><td><strong>拖框选中</strong></td><td>拖出选框</td><td>取消框选</td><td>旋转视角</td><td>—</td></tr><tr><td><strong>悬停对象</strong></td><td>（不选中）显示跟随卡片</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>⚠ <strong>中键唯一的职责就是旋转</strong>：CS1 里中键<strong>不用于平移</strong>（平移只有 WASD 与屏幕边缘）。 ⚠ <strong>右键只有一个含义：Cancel</strong>（源码 <code>NetTool.cs:329</code> → <code>CancelNode()</code>）。 没有"菜单"，也没有"拖=旋转"，所以<strong>不需要任何阈值判断</strong>。 ⚠ <strong>平移只有两条路</strong>：<code>WASD</code> 和 <strong>屏幕边缘</strong>（<code>edgeScrolling</code> 默认开）。</p>
+<h3 id="9-5-2-相机">9.5.2 相机</h3>
+<p><strong>按 CS1 源码的键位</strong>（<code>DefaultSettings.cs:112–132</code>，全部【源码确认】）：</p>
+<div class="tw"><table><thead><tr><th>功能</th><th>默认键</th><th>源码</th></tr></thead><tbody><tr><td>左 / 右</td><td><code>A</code> / <code>D</code></td><td><code>cameraMoveLeft/Right</code></td></tr><tr><td>前 / 后</td><td><code>W</code> / <code>S</code></td><td><code>cameraMoveForward/Backward</code></td></tr><tr><td>⭐ <strong>旋转（鼠标）</strong></td><td><strong>中键按住拖</strong></td><td><code>cameraMouseRotate = Mouse2</code></td></tr><tr><td>左转 / 右转</td><td><code>Q</code> / <code>E</code></td><td><code>cameraRotateLeft/Right</code></td></tr><tr><td>抬头 / 低头</td><td><code>R</code> / <code>F</code></td><td><code>cameraRotateUp/Down</code></td></tr><tr><td>拉近 / 拉远</td><td><code>Z</code> / <code>X</code></td><td><code>cameraZoomCloser/Away</code></td></tr><tr><td>缩放</td><td>滚轮（可关，<strong>默认开</strong>）</td><td><code>mouseWheelZoom = true</code></td></tr><tr><td>平移（辅助）</td><td><strong>屏幕边缘</strong>（可关，<strong>默认开</strong>）</td><td><code>edgeScrolling = true</code></td></tr><tr><td>反转 Y 轴</td><td>设置项（默认关）</td><td><code>invertYMouse = false</code></td></tr></tbody></table></div>
+<p><strong>三个从源码读出来的手感细节</strong>（文档里没有，但决定手感）：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>实现</th><th>为什么重要</th></tr></thead><tbody><tr><td>1</td><td><strong>速度式而非位置式</strong>：<code>m_angleVelocity</code> / <code>m_velocity</code> / <code>m_zoomVelocity</code> 累加后积分</td><td>松手后<strong>有惯性、会滑一小段</strong>。直接改位置会"硬"，像拖图片</td></tr><tr><td>2</td><td><strong>滚轮是速度式</strong>：<code>m_zoomVelocity += axis * (-20f)</code></td><td>滚动是"给一个推力"，不是"设一个高度"。连滚会加速</td></tr><tr><td>3</td><td><strong>边缘滚动 10 px 判定 + 按接近程度线性给速度</strong></td><td>不是"碰边就满速"，越靠边越快，手感更可控</td></tr></tbody></table></div>
+<p>⚠ <strong>边缘滚动的方向</strong>（源码）：把鼠标位置相对屏幕中心归一化后作为移动方向， 所以<strong>鼠标在下方 = 相机向前</strong>（往屏幕深处走）。这是 CS1 的实际行为，不要凭直觉改成"向上"。</p>
+<p>⚠ <strong>轨迹</strong>：<code>m_angleVelocity += vector <em> (12f </em> sensitivity * multiplier)</code> —— 旋转速度与鼠标位移成正比， <code>m_invertYMouse</code> 只翻转纵向。</p>
+<h3 id="9-5-3-选择与多选">9.5.3 选择与多选</h3>
+<div class="tw"><table><thead><tr><th>操作</th><th>行为</th></tr></thead><tbody><tr><td>单击</td><td>选中<strong>单个</strong>（优先级 <code>agent → 设施 → 建筑 → 地块</code>，<code>21</code> §三）</td></tr><tr><td><code>Shift</code> + 单击</td><td><strong>加选</strong></td></tr><tr><td><code>Ctrl</code> + 单击</td><td><strong>减选</strong></td></tr><tr><td><strong>拖框</strong></td><td>框选（<strong>仅空闲态</strong>；超过 2000 个时只选最近的 2000 并提示）</td></tr><tr><td><strong>双击</strong></td><td>⭐ <strong>选中全部同类</strong>（同 archetype 的所有已建成建筑）</td></tr><tr><td><code>Ctrl + A</code></td><td>全选<strong>当前视图内</strong>的同类（不是全城——全城 15 万栋会卡）</td></tr><tr><td><code>Esc</code></td><td><strong>逐层取消</strong>：卡片 → 选中 → 工具 → 建造模式 → 暂停菜单（<code>22</code> §五 已定）</td></tr><tr><td>点空白</td><td>取消选中（<strong>不取消工具</strong>——工具要靠右键或 Esc 退）</td></tr></tbody></table></div>
+<p>⚠ <strong>多选上限 2000</strong>：这是性能边界，不是设计偏好。 ⚠ <strong>多选时只显示"共性信息"</strong>（"12 栋住宅，平均 11 层，2 栋有问题"）， <strong>不显示某一个的详情</strong>——否则玩家会以为选中的是一栋。</p>
+<h3 id="9-5-4-批量操作-什么能批-什么不能批">9.5.4 批量操作：什么能批、什么不能批</h3>
+<div class="tw"><table><thead><tr><th>能批量</th><th>不能批量</th><th>为什么</th></tr></thead><tbody><tr><td>拆除（带二次确认）</td><td><strong>重命名</strong></td><td>一栋楼一个名字，批量起名无意义</td></tr><tr><td>设为优先 / 取消工程</td><td><strong>调参数</strong>（政策/税率）</td><td>参数是全局或分区的，不是逐栋的</td></tr><tr><td>升级道路（<strong>同类型同宽度</strong>才允许）</td><td>单栋编辑（进编辑器）</td><td><code>27</code> 的编辑器是一次一栋</td></tr><tr><td>应用分区政策</td><td>移动建筑</td><td>建筑不能搬（拆了重建）</td></tr></tbody></table></div>
+<p>⚠ <strong>批量拆除必须二次确认并显示总和</strong>（"拆除 12 栋，返还 ¥340 万？"）， <strong>不允许"批量拆"绕过确认</strong>——这是玩家最痛的误操作。 ⚠ <strong>"升级道路"只允许同宽度</strong>：4 车道升 6 车道要重新征地，不能批量（会撞红线）。</p>
+<h3 id="9-5-5-快捷键总表-唯一权威">9.5.5 快捷键总表（唯一权威）</h3>
+<div class="tw"><table><thead><tr><th>键</th><th>功能</th><th>备注</th></tr></thead><tbody><tr><td><code>Space</code></td><td><strong>暂停 / 继续</strong></td><td>⚠ <strong>输入框聚焦时必须禁用</strong>（<code>§八</code> 已定：打拼音选词天天按空格）</td></tr><tr><td><code>1</code> <code>2</code> <code>3</code></td><td>速度 1× / 3× / 5×</td><td>与 <code>02</code> 的时间控制一致</td></tr><tr><td><code>P</code></td><td><strong>规划 ⇄ 模拟</strong>（R36）</td><td>最常用，必须是单键</td></tr><tr><td><code>Tab</code></td><td>展开/收起左栏</td><td>不循环切面板（循环切换会迷路）</td></tr><tr><td><code>F</code></td><td>定位到选中</td><td></td></tr><tr><td><code>Del</code></td><td>拆除选中（<strong>需确认</strong>）</td><td>与底部操作条"拆除"同效</td></tr><tr><td><code>F5</code> / <code>F9</code></td><td>快速存档 / 快速读档</td><td>F9 <strong>需确认</strong>（会丢未存进度）</td></tr><tr><td><code>M</code></td><td>地图模式选择器</td><td>热力图/区划/交通</td></tr><tr><td><code>C</code></td><td>拍照模式</td><td>不暂停游戏，只隐藏 HUD</td></tr><tr><td><code>H</code></td><td>帮助/快捷键表</td><td></td></tr><tr><td><code>Esc</code></td><td>逐层退出</td><td>见 9.5.3</td></tr><tr><td><code>Ctrl + Z</code></td><td>⛔ <strong>不做</strong></td><td><code>22</code> §六 已定：回滚三套状态代价过高，替代是"拆除全额退款 + 存档"</td></tr></tbody></table></div>
+<p>⚠ <strong>所有快捷键可在设置里重绑</strong>（<code>22</code> §4.10），且必须检测冲突。 ⚠ <strong>不做手柄</strong>：城市建造需要精确指向，手柄适配是另一个量级的工作，且目标用户是键鼠。</p>
+<h3 id="9-5-6-吸附与对齐-不做这个-玩家会画出一堆歪线">9.5.6 吸附与对齐（不做这个，玩家会画出一堆歪线）</h3>
+<div class="tw"><table><thead><tr><th>对象</th><th>吸附</th></tr></thead><tbody><tr><td>道路端点</td><td>吸附到<strong>已有路口 8 m 内</strong>；角度吸附 15°；<strong>平行/垂直接近时强制对齐</strong></td></tr><tr><td>建筑</td><td>吸附 0.5 m 网格 + <strong>贴齐地块边界</strong>（不允许多占 0.2 m 越红线）</td></tr><tr><td>设施</td><td>吸附到<strong>地块中心或路口角</strong>（不自由摆放）</td></tr><tr><td>编辑器内模块</td><td>0.5 m + 15°（<code>27</code> §六）</td></tr></tbody></table></div>
+<p>⚠ <strong>"平行/垂直强制对齐"是道路手感的关键</strong>：玩家想画正南正北的棋盘路网， 手完全画不直；<strong>接近 0°/90°（±5°内）时直接吸附</strong>，路网才会整齐。 ⚠ 但<strong>必须能关</strong>（按住 <code>Alt</code> 临时关闭），否则画不出自然弯曲的老城路网。</p>
+<h3 id="9-5-7-手势冲突裁决-写死-否则实现期会吵">9.5.7 手势冲突裁决（写死，否则实现期会吵）</h3>
+<div class="tw"><table><thead><tr><th>冲突</th><th>裁决</th></tr></thead><tbody><tr><td>框选 vs 相机平移</td><td><strong>左键拖 = 框选；平移只有 WASD 与屏幕边缘</strong>（中键用于旋转，见 §9.5.1）</td></tr><tr><td>画路 vs 框选</td><td><strong>有工具时左键拖 = 画线</strong>，框选只在空闲态</td></tr><tr><td>右键（Cancel） vs 中键（旋转）</td><td><strong>两个不同的键，无冲突</strong>——这正是 CS1 用中键旋转的原因</td></tr><tr><td>正在画路时中键</td><td><strong>仍可旋转</strong>（中键不参与建造，不会误操作）</td></tr><tr><td>拖拽 vs 单击</td><td><strong>位移 &gt; 4 lu 才算拖拽</strong>，否则算单击（避免手抖误操作）</td></tr><tr><td>双击 vs 两次单击</td><td><strong>350 ms 内两次单击</strong>算双击；但<strong>画路时禁用双击</strong>（会误选同类）</td></tr></tbody></table></div>
+<hr>
+<h2 id="十-ui-性能预算">十、UI 性能预算</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>预算</th><th>为什么</th></tr></thead><tbody><tr><td>HUD 常驻节点数</td><td><strong>≤ 300</strong></td><td>Godot 里节点本身有开销，比 draw call 更贵</td></tr><tr><td>UI 层 draw call</td><td><strong>≤ 40</strong></td><td>图集合并后应更低</td></tr><tr><td>文字更新</td><td><strong>只在值变化时</strong></td><td><code>set_text</code> 每帧调用会触发字形重排</td></tr><tr><td><code>queue_redraw()</code></td><td><strong>禁止每帧</strong></td><td>只在实际数据变化时调</td></tr><tr><td>面板构建</td><td><strong>惰性</strong>（打开时才建）</td><td>28 个面板不能常驻</td></tr><tr><td>缩略图</td><td><strong>保存时生成</strong>，不实时渲染</td><td>N 个 viewport 会炸（<code>22</code> §4.4）</td></tr></tbody></table></div>
+<p>⚠ <strong>文字是 UI 最大的隐性开销</strong>：中文每字形都要光栅化。28 个面板若常驻显示数值， 每帧重排的开销足以拖掉 5 ms。所以"惰性 + 只在变化时更新"不是优化，是底线。</p>
+<hr>
+<h2 id="十一-验收点">十一、验收点</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>断言</th><th>怎么验</th></tr></thead><tbody><tr><td><strong>UIS-1</strong></td><td>新增 UI 代码里 <code>position = Vector2(</code> 只用于"整体块定位"，<strong>同级元素全用 Container</strong></td><td>静态检查（<code>lint</code> 可查计数增长率）</td></tr><tr><td><strong>UIS-2</strong></td><td><code>hud.gd</code> / <code>toolbar.gd</code> 无硬编码宽度常量（<code>RAIL_W</code> 等），全部来自 <code>layout.json</code></td><td>静态检查</td></tr><tr><td><strong>UIS-3</strong></td><td>100 / 125 / 150% 三档下，<strong>顶栏、底栏、左栏均无重叠与截断</strong>；150% 下按 §2.4 隐藏温度</td><td>逐档截图比对</td></tr><tr><td><strong>UIS-4</strong></td><td>1280×720 下进入紧凑模式且可用；&lt; 1280×720 给出明确提示后退出</td><td>手测</td></tr><tr><td><strong>UIS-5</strong></td><td>每个可交互元素五态齐全，<strong>disabled 必带原因文案</strong></td><td>遍历检查</td></tr><tr><td><strong>UIS-6</strong></td><td>每个列表有空态；加载 ≥300 ms 才显示；错误态带"下一步"</td><td>手测三种情况</td></tr><tr><td><strong>UIS-7</strong></td><td>界面转场 ≤300 ms；跟随卡片与数值刷新<strong>无缓动</strong>；减少动画开关生效</td><td>手测 + 计时</td></tr><tr><td><strong>UIS-8</strong></td><td>模态焦点陷阱生效；<code>Esc</code> 关闭后焦点回到打开者；纯键盘可完成存档/读档/设置全部操作</td><td>手测（不碰鼠标）</td></tr><tr><td><strong>UIS-9</strong></td><td>中文输入：输入"天长市"能正常上屏；<strong>输入过程中按空格不会暂停游戏</strong>；长度按字符计（16 字符可输入 16 个汉字）</td><td>手测 IME</td></tr><tr><td><strong>UIS-10</strong></td><td>HUD 常驻节点 ≤300、draw call ≤40；28 个面板全部关闭时无面板节点残留</td><td>性能剖析 + 节点树检查</td></tr><tr><td><strong>UIS-11</strong></td><td>⭐ 全部图标<strong>单色</strong>（无硬编码颜色），切换主题后自动跟随；缩到 16 px 仍可辨</td><td>抽查 20 个 + 主题切换</td></tr><tr><td><strong>UIS-12</strong></td><td>角标只出现在问题/通知/政策三处，<strong>子工具上没有任何角标</strong></td><td>遍历</td></tr><tr><td><strong>UIS-13</strong></td><td>⭐ 滚轮缩放<strong>朝光标</strong>（不是朝屏幕中心）：把光标放在屏幕角落缩放，该处对象不移动</td><td>手测</td></tr><tr><td><strong>UIS-14</strong></td><td>⭐ 道路接近平行/垂直（±5°）时<strong>强制吸附</strong>，路网可画出整齐棋盘；按住 <code>Alt</code> 可关</td><td>手测</td></tr><tr><td><strong>UIS-15</strong></td><td>多选上限 2000；超过时<strong>只选最近 2000 并提示</strong>，不静默丢弃</td><td>框选超量</td></tr><tr><td><strong>UIS-16</strong></td><td>⭐ 批量拆除<strong>二次确认并显示总数与返还金额</strong>，无法绕过</td><td>手测</td></tr><tr><td><strong>UIS-17</strong></td><td>输入框聚焦时<strong>所有游戏快捷键失效</strong>（尤其 <code>Space</code>）</td><td>手测 IME</td></tr><tr><td><strong>UIS-18</strong></td><td>位移 &lt;4 lu 视为单击，不触发拖拽（手抖不误操作）</td><td>手测</td></tr><tr><td><strong>UIS-19</strong></td><td>⭐ 画长路时右键<strong>第一次只取消当前一段</strong>，工具保留；再按才退出工具</td><td>手测</td></tr><tr><td><strong>UIS-20</strong></td><td>⭐ <strong>中键按住拖</strong>旋转视角（转时光标隐藏并锁定），<strong>右键任何时候都只做 Cancel</strong></td><td>手测</td></tr><tr><td><strong>UIS-21</strong></td><td>选中对象后操作按钮出现在<strong>底部操作条</strong>（≤4 个），<strong>无右键菜单</strong></td><td>手测</td></tr><tr><td><strong>UIS-22</strong></td><td>面板打开时，<code>Esc</code>/右键<strong>先关面板</strong>，不会先退工具（CS1 顺序）</td><td>手测</td></tr></tbody></table></div>
+<hr>
+<h2 id="十二-待定">十二、待定</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>待定</th><th>建议</th></tr></thead><tbody><tr><td>1</td><td>容器化（路线 B）何时完成</td><td><strong>新界面一律容器化</strong>，旧界面在"改到它"时顺手改；不专门排期</td></tr><tr><td>2</td><td>是否支持手柄</td><td>打磨年。<code>10</code> §4.2.3 已提"键盘与手柄也必须有三态"，但手柄导航需要独立焦点图</td></tr><tr><td>3</td><td>是否支持 21:9 / 超宽</td><td>支持（<code>stretch/aspect=keep</code> 会加黑边），但 HUD 靠边而不是靠中</td></tr><tr><td>4</td><td>界面转场要不要统一成"淡入淡出"</td><td><strong>要</strong>，不做位移/缩放转场（会晕）</td></tr><tr><td>5</td><td>字号设置与 UI 缩放是否重复</td><td><strong>不重复</strong>：缩放改所有元素大小，字号只改文字。两者叠加时字号优先</td></tr><tr><td>6</td><td>是否需要 RTL（阿拉伯语）</td><td>八语里没有阿语 → <strong>不需要</strong>。若以后加，布局镜像成本极高</td></tr></tbody></table></div>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-11-26</strong>：新建。起因：<code>22-ui-screens</code> 覆盖了"有哪些界面"，但**组件怎么建、怎么缩放、</li></ul>
+<p>  怎么响应<strong>完全没有。实测发现技术债：</strong>38 处绝对坐标、0 个 Container<strong>，   导致 <code>22</code> §5.3 的"UI 缩放不错位"必然不过。   本篇定：逻辑单位与三档缩放（含 150% 下的顶栏降级顺序）、布局网格、组件尺寸表、   五态 + 空/加载/错误三态、动效时长表与禁用场景、焦点与模态陷阱、   </strong>中文 IME 四条硬规则**、右键菜单冲突处置、UI 性能预算；验收 UIS-1~UIS-10。</p>
+<ul><li><strong>2026-11-27</strong>：⭐ 新增 <strong>§4.9 图标规范</strong>（开发者："CS1 很多采用图标来代替文字"）。</li></ul>
+<p>  此前只定了"图标按钮 44×44、图标 22"，<strong>没有图标本身的设计规范</strong>——而那才是"像专业工具还是像拼贴"的分界。   五条硬规则（<strong>单色线性 / 24 网格线宽 2 / 缩到 16 px 可辨 / 一族一次画完 / 禁用态不用变灰</strong>）；   ⚠ <strong>隐喻一致性</strong>：道路类必须用<strong>剖面语汇</strong>（实物剪影对路无效），同族不许混；   清单 <strong>约 106 个</strong>（子工具 50 + 视图 28 是大头，按组并行画）；   交付 <code>assets/ui/icons/<strong></code> + <code>config/ui/icons.json</code>，</strong>必须 <code>currentColor</code><strong>（否则做不了选中态）；   角标规则（问题/通知/政策有，</strong>子工具不加**）。</p>
+<ul><li><strong>2026-11-27（二）</strong>：⭐ 新增 <strong>§九·五 交互总表</strong>（开发者："UI 方面应该还有欠缺"）。</li></ul>
+<p>  <code>13</code> §三 只有"三种基本动作"，<strong>没有"哪个键在哪个状态干什么"的表</strong>。补七个部分：   ① <strong>鼠标语义按状态</strong>（空闲/有选中/工具态/框选/拖拽/悬停），右键三重含义定优先级，<strong>中键永远只平移</strong>；   ② <strong>相机</strong>：⚠ <strong>滚轮朝光标缩放</strong>（朝屏幕中心缩放会让人每缩一次就要重新找位置，2500 km² 上致命）、   俯仰限 25–89°、<strong>不允许翻滚</strong>；边缘滚动默认关（截图误触）；   ③ <strong>选择与多选</strong>：Shift 加选 / Ctrl 减选 / 双击选同类 / <strong>多选上限 2000</strong>（性能边界）；   ④ <strong>批量</strong>：能批的（拆除/设优先/同宽度道路升级）、<strong>不能批的</strong>（重命名/调参/移动），   ⚠ 批量拆除<strong>必须二次确认并显示总数与返还</strong>；   ⑤ <strong>快捷键总表</strong>（<code>Space</code> 暂停、<code>P</code> 模式切换、F5/F9、<code>Ctrl+Z</code> 明确不做）；   ⑥ <strong>吸附</strong>：⚠ <strong>道路接近平行/垂直 ±5° 强制吸附</strong>是路网整齐的关键，且<strong>必须能按住 <code>Alt</code> 关掉</strong>；   ⑦ <strong>手势冲突裁决</strong>（左键拖=框选、中键拖=平移；位移 &gt;4 lu 才算拖拽）。   验收加 <strong>UIS-13~18</strong>。</p>
+<ul><li><strong>2026-11-27（三）</strong>：⭐ <strong>右键与相机改为按 CS1</strong>（开发者："道路修建逻辑和视角移动按照 CS1 的来"）。</li></ul>
+<p>  查 <code>reference/cs1-full-spec/08-ui-dataflow.md</code> §3.5 / §4.3：   ⚠ <strong>CS1 的右键是 <code>Cancel</code>，不弹上下文菜单</strong>——我上一版写"右键菜单"是错的，已重写 §九。   ① <strong>右键语义链</strong>【确认】：多段操作中 → 取消当前一段（工具保留）；工具空闲 → 退出工具；   默认工具 + 面板打开 → 关面板。⚠ <strong>面板优先于工具</strong>（原文："复刻时必须保留这个顺序"）；   ② <strong>右键拖 = 旋转视角</strong>，与 Cancel 靠 <strong>位移 4 lu 阈值</strong>区分（与左键同一阈值）；   ⚠ <strong>正在画路时禁用旋转</strong>（容易误以为要取消）；   ③ <strong>对象操作移到「底部操作条」</strong>（CS1 做法，≤4 个按钮）——<strong>不做右键菜单</strong>，   真正的理由是"画长路时每错一段弹一次菜单，完全没法用"；   ④ <strong>相机</strong>：右键拖旋转 + WASD 平移 + 滚轮朝光标 + <strong>边缘滚动默认开</strong>（此前我写的"默认关"是错的）；   俯仰限 25–89°、<strong>不允许 roll</strong>；   ⑤ Esc 顺序改为<strong>面板优先于工具</strong>（与 <code>22</code> §4.16 同步）。   验收加 <strong>UIS-19~22</strong>。</p>
+<ul><li><strong>2026-11-27（四）</strong>：⚠⚠ <strong>二次修正：旋转是「中键」，不是右键</strong>（开发者："再看看源码，</li></ul>
+<p>  逆向出来的文档和实际手感还是有区别的"）。<strong>读 <code>cs1-decomp</code> 真实源码后</strong>：   ① <code>DefaultSettings.cs:120</code> → <strong><code>cameraMouseRotate = KeyCode.Mouse2</code></strong>（中键）。   所以"右键拖=旋转 / 短按=Cancel"<strong>是我的臆测，不存在</strong>——CS1 用两个不同的键，<strong>无需阈值区分</strong>；   ② 补全<strong>完整键位</strong>（源码确认）：<code>A/D/W/S</code> 平移 · <strong>中键拖旋转</strong> · <code>Q/E</code> 左右转 · <strong><code>R/F</code> 抬头低头</strong> ·   <code>Z/X</code> 拉近拉远 · 滚轮缩放（默认开）· <strong>边缘滚动默认开</strong> · <code>invertYMouse</code> 默认关；   ③ 补三条<strong>手感细节</strong>（文档里没有，源码里有）：<strong>速度式积分</strong>（松手有惯性）/ <strong>滚轮是推力不是设高度</strong> /   <strong>边缘滚动按接近程度线性给速度</strong>（不是碰边满速）；   ④ 补<strong>光标锁定</strong>（<code>CameraController.cs:583</code>）：转视角时光标隐藏 + <code>CursorLockMode.Locked</code>；   ⑤ 边缘滚动方向：鼠标在下方 = 相机<strong>向前</strong>（往屏幕深处），这是实际行为，别凭直觉改成"向上"。</p><div class="pager"><a href="design-23-construction.html">← 23 · 规划 / 模拟双模式与施工周期</a><a href="design-25-cost.html">25 · 造价、材料消耗与运维成本 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-先说一条技术债-不解决-缩放和设置页都做不了">一、先说一条技术债（不解决，缩放和设置页都做不了）</a><a class="l3" href="#1-1-三条路线">1.1 三条路线</a><a class="l2" href="#二-缩放与设计画布">二、缩放与设计画布</a><a class="l3" href="#2-1-逻辑单位-不是像素">2.1 逻辑单位（不是像素）</a><a class="l3" href="#2-2-三档缩放">2.2 三档缩放</a><a class="l3" href="#2-3-最小分辨率">2.3 最小分辨率</a><a class="l3" href="#2-4-150-下的顶栏降级-必须写死-否则会挤爆">2.4 150% 下的顶栏降级（必须写死，否则会挤爆）</a><a class="l3" href="#2-5-安全区">2.5 安全区</a><a class="l2" href="#三-布局网格-hud">三、布局网格（HUD）</a><a class="l2" href="#四-组件规范">四、组件规范</a><a class="l3" href="#4-1-按钮">4.1 按钮</a><a class="l3" href="#4-2-输入框">4.2 输入框</a><a class="l3" href="#4-3-下拉-选择器">4.3 下拉 / 选择器</a><a class="l3" href="#4-4-滑块-政策面板用">4.4 滑块（政策面板用）</a><a class="l3" href="#4-5-列表行">4.5 列表行</a><a class="l3" href="#4-6-表格-面板内的-kv-行">4.6 表格（面板内的 kv 行）</a><a class="l3" href="#4-7-卡片-跟随卡片">4.7 卡片（跟随卡片）</a><a class="l3" href="#4-8-工具提示">4.8 工具提示</a><a class="l3" href="#4-9-图标规范-2026-11-27-补-这是-cs1-界面最值得学的一处">4.9 ⭐ 图标规范（2026-11-27 补，这是 CS1 界面最值得学的一处）</a><a class="l4" href="#4-9-1-五条硬规则">4.9.1 五条硬规则</a><a class="l4" href="#4-9-2-隐喻一致性-不要混用两套语汇">4.9.2 隐喻一致性：不要混用两套语汇</a><a class="l4" href="#4-9-3-图标清单-约-106-个-一次画完">4.9.3 图标清单（约 106 个，一次画完）</a><a class="l4" href="#4-9-4-交付格式">4.9.4 交付格式</a><a class="l4" href="#4-9-5-图标-数字-角标规则">4.9.5 图标 + 数字：角标规则</a><a class="l2" href="#五-状态-五态-三种数据态">五、状态：五态 + 三种数据态</a><a class="l3" href="#5-1-五态-每个可交互元素都要有">5.1 五态（每个可交互元素都要有）</a><a class="l3" href="#5-2-空态-三个要素缺一不可">5.2 空态（三个要素缺一不可）</a><a class="l3" href="#5-3-加载态">5.3 加载态</a><a class="l3" href="#5-4-错误态">5.4 错误态</a><a class="l2" href="#六-动效">六、动效</a><a class="l3" href="#6-1-时长表-唯一权威">6.1 时长表（唯一权威）</a><a class="l3" href="#6-2-禁用动效的场景-重要-违反会难用">6.2 禁用动效的场景（重要，违反会难用）</a><a class="l3" href="#6-3-减少动画开关">6.3 减少动画开关</a><a class="l2" href="#七-焦点与键盘导航">七、焦点与键盘导航</a><a class="l2" href="#八-输入与中文输入法-ime">八、输入与中文输入法（IME）</a><a class="l3" href="#8-1-需要文字输入的地方-只有-4-处">8.1 需要文字输入的地方（只有 4 处）</a><a class="l3" href="#8-2-ime-四条硬规则">8.2 IME 四条硬规则</a><a class="l3" href="#8-3-非法字符">8.3 非法字符</a><a class="l2" href="#九-右键语义链与对象操作-按-cs1-2026-11-27-改">九、右键语义链与对象操作（按 CS1，2026-11-27 改）</a><a class="l3" href="#9-1-cs1-的右键语义链-确认">9.1 CS1 的右键语义链【确认】</a><a class="l3" href="#9-2-旋转是中键-不是右键-2026-11-27-二次修正-源码实证">9.2 ⚠ 旋转是中键，不是右键（2026-11-27 二次修正，源码实证）</a><a class="l3" href="#9-3-对象操作放哪-底部操作条-不是右键菜单">9.3 对象操作放哪：底部操作条，不是右键菜单</a><a class="l2" href="#九-五-交互总表-鼠标-键盘-选择-批量-2026-11-27-补">九·五 交互总表：鼠标 / 键盘 / 选择 / 批量（2026-11-27 补）</a><a class="l3" href="#9-5-1-鼠标语义-按状态-不按按钮">9.5.1 鼠标语义（按状态，不按按钮）</a><a class="l3" href="#9-5-2-相机">9.5.2 相机</a><a class="l3" href="#9-5-3-选择与多选">9.5.3 选择与多选</a><a class="l3" href="#9-5-4-批量操作-什么能批-什么不能批">9.5.4 批量操作：什么能批、什么不能批</a><a class="l3" href="#9-5-5-快捷键总表-唯一权威">9.5.5 快捷键总表（唯一权威）</a><a class="l3" href="#9-5-6-吸附与对齐-不做这个-玩家会画出一堆歪线">9.5.6 吸附与对齐（不做这个，玩家会画出一堆歪线）</a><a class="l3" href="#9-5-7-手势冲突裁决-写死-否则实现期会吵">9.5.7 手势冲突裁决（写死，否则实现期会吵）</a><a class="l2" href="#十-ui-性能预算">十、UI 性能预算</a><a class="l2" href="#十一-验收点">十一、验收点</a><a class="l2" href="#十二-待定">十二、待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

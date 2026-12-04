@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27 建筑装配与资产编辑器 — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" class="on" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 系统设计</div><h1 id="27-建筑装配与资产编辑器">27 建筑装配与资产编辑器</h1>
+<blockquote>状态：<strong>数据契约（§三–§五）现在定；编辑器的 UI（§六）排到打磨年</strong>。<br>归属：<code>17-asset-layers</code> 的五层分工 + <code>10-presentation</code> §4.5 的模块化。<br>本篇<strong>不新增机制</strong>，只把"一栋楼怎么被拼出来"固化成可存、可编辑、可复现的描述。</blockquote>
+<hr>
+<h2 id="一-为什么现在就要定-而不是等做编辑器">一、为什么现在就要定，而不是等做编辑器</h2>
+<blockquote>开发者：「建筑还要<strong>不重复</strong>，不过文档里也写了建筑是模块化的，<strong>CS1 有资产编辑器</strong>，<br>所以一座建筑的布局、绿化道路都是一个模块拼在一起的」。</blockquote>
+<p>CS1 的 Asset Editor 之所以强，不是因为它能摆模块，而是因为<strong>"自定义建筑"和"游戏自带建筑" 走的是同一套数据结构</strong>——所以能存档、能分享、能被 Mod 引用、能参与生长。</p>
+<p>如果我们等到打磨年才做编辑器，就会出现两套东西：</p>
+<div class="tw"><table><thead><tr><th>做法</th><th>后果</th></tr></thead><tbody><tr><td>现在不定装配描述，先做"整栋 glb"</td><td>编辑器上线时要重做<strong>所有</strong>已建建筑的存储方式 ⇒ 存档不兼容</td></tr><tr><td><strong>现在定 blueprint，系统生长的楼也用它</strong></td><td>编辑器只是"另一种产生 blueprint 的方式"，<strong>零迁移</strong></td></tr></tbody></table></div>
+<p>⚠ 所以本篇的关键不是"做不做编辑器"，而是<strong>"装配描述长什么样"</strong>。这个定了， 编辑器什么时候做都不影响。</p>
+<hr>
+<h2 id="二-核心判断-blueprint-是唯一的装配描述">二、核心判断：blueprint 是<strong>唯一</strong>的装配描述</h2>
+<p>一栋建筑怎么拼出来，只有一种描述（<code>blueprint</code>），来源有两种：</p>
+<div class="tw"><table><thead><tr><th>来源</th><th>什么时候产生</th><th>存不存档</th><th>可复现吗</th></tr></thead><tbody><tr><td><strong>系统生长</strong></td><td>地块发展时，按 <code>archetype_rules</code> 随机拼</td><td>❌ <strong>不存</strong>（种子 + 规则可重算）</td><td>✅</td></tr><tr><td><strong>玩家编辑</strong></td><td>资产编辑器里手工摆</td><td>✅ <strong>必须存</strong>（手摆的不可能重算）</td><td>❌</td></tr></tbody></table></div>
+<p>⚠ <strong>两者 schema 完全一致</strong>。这是全篇最重要的一条：<strong>不许为"玩家自建"另造一套结构</strong>。 否则会出现"自建楼不能进小区统计""自建楼不参与地价""自建楼不能降级"这一连串例外。</p>
+<p>⚠ 与"派生日历不入存档"同一条原则：<strong>能重算的不存，不能重算的必须存</strong>。 系统生长的楼存 <code>seed + archetype_id</code> 就够；玩家编辑的楼存完整 <code>blueprint</code>。</p>
+<hr>
+<h2 id="三-三层-模板-装配-摆放">三、三层：模板 → 装配 → 摆放</h2>
+<pre class="code" data-lang="text"><code>archetype（模板，48 类工业 + 各类建筑，见 15 篇）
+   │  按 archetype_rules 随机拼（系统）
+   │  或手工摆（编辑器）
+   ▼
+blueprint（装配描述：模块 + 位置 + 槽色 + 场地）
+   │  实例化 N 次，每次带参差参数
+   ▼
+instance（世界上的一栋楼：blueprint_id + parcel + 朝向 + 参差）</code></pre>
+<div class="tw"><table><thead><tr><th>层</th><th>数量级</th><th>存哪</th></tr></thead><tbody><tr><td><code>archetype</code></td><td><strong>271 类</strong></td><td>代码/配置（<code>compose.json</code> + <code>15</code> 清单）</td></tr><tr><td><code>blueprint</code></td><td>系统生成<strong>不存</strong>；玩家编辑<strong>数十到数百</strong></td><td>存档（仅手工的那些）</td></tr><tr><td><code>instance</code></td><td><strong>5–15 万栋</strong></td><td>存档（每栋十几个字节）</td></tr></tbody></table></div>
+<p>⚠ <strong>所以在存档里，一栋楼只有 <code>blueprint_id</code>（或 <code>archetype_id + seed</code>）+ 少量参数</strong>， 不是一个 mesh。这是"5–15 万栋"能存下的原因。</p>
+<hr>
+<h2 id="四-blueprint-结构">四、blueprint 结构</h2>
+<pre class="code" data-lang="text"><code>blueprint {
+  id            u32          0 = 系统按 archetype 随机生成（不存）
+  archetype     string       "city_slab" / "shop_street" / ...
+  seed          u32          系统生成时的随机种子（重算用）
+  era           u8           建成年代（R4 的规范年代，影响形制）
+  modules[]     [Module]     见下
+  site          Site         场地（绿化/内部路/围墙/停车）
+  params        { balcony_sealed_ratio, sign_density, ... }
+}
+
+Module {
+  kind     u8      0=body 1=roof 2=base 3=attach（对齐 compose 四挂点）
+  module   string  "slab" / "parapet" / "shopfront" / "ac_unit" ...
+  anchor   u8      贴哪个面/角（0=中心 1=前 2=后 3=左 4=右）
+  offset   i16[3]  dm（分米），相对 archetype 的局部原点
+  rot      i16     十分之一度
+  scale    u16[3]  千分比（1000 = 1.0）
+  slot     string  body/roof/base/glass/metal/sign（`15` §九 的六个槽）
+  color    u32     RGBA，**T3 纯色档直接读它**
+}
+
+Site {
+  paving       u8     0=无 1=混凝土 2=地砖 3=沥青（院内铺装）
+  greenery     u8     0=无 1=草 2=灌木 3=树（数量按面积）
+  internal_path u8    0=无 1=一条主路 2=环路 3=完整（对齐 03 §3.6.2 的 internal_access）
+  fence        u8     0=无 1=围墙 2=铁艺 3=绿篱
+  parking      u8     0=无 1=地面划线 2=车棚 3=地下入口
+  entrance     u8     开在哪个方向
+}</code></pre>
+<p>⚠ <strong><code>slot</code> + <code>color</code> 是必需的</strong>：没有它，<code>T3 纯色档</code>（<code>15</code> §5.2）就降不下去—— 场景里 5 万栋楼各自去查材质表，等于每帧几万次查找。<strong>颜色必须跟着模块走</strong>。</p>
+<p>⚠ <strong><code>site</code> 不是"装饰"，它是"不像复制粘贴"的关键</strong>：同一栋楼，院子有围墙/没围墙、 停车在地面/没有、进门朝东/朝南——<strong>观感差异比楼本身更大</strong>。这也是 CS1 资产编辑器 能做"一整个地块"的原因。</p>
+<hr>
+<h2 id="五-不重复-靠结构-不靠多画模型">五、⭐ "不重复"靠结构，不靠多画模型</h2>
+<blockquote>开发者：「建筑还要<strong>不重复</strong>」。</blockquote>
+<p><strong>穷举 271 个模型永远做不出"不重复"</strong>，但<strong>组合可以</strong>：</p>
+<div class="tw"><table><thead><tr><th>维度</th><th>取值范围</th><th>说明</th></tr></thead><tbody><tr><td><code>archetype</code></td><td><strong>271</strong></td><td><code>15</code> 清单</td></tr><tr><td>模块组合（body × roof × base × attach）</td><td>5 × 5 × 5 × 8 ≈ <strong>1000</strong>（受 archetype 规则约束，实际 10–50/类）</td><td><code>compose.json</code></td></tr><tr><td>槽色（六个槽各 3–5 个候选）</td><td>3^6–5^6 ≈ <strong>700–15000</strong></td><td><code>15</code> §九 + 材质库</td></tr><tr><td><code>site</code>（铺装×绿化×路×围墙×停车）</td><td>4×4×4×4×3 ≈ <strong>768</strong></td><td>本节</td></tr><tr><td>参差（封阳台比例、招牌密度、层数偏移）</td><td>连续量</td><td>不可枚举</td></tr><tr><td><strong>合计</strong></td><td><strong>≥ 10⁹ 量级</strong></td><td>远超 15 万栋</td></tr></tbody></table></div>
+<p>⇒ <strong>数学上不可能重复</strong>。所以"不重复"的工程任务不是"多做模型"，而是：</p>
+<ol><li><strong>保证每个维度真的被随机化</strong>（最常见失败：只随了颜色，模块和场地全是同一个）</li><li><strong>保证差异在玩家看得见的尺度上</strong>（100 m 外看不出"模块差一个雨棚"，但看得出"这栋有围墙那栋没有"）</li></ol>
+<p>⚠ <strong>优先级</strong>（按玩家实际能感知的顺序，也是验收顺序）：</p>
+<div class="tw"><table><thead><tr><th>优先级</th><th>维度</th><th>为什么排这个位置</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>层数 + 体量</strong></td><td>天际线差异，最远可见</td></tr><tr><td><strong>2</strong></td><td><strong><code>site</code> 场地</strong>（围墙/停车/绿化）</td><td>俯视下差异最明显</td></tr><tr><td><strong>3</strong></td><td><strong>槽色</strong></td><td>成片时决定"是不是一片灰"</td></tr><tr><td><strong>4</strong></td><td><strong>招牌</strong>（<code>18</code>）</td><td>近处识别</td></tr><tr><td><strong>5</strong></td><td>模块（雨棚/空调/女儿墙）</td><td>只在近处可见</td></tr></tbody></table></div>
+<p>⚠ <strong>反过来的红线</strong>：如果只做了第 5 项（模块千变万化），玩家会觉得"这城还是复制粘贴"—— 因为他站在 200 m 高看城市。<strong>这是最容易犯的错。</strong></p>
+<hr>
+<h2 id="六-资产编辑器-ui-打磨年-但规格先定">六、资产编辑器 UI（打磨年，但规格先定）</h2>
+<p>参考 CS1 Asset Editor 的骨架，但<strong>只做我们需要的部分</strong>（不做贴图绘制，那是另一个工作流）：</p>
+<pre class="code" data-lang="text"><code>┌────────────────────────────────────────────────────────────┐
+│  顶部：蓝图名 · 尺寸（占地 m×m） · 保存/另存 · 返回         │
+├──────────┬─────────────────────────────────┬───────────────┤
+│  模块库   │        中间：3D 预览             │  属性          │
+│ （按四挂点 │    - 网格吸附 0.5 m              │  - 选中模块    │
+│   分组）   │    - 旋转 15° 吸附               │  - 槽位/颜色   │
+│          │    - 显示/隐藏 site 层           │  - 位置/旋转   │
+│  body    │    - 环境：晴日上午光（同 14 篇） │  - 复制/删除   │
+│  roof    │                                 │               │
+│  base    │                                 │  场地            │
+│  attach  │                                 │  - 铺装/绿化   │
+│          │                                 │  - 内部路      │
+│  摆件 L3  │                                 │  - 围墙/停车   │
+└──────────┴─────────────────────────────────┴───────────────┘</code></pre>
+<p><strong>六条必须有</strong>（缺一条就不好用）：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>功能</th><th>理由</th></tr></thead><tbody><tr><td>1</td><td><strong>网格吸附 0.5 m + 旋转 15° 吸附</strong></td><td>手摆不对齐 = 建筑歪斜，玩家会疯</td></tr><tr><td>2</td><td><strong>对称工具</strong>（左右镜像）</td><td>中国公共建筑几乎都对称，手摆两遍是折磨</td></tr><tr><td>3</td><td>⭐ <strong>一键随机种子</strong>（"再来一个变体"）</td><td>玩家做 10 个变体才会用，<strong>逼他手摆 10 次就没人用</strong></td></tr><tr><td>4</td><td><strong>实时降级预览</strong>（T1/T3/T5 切换）</td><td>编辑器里必须能看"白模长什么样"，否则会做出只在精模下成立的楼</td></tr><tr><td>5</td><td><strong>占地与层数校验</strong></td><td>超红线/超限高直接标红（<code>gb-standards</code>）</td></tr><tr><td>6</td><td><strong>导入现成蓝图</strong>（从地上那栋"另存为蓝图"）</td><td>降低门槛：玩家看到的楼可以直接改</td></tr></tbody></table></div>
+<p>⚠ 第 3 条最重要：<strong>编辑器的价值是"生成大量变体"，不是"做一件艺术品"</strong>。 如果做 10 个变体要手摆 10 次，玩家只会做一个。</p>
+<p>⚠ <strong>不做</strong>：贴图绘制、自定义 mesh 导入（推 Mod）、脚本化参数（那是 Mod 的事）。</p>
+<hr>
+<h2 id="七-性能-按-blueprint_id-合并缓存">七、性能：按 blueprint_id 合并缓存</h2>
+<p>⚠ 5–15 万栋楼如果每栋现拼模块，帧率必崩。所以：</p>
+<div class="tw"><table><thead><tr><th>策略</th><th>说明</th></tr></thead><tbody><tr><td><strong>合并缓存</strong></td><td>同一 <code>blueprint_id</code> 的模块组合<strong>只合并一次</strong>，缓存成一个 mesh；实例用 MultiMesh</td></tr><tr><td><strong>按 2 km 区块分块</strong></td><td>与 <code>11-scale</code> §2.5 一致；不同区块可以不同 LOD</td></tr><tr><td><strong>系统生成的楼不缓存</strong></td><td>它们各自不同（seed 不同），归入"按 archetype 分组"的 MultiMesh（<code>17</code> §7）</td></tr><tr><td><strong>玩家编辑的楼缓存</strong></td><td>数量少（数十到数百），合并后收益大</td></tr></tbody></table></div>
+<p>⚠ <strong>关键区分</strong>：<strong>系统生长的楼"每栋都不同"，反而好处理</strong>（按 archetype 分组）； <strong>玩家编辑的楼"彼此相同"</strong>（同一蓝图多处实例化），适合合并。 两者用不同策略，不要混。</p>
+<p>⚠ 见 <code>19-tradeoffs</code> A15（按 archetype 预组合缓存）——本节是它在"玩家蓝图"上的延伸。</p>
+<hr>
+<h2 id="八-与其它系统的接口">八、与其它系统的接口</h2>
+<div class="tw"><table><thead><tr><th>系统</th><th>关系</th></tr></thead><tbody><tr><td><code>15</code> 资产清单</td><td>271 个 archetype 是<strong>模板</strong>；<code>blueprint</code> 是模板的一次装配</td></tr><tr><td><code>17</code> 五层</td><td>L1 本体 = body 模块；L2 = base/attach；L3 摆件 = 场景物件；L4 贴花 = site 的铺装；L5 程序化 = 散水/围墙</td></tr><tr><td><code>03</code> §3.6.2 compound</td><td>⚠ <strong>层级不同</strong>：<code>compound</code> 管"一个小区"（多栋 + 内部路 + 绿地）；<code>blueprint.site</code> 管"一栋的院子"。<strong>不许重复计</strong></td></tr><tr><td><code>18</code> 招牌</td><td>招牌位置是 blueprint 的一个 <code>attach</code> 模块，文字由 <code>18</code> 动态渲染</td></tr><tr><td><code>23</code> 工期造价</td><td>工期按 <code>floor count</code>（blueprint 派生），造价按 <code>GFA</code>（blueprint 几何算）</td></tr><tr><td><code>21</code> 详情</td><td>点一栋楼显示它的 blueprint 名（玩家自建的会显示自定义名）</td></tr><tr><td><code>14</code> 建模规范</td><td>编辑器用的模块必须符合六槽 + 几何承担结构（否则 T3 降不下去）</td></tr></tbody></table></div>
+<p>⚠ <strong><code>compound</code> 与 <code>blueprint.site</code> 的分界线</strong>（写死，避免以后吵）：</p>
+<div class="tw"><table><thead><tr><th>属于</th><th>内容</th></tr></thead><tbody><tr><td><code>compound</code>（小区级）</td><td>内部车行道、小区级绿地、大门、地库出入口、楼间步道</td></tr><tr><td><code>blueprint.site</code>（单栋院落）</td><td>该栋的院墙、门前铺装、散水、单车棚、私家车位</td></tr></tbody></table></div>
+<p>判据：<strong>"一栋拆了另一栋还在用"的东西属 compound；"这栋拆了就没了"的属 blueprint</strong>。</p>
+<hr>
+<h2 id="九-验收">九、验收</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>断言</th><th>怎么验</th></tr></thead><tbody><tr><td><strong>BP-1</strong></td><td>系统生长与玩家编辑的楼，<strong>走同一套 blueprint schema</strong>（无第二套字段）</td><td>代码审查 + 存档结构</td></tr><tr><td><strong>BP-2</strong></td><td>系统生成的楼<strong>不存 blueprint</strong>，只存 <code>archetype_id + seed</code>；读档重算后<strong>完全一致</strong></td><td>存读档对比几何哈希</td></tr><tr><td><strong>BP-3</strong></td><td>玩家编辑的楼<strong>存完整 blueprint</strong>，读档后模块位置/颜色一致</td><td>存读档对比</td></tr><tr><td><strong>BP-4</strong></td><td>⭐ 同 archetype 的 100 栋楼，<strong>槽色组合不重复率 ≥90%</strong>，<code>site</code> 组合不重复率 ≥80%</td><td>统计</td></tr><tr><td><strong>BP-5</strong></td><td>⭐ <strong>T3 纯色档</strong>能直接从 <code>Module.color</code> 渲染，<strong>不需要查材质表</strong></td><td>性能剖析（无材质查找调用）</td></tr><tr><td><strong>BP-6</strong></td><td>同一 <code>blueprint_id</code> 的多实例<strong>共用一份合并 mesh</strong>；10 个实例的 draw call 不随实例数增长</td><td>建 10 栋同蓝图实测</td></tr><tr><td><strong>BP-7</strong></td><td>编辑器改一处，<strong>只重算那一个 blueprint</strong>，不影响其它实例</td><td>手测</td></tr></tbody></table></div>
+<p>⚠ <strong>BP-4 是"不重复"的唯一硬指标</strong>。没有它，"组合数 ≥10⁹"只是纸上算术—— 因为<strong>实现时最容易只随机颜色、固定模块</strong>。</p>
+<hr>
+<h2 id="十-排期与待定">十、排期与待定</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>什么时候</th></tr></thead><tbody><tr><td><code>blueprint</code> schema + 系统生成走它</td><td><strong>B3（地块生长）就要</strong>，不能推</td></tr><tr><td><code>site</code> 场地随机化</td><td>B3（否则第一批小区就长一样）</td></tr><tr><td>资产编辑器 UI</td><td><strong>打磨年</strong>（<code>plan.md</code> B7 之后）</td></tr><tr><td>蓝图导入导出 + 分享</td><td>打磨年（与 Mod 一起，<code>22</code> §8）</td></tr></tbody></table></div>
+<p><strong>待定（需开发者拍）</strong>：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>事项</th><th>我的建议</th></tr></thead><tbody><tr><td>1</td><td>编辑器是否允许<strong>改建筑轮廓</strong>（拖顶点）</td><td><strong>不允许</strong>。只允许选 body 模块 + 摆附属。自由拖顶点会让"占地/容积率/红线"全失控</td></tr><tr><td>2</td><td>蓝图能否<strong>跨城市复用</strong>（导出文件）</td><td><strong>能</strong>，但要走 Mod 通道，不内置云分享</td></tr><tr><td>3</td><td>玩家建的楼能否<strong>参与生长</strong>（成为该 archetype 的变体池）</td><td>⭐ <strong>建议能</strong>，但要玩家显式勾选"允许系统复用"。这是"玩家塑造城市风格"的最强机制</td></tr></tbody></table></div>
+<p>⚠ 第 3 条如果做，效果会很不一样：玩家精心做的 5 个蓝图，会像种子一样散布到全城。 <strong>但要防止"垃圾蓝图污染城市"</strong>——所以默认关闭，勾选才生效。</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-11-27</strong>：首版。开发者提出"建筑要不重复 + CS1 有资产编辑器 + 布局绿化道路都是模块拼的"。</li></ul>
+<p>  定下三件核心：   ① <strong><code>blueprint</code> 是唯一装配描述</strong>，系统生成与玩家编辑<strong>同 schema</strong>（否则编辑器上线要重做全部存储）；   ② <strong>能重算的不存</strong>（系统楼只存 <code>archetype + seed</code>），<strong>不能重算的必须存</strong>（玩家蓝图）；   ③ ⭐ <strong>"不重复"靠组合结构</strong>（≥10⁹ 量级），并给出<strong>按玩家可感知顺序</strong>的优先级   （层数/体量 → 场地 → 槽色 → 招牌 → 模块），⚠ 只做模块的千变万化是<strong>最容易犯的错</strong>；   ④ 厘清 <code>compound</code>（小区级）与 <code>blueprint.site</code>（单栋院落）的分界，<strong>不许重复计</strong>；   ⑤ 编辑器六条必备（<strong>一键随机种子</strong>最要紧——编辑器价值是"大量变体"，不是"做一件艺术品"）。</p><div class="pager"><a href="design-26-policy.html">← 26 · 政策：为什么不能照抄 CS1</a><a href="design-28-workshop.html">28 创意工坊与内容分发 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-为什么现在就要定-而不是等做编辑器">一、为什么现在就要定，而不是等做编辑器</a><a class="l2" href="#二-核心判断-blueprint-是唯一的装配描述">二、核心判断：blueprint 是唯一的装配描述</a><a class="l2" href="#三-三层-模板-装配-摆放">三、三层：模板 → 装配 → 摆放</a><a class="l2" href="#四-blueprint-结构">四、blueprint 结构</a><a class="l2" href="#五-不重复-靠结构-不靠多画模型">五、⭐ "不重复"靠结构，不靠多画模型</a><a class="l2" href="#六-资产编辑器-ui-打磨年-但规格先定">六、资产编辑器 UI（打磨年，但规格先定）</a><a class="l2" href="#七-性能-按-blueprint_id-合并缓存">七、性能：按 blueprint_id 合并缓存</a><a class="l2" href="#八-与其它系统的接口">八、与其它系统的接口</a><a class="l2" href="#九-验收">九、验收</a><a class="l2" href="#十-排期与待定">十、排期与待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

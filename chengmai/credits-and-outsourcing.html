@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>署名与外包协作（2026-11-17 建） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" class="on" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 计划与纪律</div><h1 id="署名与外包协作-2026-11-17-建">署名与外包协作（2026-11-17 建）</h1>
+<blockquote>用途：<strong>找人帮忙之前先定规则</strong>。外包与协作的纠纷几乎都源于"当时没谈清楚"，<br>而游戏一旦上架，改 Credits 要重新打包、还可能得罪人。<br>本文件不是设计文档，是<strong>协作规范</strong>。与 <code>plan.md</code> / <code>agents.md</code> 同级。</blockquote>
+<hr>
+<h2 id="一-总原则-先谈授权-再谈交付">一、总原则：先谈授权，再谈交付</h2>
+<div class="tw"><table><thead><tr><th>顺序</th><th>❌ 错的做法</th><th>✅ 对的做法</th></tr></thead><tbody><tr><td>1</td><td>先干活，交付了再说钱和版权</td><td><strong>先签一页纸的委托协议</strong></td></tr><tr><td>2</td><td>口头说"帮我做点音效"</td><td>书面写明：范围 / 费用 / <strong>版权归属</strong> / 署名</td></tr><tr><td>3</td><td>交付后才发现是网上下的素材</td><td>要求提供<strong>素材来源清单</strong>（见 §四）</td></tr></tbody></table></div>
+<p>⚠ <strong>一页纸就够</strong>：不需要律师，需要的是"双方都签过字、写清了这四件事"。</p>
+<hr>
+<h2 id="二-四类外包-版权归属各不相同">二、四类外包，版权归属各不相同</h2>
+<div class="tw"><table><thead><tr><th>类型</th><th>典型内容</th><th><strong>建议的版权归属</strong></th><th>注意</th></tr></thead><tbody><tr><td><strong>美术建模</strong></td><td>建筑模块、道具、图标</td><td><strong>买断（work for hire）</strong></td><td>明确"可用于商业发行、可修改、可衍生续作"</td></tr><tr><td><strong>环境音采集</strong></td><td>街道、市场、工地</td><td><strong>买断 + 允许用于音效库</strong></td><td>⚠ 见 §三</td></tr><tr><td><strong>背景音乐</strong></td><td>BGM 2–3 首</td><td><strong>买断或买独家授权</strong></td><td>⚠ 独家 ≠ 买断，要写清</td></tr><tr><td><strong>配音 / TTS</strong></td><td>市民碎片、播报</td><td><strong>买断（含声音使用授权）</strong></td><td>⚠ 见 §三.3</td></tr></tbody></table></div>
+<p>⚠ <strong>"买断"必须写清三件事</strong>：① 商业发行 ② 可修改 ③ 可用于续作与 DLC。 只写"使用授权"的，<strong>续作还要再付一次</strong>。</p>
+<p>⚠ <strong>不要接受"仅限本项目使用"</strong>：这句话会让 DLC 与续作都要重新谈。</p>
+<hr>
+<h2 id="三-三个具体的坑">三、三个具体的坑</h2>
+<h3 id="3-1-环境音采集-录音权与肖像权">3.1 环境音采集：录音权与肖像权</h3>
+<div class="tw"><table><thead><tr><th>风险</th><th>处理</th></tr></thead><tbody><tr><td>录到<strong>可辨识的人声</strong>（对话、叫卖）</td><td>公共场所的<strong>环境声</strong>一般可用；但<strong>能认出是谁</strong>的对话要避免或处理掉</td></tr><tr><td>录到<strong>受版权保护的音乐</strong></td><td>⚠ <strong>店铺背景音乐、广场舞音响、洒水车音乐</strong>——这些<strong>不能直接用</strong>，是别人的版权作品</td></tr><tr><td>私人场所</td><td>需许可</td></tr></tbody></table></div>
+<p>⚠ <strong>第二条最容易踩</strong>：<strong>广场舞的音乐、商场的背景音乐、洒水车的曲子，都是有版权的</strong>。 录进来当环境音，等于把别人的音乐放进了你的游戏。</p>
+<p>✅ 正确做法：录<strong>环境声本身</strong>（人声嘈杂、脚步、车流），<strong>不要录有旋律的音乐</strong>。</p>
+<h3 id="3-2-肖像权与商标">3.2 肖像权与商标</h3>
+<div class="tw"><table><thead><tr><th>内容</th><th>风险</th></tr></thead><tbody><tr><td>路人正脸清晰可辨</td><td>需肖像许可（远景/背影/虚化一般安全）</td></tr><tr><td>店铺招牌（真实品牌）</td><td>⚠ <strong>商标风险</strong>。游戏里不要出现"麦当劳""中国移动"等真实品牌</td></tr><tr><td>车辆牌照</td><td>处理掉</td></tr></tbody></table></div>
+<p>⚠ 这也适用于<strong>美术参考</strong>：用户外出实拍建筑作参考是 OK 的（<code>10-presentation</code> §三 已定"照片只作参考不入库"）， <strong>但不能把拍到的真实招牌、品牌 logo 做进模型</strong>。</p>
+<h3 id="3-3-配音与声音权">3.3 配音与声音权</h3>
+<div class="tw"><table><thead><tr><th>做法</th><th>风险</th></tr></thead><tbody><tr><td>TTS 用自己的声音</td><td>✅ 最安全</td></tr><tr><td>TTS 克隆他人音色</td><td>⚠ <strong>需本人书面授权</strong>，且要写明"可用于商业游戏"</td></tr><tr><td>真人配音</td><td>需签<strong>表演者权</strong>授权（不仅是版权）</td></tr></tbody></table></div>
+<p>⚠ <strong>声音在中国受"声音权益"保护</strong>（《民法典》第 1023 条参照肖像权保护）。 <strong>克隆一个网红/明星的声音做游戏配音，是明确的高风险行为。</strong></p>
+<hr>
+<h2 id="四-素材来源清单-每次交付必须附">四、素材来源清单（每次交付必须附）</h2>
+<blockquote>这是<strong>防止"不知道从哪来的素材"混进项目</strong>的唯一办法。</blockquote>
+<p>每个外包交付物必须附一个 <code>SOURCE.md</code>：</p>
+<pre class="code" data-lang="markdown"><code># 素材来源
+
+| 文件 | 作者 | 来源 | 授权 | 可商用 | 可修改 |
+|---|---|---|---|---|---|
+| amb_market_01.ogg | 张三 | 本人录制 | 转让（协议 2027-03-01） | ✅ | ✅ |
+| amb_rain_02.ogg | — | freesound.org/xxx | CC0 | ✅ | ✅ |
+| tex_brick.png | 李四 | 本人制作 | 转让 | ✅ | ✅ |</code></pre>
+<p>⚠ <strong>没有 SOURCE.md 的交付物一律不入库</strong>（<code>10-presentation</code> §3.5 已把这条列为入库检查之一）。</p>
+<p>⚠ <strong>CC-BY 必须署名</strong>（CC0 不用）。<strong>每个用了 CC-BY 的地方都要在 Credits 里列出</strong>。</p>
+<hr>
+<h2 id="五-credits-的写法">五、Credits 的写法</h2>
+<div class="tw"><table><thead><tr><th>组</th><th>内容</th></tr></thead><tbody><tr><td>工作室</td><td>名字 + Logo</td></tr><tr><td>设计与程序</td><td>姓名 / ID</td></tr><tr><td>美术</td><td>姓名（按约定顺序）</td></tr><tr><td>音乐与音效</td><td>姓名</td></tr><tr><td>配音</td><td>姓名 / 声音来源说明</td></tr><tr><td><strong>特别鸣谢</strong></td><td>素材提供者、测试玩家</td></tr><tr><td><strong>第三方素材</strong></td><td>CC-BY 列表（<strong>法律要求</strong>）</td></tr></tbody></table></div>
+<p>⚠ <strong>署名顺序提前谈好</strong>，不要等到最后排。<strong>按贡献大小还是按字母，两种都常见，但要说清。</strong></p>
+<p>⚠ <strong>"特别鸣谢"可以放人，但不能替代正式署名</strong>：给了鸣谢没给署名，对方会不高兴。</p>
+<hr>
+<h2 id="五-五-品牌命名与法律主体-2026-11-17-定">五·五、品牌命名与法律主体（2026-11-17 定）</h2>
+<blockquote>用户：「本来打算起 XEKernelGames 的，但是感觉太长了，<br>另外我也不只开发游戏，我的 GitHub 上还有其他项目需要维护，<br>总不能分成 XEKernelGames 和 XEKernelDeveloper 吧。」</blockquote>
+<h3 id="5-5-1-名字的由来-这是品牌资产-别忘">5.5.1 名字的由来（这是品牌资产，别忘）</h3>
+<pre class="code"><code>XEK（姓名缩写：Xu Er Kang）
+  + ernel（kernel 内核）
+= XEKernel</code></pre>
+<p>⭐ <strong>个人印记与技术含义合一</strong>："内核"这个词对得上实际在做的事（插件、模拟内核、引擎层）。 ⭐ <strong>有来源就有故事</strong> —— "关于"页面 / Steam 开发者介绍 / 访谈的好开场， 比"我们是一群热爱游戏的开发者"真实得多。</p>
+<p>⚠ <strong>重名已确认：目前没有。</strong>（2026-11-17 用户确认）</p>
+<h3 id="5-5-2-结论-主品牌-xekernel-不加领域后缀">5.5.2 结论：<strong>主品牌 = XEKernel，不加领域后缀</strong></h3>
+<div class="tw"><table><thead><tr><th>理由</th><th>说明</th></tr></thead><tbody><tr><td><strong>领域后缀是限制</strong></td><td>业务不只游戏时，"Games" 主动缩小范围</td></tr><tr><td><strong>个人 ID 当品牌是成熟做法</strong></td><td>Zachtronics / Lucas Pope / ConcernedApe 都不加</td></tr><tr><td><strong>认知可以累积</strong></td><td>GitHub / Steam / Credits 同一个名字，不用各建一遍</td></tr><tr><td><strong>短</strong></td><td>9 字符，一个词</td></tr></tbody></table></div>
+<h3 id="5-5-3-各场合的写法-统一-都不加后缀">5.5.3 各场合的写法（统一，都不加后缀）</h3>
+<div class="tw"><table><thead><tr><th>场合</th><th>写法</th></tr></thead><tbody><tr><td>Steam 开发者名</td><td><code>XEKernel</code></td></tr><tr><td>启动画面 Logo</td><td><code>XEKernel</code></td></tr><tr><td>游戏 Credits</td><td><code>XEKernel</code></td></tr><tr><td>Steam 商店页</td><td>"A city builder by <strong>XEKernel</strong>"</td></tr><tr><td>域名</td><td><code>xekernel.com</code> / <code>.cn</code>（需查可用）</td></tr></tbody></table></div>
+<h3 id="5-5-4-一个真问题-xekernel-怎么切-怎么念">5.5.4 ⚠ 一个真问题：XEKernel 怎么切、怎么念</h3>
+<p>自然切分是 <strong><code>XEK</code> + <code>ernel</code></strong>，问题是<strong>后半截 "ernel" 不成词</strong>，单独看有点怪。</p>
+<div class="tw"><table><thead><tr><th>方案</th><th>做法</th><th>效果</th></tr></thead><tbody><tr><td>A</td><td>整体一个词不切分</td><td>最简单，读 "X-E-Kernel"</td></tr><tr><td><strong>B</strong></td><td><strong><code>XEK</code> 粗体 + 主色，<code>ernel</code> 常规 + 浅色</strong></td><td>⭐ <strong>采纳</strong> —— 暗示"缩写 + kernel"</td></tr><tr><td>C</td><td>全大写 <code>XEKERNEL</code></td><td>短但失去可读性</td></tr></tbody></table></div>
+<p><strong>采纳 B</strong>。<code>XEK</code> 用主色（<strong>色值待定，不用 <code>#2b6cb0</code></strong>，见 <code>10-presentation</code> §四）： <code>XEK</code> 粗体主色 + <code>ernel</code> 常规浅灰。</p>
+<p>⇒ 玩家读得出 "X-E-Kernel"，知道的人看出 XEK 是姓名缩写，<strong>不需要任何解释文字</strong>。 ⚠ <strong>不要靠加解释文字</strong>解决读法问题（名字里带解释就变长了）。</p>
+<h3 id="5-5-5-品牌名-法律主体-这条必须在签第一份合同前分清">5.5.5 ⚠ 品牌名 ≠ 法律主体（这条必须在签第一份合同前分清）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td><strong>品牌（对外）</strong></td><td><code>XEKernel</code> — 玩家、商店页、Credits 看到的</td></tr><tr><td><strong>法律主体（合同用）</strong></td><td>注册公司时的名称，如"XX网络科技有限公司"，<strong>不必等于品牌名</strong></td></tr></tbody></table></div>
+<p>⚠ <strong>Steam 发行协议、外包合同、发票签的是后者，玩家看到的是前者。</strong> ⇒ <strong>不要为了"签合同"去起一个又长又正式的名字</strong>，两套并行即可。</p>
+<h3 id="5-5-6-落定前要查三处">5.5.6 落定前要查三处</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>查什么</th><th>成本</th></tr></thead><tbody><tr><td>1</td><td><del>Steam 开发者名是否重名</del> → <strong>已确认无重名</strong>（2026-11-17）</td><td>✅ 已查</td></tr><tr><td>2</td><td><strong>域名</strong> <code>xekernel.com</code> / <code>.cn</code></td><td>免费</td></tr><tr><td>3</td><td><strong>商标</strong>（长期做才需要）</td><td>花钱，不急，可先用着</td></tr></tbody></table></div>
+<p>⚠ <strong>第 1、3 条不影响开发</strong>：品牌名可以先用，<strong>但要确认不会因为重名被迫改名</strong> （改名就意味着 Logo、商店页、宣传物料全部重做）。</p>
+<h2 id="六-分工的现实建议">六、分工的现实建议</h2>
+<div class="tw"><table><thead><tr><th>需求</th><th>建议</th></tr></thead><tbody><tr><td><strong>环境音</strong></td><td>⭐ <strong>自己用手机录</strong>（<code>10-presentation</code> §7.2）——中国特有的声音买不到，且成本最低</td></tr><tr><td><strong>建筑模块</strong></td><td>外包给建模（21 个模块，按模块计价，比按栋便宜）</td></tr><tr><td><strong>BGM</strong></td><td>免版权库起步（注意商用条款），预算允许再委托</td></tr><tr><td><strong>配音</strong></td><td>自己的声音做 TTS 基线，明确需要时再找人</td></tr><tr><td><strong>QA / 试玩</strong></td><td>找没看过文档的人（<code>plan.md</code> A10 就是这么定的）</td></tr></tbody></table></div>
+<p>⚠ <strong>优先外包"能明确验收"的东西</strong>：模块、音效、BGM 都能验收； <strong>"帮我看看这游戏好不好玩"不能外包</strong>（那是你自己的判断）。</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-11-17（三）</strong>：补记 <strong>名字由来</strong> —— <code>XEK</code>（姓名缩写 Xu Er Kang）+ <code>ernel</code>（kernel），</li></ul>
+<p>  <strong>个人印记与技术含义合一</strong>，且"有来源就有故事"（关于页/访谈素材）。   <strong>重名已确认无</strong>。视觉切分采纳 <strong><code>XEK</code> 粗体主色 + <code>ernel</code> 常规浅色</strong>（方案 B），   解决"后半截不成词"的问题，且不需解释文字。</p>
+<ul><li><strong>2026-11-17（二）</strong>：新增 <strong>§五·五 品牌命名与法律主体</strong>。</li></ul>
+<p>  结论：<strong>主品牌 = <code>XEKernel</code>，不加 <code>Games</code> 后缀</strong>（领域后缀是限制；个人 ID 当品牌是成熟做法；   GitHub/Steam/Credits 三处统一，认知可累积）。   ⚠ 提醒两点：<strong><code>XE</code> 的读法要在 Logo 上用视觉区分暗示</strong>；   ⚠ <strong>品牌名 ≠ 法律主体</strong> —— Steam 发行协议与外包合同签的是注册公司名，   玩家看到的是品牌名，<strong>两套并行，不必为签合同起长名字</strong>。   落定前查三处：Steam 开发者名重名 / 域名 / 商标。</p>
+<ul><li><strong>2026-11-17</strong>：建立。依据用户「后面肯定得需要找人帮忙，比如采集环境音、美术素材等」。</li></ul>
+<p>  定下<strong>四类外包的版权归属</strong>（买断要写清"商业发行/可修改/可用于续作"）、   <strong>三个具体的坑</strong>（环境音里的<strong>有版权音乐</strong>、真实品牌商标、<strong>声音权益</strong>）、   <strong>SOURCE.md 素材来源清单</strong>（没有就不入库）、Credits 写法与第三方素材的署名义务。</p><div class="pager"><a href="glossary.html">← 术语表</a><a href="contracts-employment.html">契约卡 · 岗位与产能（employment） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-总原则-先谈授权-再谈交付">一、总原则：先谈授权，再谈交付</a><a class="l2" href="#二-四类外包-版权归属各不相同">二、四类外包，版权归属各不相同</a><a class="l2" href="#三-三个具体的坑">三、三个具体的坑</a><a class="l3" href="#3-1-环境音采集-录音权与肖像权">3.1 环境音采集：录音权与肖像权</a><a class="l3" href="#3-2-肖像权与商标">3.2 肖像权与商标</a><a class="l3" href="#3-3-配音与声音权">3.3 配音与声音权</a><a class="l2" href="#四-素材来源清单-每次交付必须附">四、素材来源清单（每次交付必须附）</a><a class="l2" href="#五-credits-的写法">五、Credits 的写法</a><a class="l2" href="#五-五-品牌命名与法律主体-2026-11-17-定">五·五、品牌命名与法律主体（2026-11-17 定）</a><a class="l3" href="#5-5-1-名字的由来-这是品牌资产-别忘">5.5.1 名字的由来（这是品牌资产，别忘）</a><a class="l3" href="#5-5-2-结论-主品牌-xekernel-不加领域后缀">5.5.2 结论：主品牌 = XEKernel，不加领域后缀</a><a class="l3" href="#5-5-3-各场合的写法-统一-都不加后缀">5.5.3 各场合的写法（统一，都不加后缀）</a><a class="l3" href="#5-5-4-一个真问题-xekernel-怎么切-怎么念">5.5.4 ⚠ 一个真问题：XEKernel 怎么切、怎么念</a><a class="l3" href="#5-5-5-品牌名-法律主体-这条必须在签第一份合同前分清">5.5.5 ⚠ 品牌名 ≠ 法律主体（这条必须在签第一份合同前分清）</a><a class="l3" href="#5-5-6-落定前要查三处">5.5.6 落定前要查三处</a><a class="l2" href="#六-分工的现实建议">六、分工的现实建议</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

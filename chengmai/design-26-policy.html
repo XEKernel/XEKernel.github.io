@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26 · 政策：为什么不能照抄 CS1 — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" class="on" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 系统设计</div><h1 id="26-政策-为什么不能照抄-cs1">26 · 政策：为什么不能照抄 CS1</h1>
+<blockquote><strong>性质：政策机制设计。</strong> 定义"政策有哪些属性、怎么生效、有什么代价"。<br><strong>权威归属</strong>：政策的通用属性（对象/范围/力度/滞后/副作用）、土地供应节奏、冲突与民意以本篇为准；<br><strong>六个财政旋钮</strong>（税率/地价/补贴/维护比例/票价）的权威仍在 <code>13</code> §十三；<br>政策条目编号以 <code>12-china-features</code> 台账为准（F12/F16/F17/F22/F50）；界面在 <code>22</code> §4.9。</blockquote>
+<hr>
+<h2 id="一-cs1-的政策怪在哪-六个问题-逐个列">一、CS1 的政策怪在哪（六个问题，逐个列）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>问题</th><th>表现</th><th>后果</th></tr></thead><tbody><tr><td>1</td><td><strong>纯增益、无代价</strong></td><td>开"节水"就省水，开"回收"就减垃圾</td><td>玩家<strong>全开</strong>，政策退化成作弊码</td></tr><tr><td>2</td><td><strong>开关式、无力度</strong></td><td>要么开要么关，没有"限购多严"</td><td>无法表达真实的<strong>渐进调控</strong></td></tr><tr><td>3</td><td><strong>全城一刀切</strong></td><td>不能只限老城</td><td>而中国政策恰恰是<strong>分区、分人群</strong>的</td></tr><tr><td>4</td><td><strong>无滞后</strong></td><td>点了立即见效</td><td>现实政策有 <strong>6–24 月</strong>滞后，玩家学不到"政策有代价期"</td></tr><tr><td>5</td><td><strong>无民意</strong></td><td>居民不抗议</td><td>限购、学区调整在现实里是<strong>要闹的</strong>，不建模就少了半场戏</td></tr><tr><td>6</td><td>⭐ <strong>缺最核心的工具</strong></td><td>没有"土地供应节奏"</td><td><strong>政府控地是房价第一推手</strong>，CS1 完全没有这个杠杆</td></tr></tbody></table></div>
+<p><strong>结论：CS1 的政策是"buff 列表"，不是"政策"。</strong></p>
+<p>我们要做的是：<strong>政策 = 参数化管制</strong>（对象 + 范围 + 力度 + 成本 + 滞后 + 副作用）， 而不是一组开关。</p>
+<hr>
+<h2 id="二-三类政策-不要混成一种">二、三类政策（不要混成一种）</h2>
+<div class="tw"><table><thead><tr><th>类型</th><th>本质</th><th>成本形式</th><th>已有条目</th></tr></thead><tbody><tr><td><strong>A 财政旋钮</strong></td><td>调价格</td><td><strong>直接是钱</strong></td><td><code>13</code> §十三 六个：企业税/房产税/出让底价/招商补贴/维护比例/公交票价</td></tr><tr><td><strong>B 管制型</strong></td><td>禁止或限制行为</td><td><strong>行政成本低，但经济代价高</strong></td><td>F16 限购限贷限价 / F22 尾号限行 / F17 户籍 / F50 货车限行</td></tr><tr><td><strong>C 供给型</strong></td><td>政府直接提供或补贴</td><td><strong>财政支出</strong></td><td>F12 学区划分 / 保障房 / 人才补贴 / 棚改</td></tr></tbody></table></div>
+<p>⚠ <strong>三类不能混在一个"政策列表"里</strong>：它们的成本结构完全不同。 把"限购"和"建学校"放在同一个开关列表，是 CS1 政策面板最直观的"怪"。</p>
+<p>⚠ <strong>A 类已在 <code>13</code> §十三 定稿，本篇不重复</strong>。本篇只补 B/C 两类 + 三类共用的<strong>通用属性</strong>。</p>
+<hr>
+<h2 id="三-政策的六个属性-每个政策都要填满">三、政策的六个属性（每个政策都要填满）</h2>
+<div class="tw"><table><thead><tr><th>属性</th><th>说明</th><th>例子（限购）</th></tr></thead><tbody><tr><td><strong>对象</strong></td><td>对谁生效</td><td>购房者（按户籍/套数分）</td></tr><tr><td><strong>范围</strong></td><td>全域 / 指定片区 / 指定用地</td><td>老城区（<code>district</code> 级）</td></tr><tr><td><strong>力度</strong></td><td><strong>连续值，不是布尔</strong></td><td>本地户籍限 2/3/不限；外地限 1/2/禁购</td></tr><tr><td><strong>成本</strong></td><td>财政 / 行政 / 机会成本</td><td>土地出让金↓（机会成本）</td></tr><tr><td><strong>滞后</strong></td><td>生效延迟</td><td><strong>3–6 月</strong>才反映到房价与成交量</td></tr><tr><td><strong>副作用</strong></td><td>民意与连锁</td><td>无房者满意↑、开发商不满↓、土地收入↓</td></tr></tbody></table></div>
+<p>⚠ <strong>"力度是连续值"是最重要的一条</strong>：它让政策变成"调控"，而不是"切换"。 玩家要考虑"限到多严"，而不是"要不要限"。</p>
+<hr>
+<h2 id="四-补上最核心的杠杆-土地供应节奏">四、⭐ 补上最核心的杠杆：土地供应节奏</h2>
+<p><strong>这是 CS1 完全没有、而中国城市最核心的政策工具。</strong></p>
+<div class="tw"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>形式</td><td><strong>每年出让多少公顷</strong>（不是"要不要卖地"）</td></tr><tr><td>生效</td><td>供地 → 开工 → 上市，<strong>滞后 12–24 月</strong>（跨 <code>23</code> 的建设周期）</td></tr><tr><td>机制</td><td>供地多 ⇒ 未来供应多 ⇒ 预期房价跌；供地少 ⇒ 地价涨 ⇒ 当期卖地收入高</td></tr><tr><td>⭐ 关键张力</td><td><strong>短期多卖地能补财政，但压低未来地价；少卖地能抬地价，但当期收入不足</strong></td></tr></tbody></table></div>
+<p>⚠ 这条与 <code>06</code> §三 的土地财政链条直接对接，也是 <code>06</code> 里"卖地占收入"被标为 <code>_must_show</code> 的真正原因——<strong>玩家必须能看见自己有多依赖卖地</strong>。</p>
+<p>⚠ <strong>供地节奏与 <code>03</code> 的地块生成耦合</strong>：供地 = 把已收储的地块放入出让池。 供地过少会造成"有地不卖、房价虚高"，玩家会看到"库存低 → 房价涨 → 满意度跌"。</p>
+<hr>
+<h2 id="五-滞后表-政策不是即时生效">五、滞后表（政策不是即时生效）</h2>
+<div class="tw"><table><thead><tr><th>政策</th><th>滞后</th><th>为什么</th></tr></thead><tbody><tr><td>尾号限行</td><td><strong>立即</strong>（下一个模拟日）</td><td>行政命令，当天执行</td></tr><tr><td>学区划分调整</td><td><strong>立即</strong>（但民意滞后 1–3 月发酵）</td><td>划片公告即生效</td></tr><tr><td>公交票价</td><td>1 月</td><td>月度结算</td></tr><tr><td>税率</td><td><strong>1 月</strong>（月边界）</td><td>与 R30 一致</td></tr><tr><td><strong>限购 / 限贷</strong></td><td><strong>3–6 月</strong></td><td>网签、贷款审批、市场预期</td></tr><tr><td><strong>土地供应</strong></td><td><strong>12–24 月</strong></td><td>供地 → 开工 → 预售（跨建设周期）</td></tr><tr><td>招商补贴</td><td>6–12 月</td><td>企业考察、落地、投产</td></tr><tr><td>环保限产</td><td>立即（重污染天气）</td><td>应急响应</td></tr><tr><td>保障房建设</td><td>24–36 月</td><td>建设周期（<code>23</code>）</td></tr></tbody></table></div>
+<p>⚠ <strong>滞后必须可见</strong>：政策面板上每条政策显示"<strong>将于 X 年 X 月生效</strong>"， 否则玩家会以为"点了没用"然后反复点。</p>
+<hr>
+<h2 id="六-冲突与组合">六、冲突与组合</h2>
+<h3 id="6-1-硬冲突-不允许同时开">6.1 硬冲突（不允许同时开）</h3>
+<div class="tw"><table><thead><tr><th>组合</th><th>为什么冲突</th></tr></thead><tbody><tr><td>限购 + 购房补贴</td><td>一个抑制需求、一个刺激需求</td></tr><tr><td>环保限产 + 招商补贴（重工业）</td><td>一个赶走、一个招来</td></tr><tr><td>限价 + 高地价（出让底价上调）</td><td>成本高却限售价 ⇒ 开发商不拿地</td></tr></tbody></table></div>
+<p>⚠ 冲突时<strong>不阻止玩家</strong>，但<strong>在面板上标红并显示后果</strong>（"开发商将停止拿地"）。 阻止操作会让玩家困惑，标红+后果才是教学。</p>
+<h3 id="6-2-互补-有协同效应">6.2 互补（有协同效应）</h3>
+<div class="tw"><table><thead><tr><th>组合</th><th>效果</th></tr></thead><tbody><tr><td>限行 + 公交优先/票价下调</td><td>分流有效，拥堵明显下降</td></tr><tr><td>学区调整 + 新区建校</td><td>引导人口外迁（新区战略）</td></tr><tr><td>棚改 + 供地增加</td><td>拆迁释放土地，供地承接</td></tr></tbody></table></div>
+<p>⚠ <strong>互补要给出"协同加成"</strong>（如限行+公交优先的拥堵下降 &gt; 两者单独之和）， 否则玩家不会去发现组合。</p>
+<hr>
+<h2 id="七-民意反馈-不能只有数字-还要有人反对">七、民意反馈（不能只有数字，还要有人反对）</h2>
+<h3 id="7-1-人群-政策矩阵">7.1 人群 × 政策矩阵</h3>
+<div class="tw"><table><thead><tr><th>政策</th><th>无房者</th><th>有房者</th><th>无车者</th><th>有车者</th><th>企业</th><th>外地户籍</th></tr></thead><tbody><tr><td>限购</td><td><strong>+</strong>（房价降）</td><td>−−（资产缩水）</td><td>0</td><td>0</td><td>−−（销量跌）</td><td>−（更难买）</td></tr><tr><td>限行</td><td>0</td><td>0</td><td>+</td><td>−−</td><td>−（货运受限）</td><td>0</td></tr><tr><td>学区调整</td><td>受益区 +，受损区 −−</td><td>同左（房价）</td><td>0</td><td>0</td><td>0</td><td>受益区 +</td></tr><tr><td>供地增加</td><td>+（未来房价降）</td><td>−（地价跌）</td><td>0</td><td>0</td><td>+（有地可拿）</td><td>0</td></tr><tr><td>环保限产</td><td><strong>+</strong>（空气好）</td><td>+</td><td>+</td><td>+</td><td>−−（停产）</td><td>0</td></tr></tbody></table></div>
+<p>⚠ <strong>满意度要接 <code>04</code> 的迁移模型</strong>：不满到一定程度 → 人口迁出；满意 → 迁入。 这样政策就有了<strong>人口后果</strong>，而不只是数字变化。</p>
+<p>⚠ <strong>"受损区强烈不满"是真实且重要的</strong>：学区调整会让某个片区的房价一夜跌 20%， 现实里会拉横幅。游戏里用<strong>满意度骤降 + 迁出</strong>表达，不需要做抗议动画。</p>
+<h3 id="7-2-不做的东西">7.2 不做的东西</h3>
+<div class="tw"><table><thead><tr><th>不做</th><th>理由</th></tr></thead><tbody><tr><td>选民 / 选举 / 政治支持率</td><td>我们是市长不是政客，加这个会跑偏成政治模拟</td></tr><tr><td>抗议游行动画</td><td>成本高、收益低；用满意度与迁出表达足够</td></tr><tr><td>政策"审批流程"</td><td>玩家就是决策者，不需要自我审批</td></tr></tbody></table></div>
+<hr>
+<h2 id="八-政策清单-按台账-不新造">八、政策清单（按台账，不新造）</h2>
+<div class="tw"><table><thead><tr><th>政策</th><th>类型</th><th>台账</th><th>力度范围</th><th>滞后</th></tr></thead><tbody><tr><td>企业税率</td><td>A</td><td><code>13</code> §十三</td><td>5–25%</td><td>1 月</td></tr><tr><td>房产税率</td><td>A</td><td>同上</td><td>0–3%</td><td>1 月</td></tr><tr><td>土地出让底价</td><td>A</td><td>同上</td><td>市场价 50–150%</td><td>1 月</td></tr><tr><td><strong>土地供应量</strong></td><td><strong>A（新）</strong></td><td>—</td><td>0–500 公顷/年</td><td><strong>12–24 月</strong></td></tr><tr><td>招商补贴</td><td>A</td><td>F44</td><td>0–500 万/企业</td><td>6–12 月</td></tr><tr><td>维护支出比例</td><td>A</td><td><code>13</code> §十三</td><td>50–120%</td><td>1 月</td></tr><tr><td>公交票价</td><td>A</td><td>同上</td><td>1–5 元</td><td>1 月</td></tr><tr><td><strong>限购</strong></td><td>B</td><td><strong>F16</strong></td><td>套数 1/2/3/不限</td><td>3–6 月</td></tr><tr><td><strong>限贷（首付比）</strong></td><td>B</td><td>F16</td><td>20–70%</td><td>3–6 月</td></tr><tr><td><strong>限价（新房备案）</strong></td><td>B</td><td>F16</td><td>是否限、限多少</td><td>3–6 月</td></tr><tr><td><strong>尾号限行</strong></td><td>B</td><td><strong>F22</strong></td><td>每日限 1/2/3 个尾号</td><td>立即</td></tr><tr><td><strong>货车限行</strong></td><td>B</td><td>F50</td><td>时段 + 范围</td><td>立即</td></tr><tr><td><strong>户籍门槛</strong></td><td>B</td><td><strong>F17</strong></td><td>落户条件严/中/宽</td><td>6–12 月</td></tr><tr><td><strong>夜间禁工</strong></td><td>B</td><td>—</td><td>22:00–6:00</td><td>立即</td></tr><tr><td><strong>环保限产</strong></td><td>B</td><td>—</td><td>重污染天停/限产比例</td><td>立即</td></tr><tr><td><strong>学区划分</strong></td><td>C</td><td><strong>F12</strong></td><td>按片区划</td><td>立即</td></tr><tr><td><strong>保障房比例</strong></td><td>C</td><td>—</td><td>新建住宅的 5–30%</td><td>24–36 月</td></tr><tr><td><strong>人才补贴</strong></td><td>C</td><td>—</td><td>0–50 万/人</td><td>6–12 月</td></tr><tr><td><strong>棚改/旧改</strong></td><td>C</td><td>F14 相关</td><td>片区选择</td><td>建设周期</td></tr></tbody></table></div>
+<p>⚠ <strong>"土地供应量"和"夜间禁工"是本篇新增的两个旋钮</strong>（台账没有，但都极重要）：</p>
+<ul><li>前者是房价的总闸门</li><li>后者是"工期 vs 满意度"的直接取舍（<code>23</code> §4.4 已留接口）</li></ul>
+<p>⚠ <strong>旋钮总数已到 19 个</strong>，远超 <code>13</code> §十三 说的"六个已经不少"。 ⇒ <strong>必须分组显示</strong>（财政 7 / 管制 6 / 供给 6），且 <strong>V0–V3 分批开放</strong>：</p>
+<div class="tw"><table><thead><tr><th>切片</th><th>开放政策</th></tr></thead><tbody><tr><td><strong>V0 村庄</strong></td><td>土地供应量 · 企业税率 · 维护比例（3 个，够玩）</td></tr><tr><td>V1 镇</td><td>+ 招商补贴 · 公交票价 · 学区划分</td></tr><tr><td>V2 县</td><td>+ 限购限贷 · 尾号限行 · 保障房</td></tr><tr><td>V3 市</td><td>+ 户籍 · 环保限产 · 棚改 · 人才补贴</td></tr></tbody></table></div>
+<p>⚠ 分批开放不是"没做完"，是<strong>渐进披露</strong>（<code>13</code> §七）：一上来给 19 个旋钮，玩家会晕。 <strong>怎么分批见 §8.3——挂到 <code>13</code> §十八 的 24 条城市里程碑上，不另立一套。</strong></p>
+<h3 id="8-2-cs1-源码实证-7-类约-50-条-不是-没多少政策">8.2 CS1 源码实证：7 类约 50 条，不是"没多少政策"</h3>
+<blockquote>出处：<code>docs/reference/cs1-full-spec/05-economy-and-policy.md</code> §2.9 / §4.5 / §4.9 / §4.10，<br>以及 <code>02-zoning-and-growth.md</code> §3、<code>03-services.md</code> §269、<code>04-transit.md</code> §229、<code>06</code> §204。<br>上一版只写"六个毛病"，<strong>没列清单</strong>——这里补齐。</blockquote>
+<p><strong>数据结构：<code>m_policies[7]</code> 是 7 个 <code>uint</code> 位掩码</strong>（位号 <code>id &amp;amp; 0x1F</code>，类别 <code>id &amp;gt;&amp;gt; 5</code>）。 ⇒ <strong>全城政策 = 把所有区的掩码一起改写</strong>；两者共用同一套位，不是两套机制。</p>
+<div class="tw"><table><thead><tr><th>类别</th><th>内容</th><th>条数</th></tr></thead><tbody><tr><td><strong>0 Policies</strong> 通用</td><td><code>PowerSaving</code> 节电 · <code>WaterSaving</code> 节水 · <code>Recycling</code> 垃圾分类 · <code>SmokingBan</code> 禁烟 · <code>FreeTransport</code> 免费公交 · <code>HighTechHomes</code> 高科技住宅（<strong>地价 +50</strong>）· <code>HeavyTrafficBan</code> 重型车禁行 · <code>NoLargeVehicles</code> 大车禁行 · <code>CombustionEngineBan</code> 燃油车禁令 · <code>PetBan</code> 养宠限制 · <code>EducationBoost</code> 教育优先 · <code>PreferParks</code> 公园优先 · <code>ResidentialWallToWall</code> 贴线建设 · <code>SmallBusiness</code> 扶持小店 · <code>BigBusiness</code> 扶持大企业</td><td><strong>15+</strong></td></tr><tr><td><strong>1 Services</strong> 服务运营</td><td>电厂（环保发电 = 贵但污染低）· 水务（<strong>藻类过滤：污染 −45%</strong>）· 垃圾 · 医疗 · 火警 · 警察 · 教育 · 交通（<strong>高票价 ×1.25</strong> / 换乘免费）</td><td><strong>8</strong></td></tr><tr><td><strong>2 Taxation</strong> 税收</td><td><code>TaxRaise{ResLow,ResHigh,ComLow,ComHigh,Ind,Office}</code> ×2（加/减）· <code>DontTaxLeisure</code> 休闲免税</td><td><strong>13</strong></td></tr><tr><td><strong>3 CityPlanning</strong> 规划</td><td><code>BoostConnections</code> 打通断头路（<strong>每次一次性收费</strong>）· <code>NIMBY</code> 邻避 · <strong><code>HighriseBan</code> 高层禁令</strong>（高密度 5 级压到 4 级）</td><td><strong>4</strong></td></tr><tr><td><strong>4 Special</strong> 专项</td><td><code>RecreationBoost</code> · <code>TouristBoost</code> · <code>IndustryBoost</code></td><td><strong>3+</strong></td></tr><tr><td><strong>5 Event</strong> 活动</td><td>演唱会等（资料片）</td><td>若干</td></tr><tr><td><strong>6 Park</strong> 园区</td><td>公园 / 工业 / 校园 / 机场区政策（资料片）</td><td><strong>4</strong></td></tr></tbody></table></div>
+<p><strong>五条机制，比清单本身更重要</strong>——它们决定了整套政策的"手感"：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>CS1 的真实做法</th><th>我的原判断</th><th>该怎么处理</th></tr></thead><tbody><tr><td>1</td><td>⭐ <strong>政策成本是涌现值，不是固定周费</strong>：以 <code>PolicyCost</code> 形式由<strong>每个受影响的建筑</strong>在运行时产生（常见单笔 32 内部单位），汇总进 <code>m_policyExpenses</code></td><td>我写成"每个政策有运营费"</td><td><strong>照搬这条机制</strong>。否则会出现"开政策全城只收一份钱"，玩家必然全开</td></tr><tr><td>2</td><td><strong>没有独立账单</strong>：政策支出不是周期性扣款，而是从受影响建筑身上收</td><td>同上</td><td>同上：成本要挂在<strong>受益对象</strong>上</td></tr><tr><td>3</td><td><strong>税收政策只有 ±2 个百分点</strong>，且加/减<strong>互斥</strong>（置位时清对位）</td><td>我做 0–100 连续税率</td><td><strong>不照搬 ±2</strong>（太粗），但<strong>互斥规则照搬</strong></td></tr><tr><td>4</td><td><code>FreeTransport</code> 不是"发钱"，是<strong>让票价收入恒为 0</strong></td><td>我没写</td><td>照搬：<strong>补贴优先做成"少收钱"</strong>，账目才干净</td></tr><tr><td>5</td><td><strong>政策按里程碑解锁</strong>（<code>m_PolicyTypeMilestones</code>），未解锁不显示</td><td>我做 V0–V3 分批</td><td>两者合流：<strong>里程碑解锁 = 玩法的渐进披露</strong>，不是"没做完"</td></tr></tbody></table></div>
+<p><strong>补贴也是三类</strong>（<code>05</code> §4.10），这层我之前完全没有：</p>
+<div class="tw"><table><thead><tr><th>类型</th><th>CS1 做法</th><th>对应到我们</th></tr></thead><tbody><tr><td>里程碑奖励</td><td><code>m_rewardCash</code>，一次性入账</td><td>已有（<code>13</code> §十六 里程碑）</td></tr><tr><td><strong>破产救济</strong></td><td><code>m_bailoutAmount</code>，<strong>次数与间隔受限，并禁用成就</strong></td><td>⭐ 值得照搬："拿救济就不能拿全成就"是很中国的设计</td></tr><tr><td><strong>税收减免型</strong></td><td>税率降到 0 或 −2，表现为"少收钱"</td><td>并入补贴口径，不单独发钱</td></tr></tbody></table></div>
+<h4 id="8-2-1-逐条取舍-哪些照搬-哪些必须改-哪些不做">8.2.1 逐条取舍：哪些照搬、哪些必须改、哪些不做</h4>
+<div class="tw"><table><thead><tr><th>处理</th><th>政策</th><th>理由</th></tr></thead><tbody><tr><td>✅ <strong>照搬</strong></td><td><code>HighriseBan</code> 高层禁令</td><td>它<strong>作用于 zoning 生长</strong>（压容积率上限），不是 buff。而且中国"限高"是硬指标（<code>gb-standards</code> 有日照间距与限高）</td></tr><tr><td>✅ 照搬</td><td><code>NIMBY</code> 邻避</td><td>中国同样存在（垃圾站/变电站/殡仪馆），和 <code>21</code> 的问题定位天然契合</td></tr><tr><td>✅ 照搬</td><td><code>NoLargeVehicles</code> / <code>HeavyTrafficBan</code></td><td>就是中国的<strong>货车限行</strong>（<code>F50</code> 已登记），只是 CS1 是全城版、我们要做分区版</td></tr><tr><td>✅ 照搬</td><td><strong>垃圾分类 <code>Recycling</code></strong></td><td>2019 起全国强制，是很中国的政策；对应 <code>utility</code> 的垃圾处理</td></tr><tr><td>✅ 照搬</td><td>服务运营策略（环保发电 / 藻类过滤）</td><td>这是"电厂怎么运营"的选择，比"开个 buff"实在得多</td></tr><tr><td>🟡 <strong>改造</strong></td><td><code>CombustionEngineBan</code> 燃油车禁令</td><td>中国不是"禁"，是<strong>新能源牌照优惠 + 尾号限行</strong>。改成力度连续的版本（<code>F22</code>）</td></tr><tr><td>🟡 改造</td><td><code>SmallBusiness</code> / <code>BigBusiness</code></td><td>中国对应<strong>小微企业减税 / 总部经济招商</strong>，要做成分区级</td></tr><tr><td>🟡 改造</td><td>税收 ±2</td><td>保留"加/减互斥"，但力度放开到连续值</td></tr><tr><td>🟡 改造</td><td><code>HighTechHomes</code> 地价 +50</td><td>别做成魔法加成，改成<strong>绿色建筑标准</strong>：达标才加，且抬高建造成本（<code>25</code> §二）</td></tr><tr><td>❌ <strong>不做</strong></td><td><code>PetBan</code> 养宠限制 / <code>SmokingBan</code> 禁烟</td><td>对城市形态没有可见后果，纯数值，玩家感知不到</td></tr><tr><td>❌ 不做</td><td><code>Event</code> 演唱会 / <code>Park</code> 园区政策</td><td>资料片级，进 DLC 池</td></tr><tr><td>⭐ <strong>CS1 完全没有</strong></td><td><strong>土地供应节奏 / 限购 / 限贷 / 限价 / 户籍 / 学区 / 棚改 / 保障房 / 供地</strong></td><td>这才是中国城市真正的政策工具箱，也是本篇 §四 的核心补充</td></tr></tbody></table></div>
+<p>⚠ <strong>一句话总结差异</strong>：CS1 的政策是<strong>"改变某个数值的开关"</strong>，我们要的是<strong>"改变某个规则的作用范围与力度"</strong>。 前者玩家开一堆，后者玩家必须取舍——<strong>因为每条都有代价，而且代价落在具体的人和楼上</strong>。</p>
+<p>⚠ 第 1 条（成本涌现）直接影响 <code>06</code> 的账：<strong>政策支出必须是"按受影响建筑累加"，不是一个总数</strong>。 面板上要能回答"这条政策每月花在谁身上"。</p>
+<hr>
+<h3 id="8-3-解锁走-城市里程碑-不是-政策类型里程碑">8.3 解锁走「城市里程碑」，不是「政策类型里程碑」</h3>
+<p>CS1 的做法是<strong>每类政策一条解锁线</strong>（<code>m_PolicyTypeMilestones[7]</code>）——按<strong>政策分类</strong>切。 我们要的不是这个：按分类切，会出现"服务类解锁了但你没有服务可管"。</p>
+<p>我们的做法：<strong>挂到 <code>13</code> §十八 已有的 24 条里程碑上</strong>（分成长 A / 财政 B / 形态交通 C / 最难 D 四组）。 判据一句话：<strong>一个工具在"城市到了会用它的状态"时才给。</strong></p>
+<h4 id="8-3-1-解锁表-24-条里用到-15-条">8.3.1 解锁表（24 条里用到 15 条）</h4>
+<div class="tw"><table><thead><tr><th>里程碑</th><th>解锁什么</th><th>为什么是这时候给</th></tr></thead><tbody><tr><td><strong>开局</strong></td><td>企业税率 · 维护支出比例 · 土地出让底价</td><td>最基础的财政旋钮，没有它们玩不了</td></tr><tr><td><code>MS-A3</code> 通了电</td><td><strong>电力运营策略</strong>（环保发电 = 贵但污染低）</td><td>有电厂才谈得上"怎么运营"</td></tr><tr><td><code>MS-A4</code> 全村通水</td><td><strong>水务运营</strong>（藻类过滤 / 节水）</td><td>同上</td></tr><tr><td><code>MS-A7</code> 第一所小学</td><td>⭐ <strong>学区划分</strong></td><td><strong>没有学校可划，学区就是空概念</strong></td></tr><tr><td><code>MS-A8</code> 第一个菜市场</td><td><strong>便民商业扶持</strong>（<code>SmallBusiness</code> 的中国化）</td><td>有了小商贩才需要"扶持"</td></tr><tr><td><code>MS-A9</code> 第一个小区交付</td><td>⭐ <strong>限购 · 限贷 · 保障房比例</strong></td><td><strong>要有商品房市场，限购才有对象</strong></td></tr><tr><td><code>MS-A10</code> 升级为市</td><td>⭐ <strong>尾号限行 · 货车限行 · 公交票价</strong></td><td>车流规模到了，交通管制才有意义</td></tr><tr><td><code>MS-B2</code> 第一桶金</td><td>⭐ <strong>土地供应节奏</strong>（每年出让多少公顷）</td><td><strong>第一次卖地之后</strong>才给总闸门，否则玩家不理解它</td></tr><tr><td><code>MS-B3</code> 财政自持 12 月</td><td><strong>招商补贴 · 人才补贴</strong></td><td>有钱才谈得上"补贴"，否则只剩借钱发钱</td></tr><tr><td><code>MS-B4</code> 摆脱资源依赖</td><td><strong>环保限产 · 产业升级补贴</strong></td><td>资源型城市转型期才需要这两把刀</td></tr><tr><td><code>MS-C1</code> 第一座高铁站</td><td><strong>TOD / 站城一体</strong>（容积率奖励）</td><td>有站才有 TOD</td></tr><tr><td><code>MS-C2</code> 第一条地铁</td><td>⭐ <strong>换乘免费 · 公交优先</strong></td><td>单线换乘少，多线才有换乘政策的意义</td></tr><tr><td><code>MS-C3</code> 轨道分流见效</td><td><strong>拥堵收费</strong>（试探性）</td><td>轨道已经能分流，才敢对开车收费</td></tr><tr><td><code>MS-C4</code> 多中心形成</td><td>⭐ <strong>分区差异化政策</strong>（分区税率 / 分区限高）</td><td><strong>单中心时"分区"没意义</strong>——这是 §二 的"范围"属性真正落地</td></tr><tr><td><code>MS-D1</code> 资源枯竭后转型</td><td><strong>棚改 / 旧改专项</strong></td><td>转型期才动存量</td></tr><tr><td><code>MS-D2</code> 老城电网改造</td><td><strong>老旧小区改造</strong></td><td>电网都能改，说明玩家已经在做存量更新</td></tr></tbody></table></div>
+<p>⚠ <strong><code>MS-C4</code> 那条是全篇最重要的解锁</strong>：中国城市政策的核心特征就是<strong>分区</strong>（一个城市好几套规矩）， 而"分区差异"只有在多中心之后才有意义。<strong>单中心的城市给分区政策，玩家只会觉得多余。</strong></p>
+<h4 id="8-3-2-与-v0-v3-切片的关系-两条线-别混">8.3.2 与 V0–V3 切片的关系（两条线，别混）</h4>
+<div class="tw"><table><thead><tr><th>线</th><th>管什么</th><th>权威</th></tr></thead><tbody><tr><td><strong>V0–V3 等级切片</strong></td><td><strong>系统能不能用</strong>（镇级系统没做，人口就卡在 3000）</td><td><code>16-progressive-play</code>（R34）</td></tr><tr><td><strong>24 条里程碑</strong></td><td><strong>这个工具什么时候给玩家</strong></td><td><code>13</code> §十八 + 本节</td></tr></tbody></table></div>
+<p>⚠ 两条线<strong>不冲突也不重复</strong>：</p>
+<ul><li>V 切片是<strong>开发进度闸门</strong>（做没做完），里程碑是<strong>玩法节奏闸门</strong>（该不该现在给）</li><li>一个政策可能"系统早就支持了"，但要等里程碑才露出来——这是<strong>刻意的</strong></li><li><strong>不要</strong>为了"早点给玩家"去改里程碑条件，那会把 <code>13</code> §十八 的平衡打乱</li></ul>
+<h4 id="8-3-3-未解锁时的呈现-不显示-但要提前预告">8.3.3 未解锁时的呈现：不显示，但要提前预告</h4>
+<div class="tw"><table><thead><tr><th>状态</th><th>表现</th></tr></thead><tbody><tr><td>未解锁</td><td><strong>不出现在政策面板</strong>（不做好看的灰色列表，<code>13</code> §18.8 同理）</td></tr><tr><td><strong>差一个里程碑</strong></td><td>⭐ <strong>显示一行浅色提示</strong>："再过 1 个里程碑（第一个小区交付）解锁「限购」"</td></tr><tr><td>刚解锁</td><td>通知（"重要"级，5 秒消失），政策面板对应分组角标 +1</td></tr></tbody></table></div>
+<p>⚠ <strong>"差一个里程碑"这行提示必须有</strong>：不然玩家永远不知道有这个东西存在， "渐进披露"会变成"藏起来"。这是渐进披露最容易翻车的地方。</p>
+<p>⚠ 但<strong>只预告下一条</strong>，不列全部 15 条——列全了等于一次给 19 个旋钮，白藏了。</p>
+<hr>
+<h2 id="九-ui-接-22-4-9">九、UI（接 22 §4.9）</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>入口</td><td>左侧「财政」面板 / 暂停菜单</td></tr><tr><td>分组</td><td>三组折叠：财政 / 管制 / 供给</td></tr><tr><td>每行</td><td>名称 + 力度控件（滑块或分段按钮）+ <strong>当前值</strong> + <strong>生效时间</strong> + 一行代价提示</td></tr><tr><td>冲突</td><td>冲突项<strong>标红 + 显示后果</strong>，不阻止操作</td></tr><tr><td>预览</td><td>拖动滑块时显示"预计影响"（房价 ±x% / 土地收入 ±y%）——<strong>基于当前模拟数据的估算</strong></td></tr><tr><td>历史</td><td>记录最近 12 次政策变更（谁在什么时候调到多少），便于回看</td></tr></tbody></table></div>
+<p>⚠ "预计影响"必须标注<strong>滞后</strong>："房价预计 6 个月后下降 8%"，否则玩家会以为立刻生效。</p>
+<hr>
+<h2 id="十-验收点">十、验收点</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>断言</th><th>怎么验</th></tr></thead><tbody><tr><td><strong>POL-1</strong></td><td>每个政策都有<strong>力度连续值</strong>（不是布尔），且能在面板上设到中间档</td><td>遍历检查</td></tr><tr><td><strong>POL-2</strong></td><td>每个政策都有<strong>滞后</strong>，面板显示生效月份；未到期前效果为 0</td><td>改政策后逐月查</td></tr><tr><td><strong>POL-3</strong></td><td><strong>没有任何政策是纯增益</strong>：至少有一项成本或副作用</td><td>遍历检查</td></tr><tr><td><strong>POL-4</strong></td><td>限购实施后 3–6 月内房价下降，且<strong>土地出让金同步下降</strong>（机会成本生效）</td><td>长跑 12 月</td></tr><tr><td><strong>POL-5</strong></td><td>土地供应增加后 <strong>12–24 月</strong>才反映到房价，且当期卖地收入先升后降</td><td>长跑 36 月</td></tr><tr><td><strong>POL-6</strong></td><td>硬冲突组合（限购+购房补贴）在面板标红并显示后果，但<strong>不阻止操作</strong></td><td>手测</td></tr><tr><td><strong>POL-7</strong></td><td>互补组合（限行+公交优先）的拥堵下降 <strong>大于两者单独之和</strong></td><td>三组对照</td></tr><tr><td><strong>POL-8</strong></td><td>学区调整导致受损片区<strong>满意度骤降且人口迁出</strong></td><td>长跑 24 月</td></tr><tr><td><strong>POL-9</strong></td><td>政策可按<strong>片区</strong>生效（不是只有全城）</td><td>手测</td></tr><tr><td><strong>POL-10</strong></td><td>政策变更记录保留最近 12 次，含时间/旧值/新值</td><td>手测</td></tr></tbody></table></div>
+<hr>
+<h2 id="十一-待定">十一、待定</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>待定</th><th>建议</th></tr></thead><tbody><tr><td>1</td><td>土地供应量是否按<strong>用地类型</strong>分（住宅/工业/商业）</td><td><strong>要</strong>，但推 V2。V0–V1 只给总量</td></tr><tr><td>2</td><td>民意是否做<strong>分片区满意度</strong>（现在 <code>04</code> 是按 household）</td><td>要（POL-8 依赖它）。可以在 <code>district</code> 层聚合</td></tr><tr><td>3</td><td>是否做"政策被上级否决"（如限购需报批）</td><td><strong>不做</strong>。玩家是决策者，加审批只会烦</td></tr><tr><td>4</td><td>夜间禁工的工期惩罚系数</td><td>工期 ×1.15（<code>23</code> §4.4 已留位），满意度 +5%</td></tr><tr><td>5</td><td>19 个旋钮会不会仍太多</td><td><strong>分组 + 分批开放</strong>后可控；B6 用基准城市看玩家是否真的用得上</td></tr></tbody></table></div>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-11-26</strong>：新建。起因：开发者「还有政策，但是 <strong>CS1 的政策感觉有点怪怪的</strong>」。</li></ul>
+<p>  诊断出 CS1 政策的六个问题（纯增益无代价 / 开关无力度 / 全城一刀切 / 无滞后 / 无民意 /   <strong>缺土地供应节奏这个核心工具</strong>），确认不能照抄。   本篇定：三类政策（财政旋钮 / 管制 / 供给）、<strong>六个通用属性（力度连续值是关键）</strong>、   ⭐ <strong>新增土地供应节奏</strong>（房价总闸门，滞后 12–24 月）、滞后表、硬冲突与互补、   人群×政策民意矩阵、19 个旋钮的<strong>分批开放</strong>（V0 只给 3 个）；验收 POL-1~POL-10。   A 类六个财政旋钮的权威仍在 <code>13</code> §十三，本篇不重复。</p>
+<ul><li><strong>2026-11-27（二）</strong>：补 §8.2 CS1 源码实证（7 类约 50 条 + 五条机制纠正 + 逐条取舍）。</li></ul>
+<ul><li><strong>2026-11-27（三）</strong>：⭐ <strong>政策解锁改挂城市里程碑</strong>（开发者："城脉有自己的里程碑，按城市综合方面考虑的"）。</li></ul>
+<p>  查证 <code>13</code> §十八 已有 <strong>24 条</strong>（成长 A10 / 财政 B5 / 形态交通 C5 / 最难 D4），   而 CS1 是"每类政策一条解锁线"（按<strong>分类</strong>切）。   ⇒ 新增 <strong>§8.3</strong>：按"<strong>城市到了会用它的状态</strong>"挂到具体 MS 编号（用到 15 条，如   <code>MS-A7</code> 小学 → 学区划分、<code>MS-A9</code> 第一个小区 → 限购限贷、<code>MS-B2</code> 第一桶金 → 土地供应闸门、   <strong><code>MS-C4</code> 多中心 → 分区差异化政策</strong>）。   ⭐ 明确 <strong>V0–V3 与里程碑是两条线</strong>：V 管"系统能不能用"（开发），里程碑管"工具该不该现在给"（玩法）。   补 <strong>"只预告下一条"</strong> 规则——否则渐进披露会变成"藏起来"。</p><div class="pager"><a href="design-25-cost.html">← 25 · 造价、材料消耗与运维成本</a><a href="design-27-building-editor.html">27 建筑装配与资产编辑器 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-cs1-的政策怪在哪-六个问题-逐个列">一、CS1 的政策怪在哪（六个问题，逐个列）</a><a class="l2" href="#二-三类政策-不要混成一种">二、三类政策（不要混成一种）</a><a class="l2" href="#三-政策的六个属性-每个政策都要填满">三、政策的六个属性（每个政策都要填满）</a><a class="l2" href="#四-补上最核心的杠杆-土地供应节奏">四、⭐ 补上最核心的杠杆：土地供应节奏</a><a class="l2" href="#五-滞后表-政策不是即时生效">五、滞后表（政策不是即时生效）</a><a class="l2" href="#六-冲突与组合">六、冲突与组合</a><a class="l3" href="#6-1-硬冲突-不允许同时开">6.1 硬冲突（不允许同时开）</a><a class="l3" href="#6-2-互补-有协同效应">6.2 互补（有协同效应）</a><a class="l2" href="#七-民意反馈-不能只有数字-还要有人反对">七、民意反馈（不能只有数字，还要有人反对）</a><a class="l3" href="#7-1-人群-政策矩阵">7.1 人群 × 政策矩阵</a><a class="l3" href="#7-2-不做的东西">7.2 不做的东西</a><a class="l2" href="#八-政策清单-按台账-不新造">八、政策清单（按台账，不新造）</a><a class="l3" href="#8-2-cs1-源码实证-7-类约-50-条-不是-没多少政策">8.2 CS1 源码实证：7 类约 50 条，不是"没多少政策"</a><a class="l4" href="#8-2-1-逐条取舍-哪些照搬-哪些必须改-哪些不做">8.2.1 逐条取舍：哪些照搬、哪些必须改、哪些不做</a><a class="l3" href="#8-3-解锁走-城市里程碑-不是-政策类型里程碑">8.3 解锁走「城市里程碑」，不是「政策类型里程碑」</a><a class="l4" href="#8-3-1-解锁表-24-条里用到-15-条">8.3.1 解锁表（24 条里用到 15 条）</a><a class="l4" href="#8-3-2-与-v0-v3-切片的关系-两条线-别混">8.3.2 与 V0–V3 切片的关系（两条线，别混）</a><a class="l4" href="#8-3-3-未解锁时的呈现-不显示-但要提前预告">8.3.3 未解锁时的呈现：不显示，但要提前预告</a><a class="l2" href="#九-ui-接-22-4-9">九、UI（接 22 §4.9）</a><a class="l2" href="#十-验收点">十、验收点</a><a class="l2" href="#十一-待定">十一、待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>
