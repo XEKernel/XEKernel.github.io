@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -125,8 +133,18 @@
 <p>⚠ <strong>顺序很重要</strong>：<strong>先通路通电，再出让</strong>。反过来（先卖地再配设施）会卖不出价， 这是真实的开发逻辑，也是玩家最容易搞错的顺序。</p>
 <h2 id="四-收入与支出的完整清单">四、收入与支出的完整清单</h2>
 <div class="tw"><table><thead><tr><th>收入</th><th>频率</th><th>说明</th></tr></thead><tbody><tr><td>土地出让金</td><td>事件</td><td>一次性，大额，<strong>不可持续</strong></td></tr><tr><td>增值税基（企业）</td><td>月</td><td>与 <code>employment</code> 产出挂钩</td></tr><tr><td>房产相关税</td><td>月</td><td>与建筑存量、地价挂钩</td></tr><tr><td><strong>资源收入</strong></td><td>月</td><td><strong>不可持续</strong>（枯竭 + 技术淘汰）</td></tr><tr><td><strong>转移支付</strong>（F85）</td><td>月</td><td>保底，随人口规模递减（越大越不能靠它）</td></tr></tbody></table></div>
-<div class="tw"><table><thead><tr><th>支出</th><th>频率</th><th>说明</th></tr></thead><tbody><tr><td>道路 / 市政维护</td><td>月</td><td>与存量设施线性相关</td></tr><tr><td><strong>债务月供</strong>（F43）</td><td>月</td><td>借钱搞基建的代价</td></tr><tr><td>公共服务运营</td><td>月</td><td>学校/医院/公园</td></tr><tr><td>补贴（招商/光伏）</td><td>月</td><td>F44</td></tr><tr><td>收储与拆迁</td><td>事件</td><td>大额</td></tr></tbody></table></div>
-<p>⚠ <strong>维护成本必须真实存在</strong>：只算建设不算维护，玩家会无限铺设施然后永远不亏。 这是 CS 里最容易被忽略、也最容易让经济失衡的一项。</p>
+<div class="tw"><table><thead><tr><th>支出</th><th>频率</th><th>说明</th></tr></thead><tbody><tr><td>道路 / 市政维护</td><td>月</td><td>与存量设施线性相关</td></tr><tr><td><strong>债务月供</strong>（F43）</td><td>月</td><td>借钱搞基建的代价</td></tr><tr><td>公共服务运营</td><td>月</td><td>学校/医院/公园</td></tr><tr><td><strong>政策支出</strong>（<code>policy</code>）</td><td>月</td><td>⭐ <strong>涌现值</strong>：Σ 每个受影响建筑的政策成本，<strong>不是一个固定周费</strong></td></tr><tr><td>补贴（招商/光伏）</td><td>月</td><td>F44</td></tr><tr><td>收储与拆迁</td><td>事件</td><td>大额</td></tr></tbody></table></div>
+<p>⚠ <strong>维护成本必须真实存在</strong>：只算建设不算维护，玩家会无限铺设施然后永远不亏。</p>
+<blockquote>📌 <strong>所有单价、材料系数、维护费率见 <code>25-cost</code></strong>（本篇不重复写数字）。<br>⚠ <code>25</code> 的维护费率 + 老化模型会让 FN-7 从<strong>线性</strong>变成<strong>超线性</strong><br>（既随存量涨、又随年龄涨）——这是"老城市财政压力大"的数学来源，不许简化掉。</blockquote>
+<p>⚠ <strong>本节只是政府侧的账</strong>。三部门（居民/企业/政府）的完整资金流与三条守恒式（EC-1~EC-3） 见 <code>20-economy</code> §二。<strong>任何一方对不上都不能用"补差"掩盖</strong>——那是实现 bug 的早期信号。 ⚠ 本系统的 <code>treasury</code> 变化必须等于 EC-3，<strong>不另立第二本账</strong>。 这是 CS 里最容易被忽略、也最容易让经济失衡的一项。</p>
+<h3 id="4-1-政策支出必须是-涌现值-不是一行预算-2026-11-27-补">4.1 ⭐ 政策支出必须是"涌现值"，不是一行预算（2026-11-27 补）</h3>
+<p>CS1 的做法（<code>reference/cs1-full-spec/05-economy-and-policy.md</code> §4.9，<strong>源码确认</strong>）：</p>
+<blockquote>政策的"维护成本"以 <code>PolicyCost</code> 形式，<strong>由受影响的建筑在运行中产生</strong>（常见单笔 32 内部单位），<br>汇总进 <code>m_policyExpenses</code>。<strong>政策本身没有独立的周期性账单。</strong></blockquote>
+<p>⚠ <strong>这条必须照搬，理由不是"像原作"，而是它决定了玩家行为</strong>：</p>
+<div class="tw"><table><thead><tr><th>若做成固定周费</th><th>若做成涌现值</th></tr></thead><tbody><tr><td>开一条政策 = 每月固定扣 X 元</td><td>开一条政策 = <strong>每栋受影响的楼各扣一点</strong></td></tr><tr><td>城市越大，政策越"划算" → <strong>玩家全开</strong></td><td>城市越大，政策越贵 → <strong>玩家必须选</strong></td></tr><tr><td>退化成 buff 列表</td><td>政策有了规模代价，才成为决策</td></tr></tbody></table></div>
+<p>所以：</p>
+<ul><li><strong>政策开关要记录"影响了哪些对象"</strong>（不是记一条政策开了）</li><li>月结算时按 <code>policy_effects</code> 表反查受影响建筑，累加成本</li><li>面板上要能回答"<strong>这条政策每月花在谁身上</strong>"——否则玩家看不出钱去哪了</li></ul>
+<p>⚠ 与本篇其他支出的区别：维护费是"存量 × 费率"，政策费是"<strong>受影响对象 × 单笔</strong>"， 两者都随城市增长，但<strong>后者可以选择性关闭</strong>，这是它成为决策的前提。</p>
 <hr>
 <h2 id="五-债务-f43-土地财政的另一半">五、债务（F43）：土地财政的另一半</h2>
 <div class="tw"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td>借钱</td><td>用于基建投资（修路、建新区、建地铁）</td></tr><tr><td>月供</td><td>本金 / 期限 + 利息，<strong>固定支出</strong></td></tr><tr><td>违约</td><td>余额为负且超过上限 → 破产（失败条件之一）</td></tr><tr><td>上限</td><td>与 <code>tax_self_sufficiency</code> 挂钩：越依赖卖地，可借越少</td></tr></tbody></table></div>
@@ -141,6 +159,7 @@
 <h2 id="七-数据契约">七、数据契约</h2>
 <h3 id="7-1-结构">7.1 结构</h3>
 <div class="tw"><table><thead><tr><th>结构</th><th>字段</th><th>上限</th></tr></thead><tbody><tr><td><code>land_value</code></td><td>50 m 栅格 <code>u16</code>（派生量，不进存档）</td><td>100 万格</td></tr><tr><td><code>parcel_price</code></td><td><code>parcel_id</code> → <code>value</code> <code>base</code> <code>premium_rate</code></td><td>200 万</td></tr><tr><td><code>ledger</code></td><td><code>month</code> <code>income_<em></code> <code>expense_</em></code> <code>debt</code> <code>debt_service</code></td><td>12 月滚动</td></tr><tr><td><code>policy</code></td><td><code>purchase_limit(u8)</code> <code>subsidy(u16)</code> <code>tax_rate(u8)</code></td><td>全局</td></tr><tr><td><strong><code>auction</code></strong></td><td><code>parcel_id</code> <code>base_price</code> <code>fail_count(u8)</code> <code>state(u8)</code>（挂牌/成交/流拍/降价）</td><td>≤ 500 在挂</td></tr></tbody></table></div>
+<p>⚠ <strong>新增支出桶 <code>policy</code></strong>：与维护、债务、运营并列，<strong>不许并进运营费</strong> （否则玩家无法判断"是不是政策太贵"）。见 §4.1。</p>
 <h3 id="7-2-bus-key">7.2 bus key</h3>
 <div class="tw"><table><thead><tr><th>key</th><th>方向</th><th>内容</th></tr></thead><tbody><tr><td><code>finance.land_value</code></td><td>写</td><td>派生栅格（<code>zoning</code> / <code>population</code> 读）</td></tr><tr><td><code>finance.budget</code></td><td>写</td><td>余额、月收支</td></tr><tr><td><code>finance.debt</code></td><td>写</td><td>债务余额与月供</td></tr><tr><td><code>finance.tax_self_sufficiency</code></td><td>写</td><td><strong>轨二评级 + 胜利条件</strong></td></tr><tr><td><code>road.accessibility</code></td><td>读</td><td>地价的第一因子</td></tr><tr><td><code>services.school_score</code></td><td>读</td><td>学区因子</td></tr><tr><td><code>employment.jobs</code> <code>employment.resource_output</code></td><td>读</td><td>税基与资源收入</td></tr><tr><td><code>population</code></td><td>读</td><td>人口规模（转移支付、税基）</td></tr><tr><td><code>traffic.avg_commute_s</code></td><td>读</td><td>通勤溢价（可达性的补充）</td></tr></tbody></table></div>
 <h3 id="7-3-config-config-sim-finance-json">7.3 config（config/sim/finance.json）</h3>
@@ -165,10 +184,12 @@
 <ol><li><strong>房产税</strong>：中国目前没有普遍征收，要不要做？建议做成"政策旋钮"（打磨年），不当默认收入</li><li><strong>土地增值税</strong>：计算复杂（按增值额累进），建议简化为固定比例</li><li><strong>转移支付随规模递减的曲线</strong>：现在只有 <code>transfer_base</code>，需要一条随人口下降的曲线</li><li><strong>限购/限贷/限价</strong>（F16）→ ⚠ <strong>2026-11-22 更正：在 B7，不是打磨年</strong>（<code>12</code> 台账 F16 = B7；<code>13</code> §十三 的六个政策旋钮含它）。<code>f_policy</code> 字段仍要预留</li></ol>
 <hr>
 <h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-11-27</strong>：补 <strong>§4.1 政策支出是涌现值</strong>（开发者："CS1 还有很多政策，去看源码"）。</li></ul>
+<p>  查证 <code>05-economy-and-policy.md</code> §4.9：CS1 的 <code>PolicyCost</code> <strong>由每个受影响建筑产生</strong>，   政策<strong>没有独立账单</strong>。⚠ 这条不是"像原作"，<strong>它决定玩家行为</strong>——做成固定周费，城市越大政策越划算，   玩家会全开；做成涌现值，政策才有规模代价、才是决策。   ⇒ 支出清单加 <code>policy</code> 桶（<strong>不许并进运营费</strong>），月结算按 <code>policy_effects</code> 反查受影响建筑累加。</p>
 <ul><li><strong>2026-11-17</strong>：新增 <strong>§三·五 流拍与收储流程</strong>（补系统间接合的空白）：</li></ul>
 <p>  收储三条前置（资金/规划/占补平衡，<strong>防止"乱收储"变成炒地游戏</strong>）、   ⭐ <strong>流拍机制</strong>（底价/区位/周期三种原因，保证金不退、连续 3 次自动降价）——   <strong>没有流拍，土地财政就没有紧张感</strong>；⚠ 但流拍率目标 15–25 %，超 40 % 玩家会觉得被整；   一级开发顺序（<strong>先通路通电再出让</strong>，反过来卖不出价）。</p>
 <ul><li><strong>2026-11-16</strong>：首版（B0 交付项之六，AI 起草）。按 R7/R1/R14 建立：</li></ul>
-<p>  <strong>地价乘法公式</strong>（四因子，乘法保证学区与可达性互相放大）、   <strong>土地财政四阶段</strong>（收储是支出，这是 A6 能成立的关键）、   收入支出完整清单、<strong>债务（引擎也是炸弹）</strong>、   <strong><code>tax_self_sufficiency</code>（分子不含卖地与资源）</strong>、10 条验收断言。</p><div class="pager"><a href="design-05-employment.html">← 05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a><a href="design-07-services.html">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#目录">目录</a><a class="l2" href="#一-范围">一、范围</a><a class="l2" href="#二-地价-一个乘法公式-四项因子">二、地价：一个乘法公式，四项因子</a><a class="l2" href="#三-土地财政完整链条-r7-的核心">三、土地财政完整链条（R7 的核心）</a><a class="l2" href="#三-五-流拍与收储流程-2026-11-17-补">三·五、流拍与收储流程（2026-11-17 补）</a><a class="l3" href="#3-5-1-收储的前置条件-三条同时满足">3.5.1 收储的前置条件（三条同时满足）</a><a class="l3" href="#3-5-2-流拍-这是必须做的机制">3.5.2 流拍：这是必须做的机制</a><a class="l3" href="#3-5-3-一级开发-不投就别想卖好价">3.5.3 一级开发：不投就别想卖好价</a><a class="l2" href="#四-收入与支出的完整清单">四、收入与支出的完整清单</a><a class="l2" href="#五-债务-f43-土地财政的另一半">五、债务（F43）：土地财政的另一半</a><a class="l2" href="#六-tax_self_sufficiency-胜利条件与评级的共同判据">六、tax_self_sufficiency：胜利条件与评级的共同判据</a><a class="l2" href="#七-数据契约">七、数据契约</a><a class="l3" href="#7-1-结构">7.1 结构</a><a class="l3" href="#7-2-bus-key">7.2 bus key</a><a class="l3" href="#7-3-config-config-sim-finance-json">7.3 config（config/sim/finance.json）</a><a class="l2" href="#八-验收点">八、验收点</a><a class="l2" href="#九-待定">九、待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  <strong>地价乘法公式</strong>（四因子，乘法保证学区与可达性互相放大）、   <strong>土地财政四阶段</strong>（收储是支出，这是 A6 能成立的关键）、   收入支出完整清单、<strong>债务（引擎也是炸弹）</strong>、   <strong><code>tax_self_sufficiency</code>（分子不含卖地与资源）</strong>、10 条验收断言。</p><div class="pager"><a href="design-05-employment.html">← 05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a><a href="design-07-services.html">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#目录">目录</a><a class="l2" href="#一-范围">一、范围</a><a class="l2" href="#二-地价-一个乘法公式-四项因子">二、地价：一个乘法公式，四项因子</a><a class="l2" href="#三-土地财政完整链条-r7-的核心">三、土地财政完整链条（R7 的核心）</a><a class="l2" href="#三-五-流拍与收储流程-2026-11-17-补">三·五、流拍与收储流程（2026-11-17 补）</a><a class="l3" href="#3-5-1-收储的前置条件-三条同时满足">3.5.1 收储的前置条件（三条同时满足）</a><a class="l3" href="#3-5-2-流拍-这是必须做的机制">3.5.2 流拍：这是必须做的机制</a><a class="l3" href="#3-5-3-一级开发-不投就别想卖好价">3.5.3 一级开发：不投就别想卖好价</a><a class="l2" href="#四-收入与支出的完整清单">四、收入与支出的完整清单</a><a class="l3" href="#4-1-政策支出必须是-涌现值-不是一行预算-2026-11-27-补">4.1 ⭐ 政策支出必须是"涌现值"，不是一行预算（2026-11-27 补）</a><a class="l2" href="#五-债务-f43-土地财政的另一半">五、债务（F43）：土地财政的另一半</a><a class="l2" href="#六-tax_self_sufficiency-胜利条件与评级的共同判据">六、tax_self_sufficiency：胜利条件与评级的共同判据</a><a class="l2" href="#七-数据契约">七、数据契约</a><a class="l3" href="#7-1-结构">7.1 结构</a><a class="l3" href="#7-2-bus-key">7.2 bus key</a><a class="l3" href="#7-3-config-config-sim-finance-json">7.3 config（config/sim/finance.json）</a><a class="l2" href="#八-验收点">八、验收点</a><a class="l2" href="#九-待定">九、待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

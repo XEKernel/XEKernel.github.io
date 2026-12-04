@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -160,9 +168,17 @@
 <div class="tw"><table><thead><tr><th>原因</th><th>说明</th></tr></thead><tbody><tr><td><strong>地下车库必须连成一片</strong></td><td>车库是整块底板，不能一栋楼一个坑——车要能开过去</td></tr><tr><td><strong>深基坑只能挖一次</strong></td><td>挖 8 m 深的坑，做整体地下室结构，再回填。<strong>逐栋挖等于把坑填了再挖</strong></td></tr><tr><td><strong>顶板就是地面</strong></td><td>地库顶板（用户说的"混凝土壳"）就是小区的地面层，上面做覆土、道路、绿化</td></tr><tr><td><strong>管线要走底板</strong></td><td>水电气主干都在地下室，逐栋建没法规划</td></tr></tbody></table></div>
 <p>⚠ <strong>这条推翻了我原来的模型</strong>：<code>parcel → building[]</code> 缺了一个中间层。 正确层级是 <strong><code>parcel → compound（小区）→ 底盘 + building[] + 覆土层</code></strong>。</p>
 <h3 id="3-6-2-compound-结构-新增中间实体">3.6.2 compound 结构（新增中间实体）</h3>
-<div class="tw"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td><code>id</code> / <code>parcel_id</code></td><td>—</td></tr><tr><td><strong><code>pit_depth_dm</code></strong></td><td>基坑深度（通常 8–12 m，地下两层）</td></tr><tr><td><strong><code>parking_slots</code></strong></td><td>地库车位数（<strong>不占地面</strong>，这是关键）</td></tr><tr><td><code>podium_roof_area</code></td><td>顶板面积（≈ 地块面积）</td></tr><tr><td><strong><code>cover_soil_dm</code></strong></td><td><strong>覆土厚度</strong>（1.0–1.5 m）← 决定能种什么</td></tr><tr><td><code>community_room_m2</code></td><td><strong>社区服务用房面积</strong>（政策要求 30–100 m²/百户）</td></tr><tr><td><code>building_range</code></td><td>地上的楼（住宅 + 社区中心）</td></tr><tr><td><strong><code>internal_access</code></strong></td><td><strong>内部道路等级：<code>0</code> 无（只贴围墙）/ <code>1</code> 有一条环形消防车道 / <code>2</code> 完整内部路网</strong>。⚠ <strong>内部路一律不生成 <code>segment</code></strong>（§3.6 规则 2），此字段只供可达性与消防校验用</td></tr><tr><td><code>stage</code></td><td>施工阶段 0–4（见 §3.6.3）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td><code>id</code> / <code>parcel_id</code></td><td>—</td></tr><tr><td><strong><code>pit_depth_dm</code></strong></td><td>基坑深度（通常 8–12 m，地下两层）</td></tr><tr><td><strong><code>parking_slots</code></strong></td><td>地库车位数（<strong>不占地面</strong>，这是关键）</td></tr><tr><td><code>podium_roof_area</code></td><td>顶板面积（≈ 地块面积）</td></tr><tr><td><strong><code>cover_soil_dm</code></strong></td><td><strong>覆土厚度</strong>（1.0–1.5 m）← 决定能种什么</td></tr><tr><td><code>community_room_m2</code></td><td><strong>社区服务用房面积</strong>（政策要求 30–100 m²/百户）</td></tr><tr><td><code>building_range</code></td><td>地上的楼（住宅 + 社区中心）</td></tr><tr><td><strong><code>tower_count</code></strong></td><td><code>u8</code>：地上<strong>栋数</strong>（一个 30 栋小区 = 30）。施工能力按它消耗栋位（<code>23</code> §4.5）</td></tr><tr><td><strong><code>floors_mode</code></strong></td><td><code>u8</code>：<strong>主力层数</strong>（工期计算的基准，<code>23</code> §4.1 用它代入）</td></tr><tr><td><strong><code>floors_spread</code></strong></td><td><code>u8</code>：<strong>设计层数跨度</strong>（<code>0</code> = 全部同高；<code>6</code> = 从 6 层洋房到 12 层混建）</td></tr><tr><td><strong><code>height_mix</code></strong></td><td><code>u8[4]</code>：四档栋数分布 <code>[≤6层, 7–11层, 12–18层, &amp;gt;18层]</code>，<code>Σ = tower_count</code>。<strong>校验用，不参与工期</strong></td></tr><tr><td><strong><code>internal_access</code></strong></td><td><strong>内部道路等级：<code>0</code> 无（只贴围墙）/ <code>1</code> 有一条环形消防车道 / <code>2</code> 完整内部路网</strong>。⚠ <strong>内部路一律不生成 <code>segment</code></strong>（§3.6 规则 2），此字段只供可达性与消防校验用</td></tr><tr><td><code>stage</code></td><td>施工阶段 0–4（见 §3.6.3）</td></tr></tbody></table></div>
+<p>⚠ <strong><code>floors_spread</code> 不是误差，是中国开发商的主动选择——"高低配"</strong>：</p>
+<div class="tw"><table><thead><tr><th>做法</th><th>商业逻辑</th><th>观感</th></tr></thead><tbody><tr><td><strong>高低配</strong></td><td>高层拉到容积率上限（多卖面积）+ 洋房卖单价溢价（4–6 层，坡顶露台）</td><td>同一片围墙里<strong>矮的 5–6 层、高的 18 层</strong>，一眼能看出是有意设计的</td></tr><tr><td>纯高层</td><td>地块小、容积率要求高</td><td>一排 18 层，整齐但单调</td></tr><tr><td>纯洋房</td><td>容积率低、地价便宜</td><td>全 4–6 层，只在远郊/县城边缘</td></tr></tbody></table></div>
+<p>⭐ <strong>这是"像不像中国小区"的强判据</strong>：真实小区里<strong>高度差往往来自设计，不是施工没跟上</strong>。 所以 <code>floors_spread</code> 必须能表达"设计上就不一样"，否则所有小区都长成一个高度。</p>
+<p>⚠ 但<strong>同一个矮楼，也可能是"盖到一半"</strong>——两者外观差别很大，判据是<strong>塔吊与绿网</strong>：</p>
+<div class="tw"><table><thead><tr><th>状态</th><th>特征</th></tr></thead><tbody><tr><td><strong>设计就矮</strong>（洋房）</td><td>无塔吊、无绿网、屋顶有坡顶/露台/女儿墙，<strong>外围已做绿化</strong></td></tr><tr><td><strong>在建到一半</strong></td><td>有塔吊、<strong>包着绿网</strong>、屋顶是裸混凝土板、周边是土方与围挡</td></tr></tbody></table></div>
+<p>⇒ 这两件事<strong>必须在数据上分开</strong>：<code>floors_mode/spread</code>（设计）vs <code>construction.progress</code>（进度）。 <strong>混在一起就会做出"所有矮楼都像工地"或"所有工地都像洋房"。</strong></p>
 <h3 id="3-6-3-四个施工阶段-每阶段视觉完全不同">3.6.3 四个施工阶段（每阶段视觉完全不同）</h3>
-<div class="tw"><table><thead><tr><th>阶段</th><th>名字</th><th>工期</th><th>画面</th><th>副作用</th></tr></thead><tbody><tr><td><strong>0</strong></td><td><strong>挖基坑</strong></td><td>6–12 月</td><td><strong>一个大坑 + 土方车排队</strong></td><td><strong>渣土车穿城</strong>、扬尘、夜间运输</td></tr><tr><td><strong>1</strong></td><td><strong>地下室结构</strong></td><td>6–12 月</td><td>坑里铺满钢筋、混凝土泵车</td><td>占道施工</td></tr><tr><td><strong>2</strong></td><td><strong>地上主体</strong></td><td>12–24 月</td><td><strong>塔吊群</strong>（一小区几台到十几台）+ 逐层升高</td><td>噪音、遮挡</td></tr><tr><td><strong>3</strong></td><td><strong>覆土与配套</strong></td><td>3–6 月</td><td>回填土、铺路、种灌木、砌围墙</td><td>—</td></tr><tr><td><strong>4</strong></td><td>交付</td><td>—</td><td>完整小区</td><td>—</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>阶段</th><th>名字</th><th>工期占比（随层数变）</th><th>画面</th><th>副作用</th></tr></thead><tbody><tr><td><strong>0</strong></td><td><strong>挖基坑</strong></td><td>低层 20% / <strong>中高 15%</strong> / 超高 26%</td><td><strong>一个大坑 + 土方车排队</strong>；超高层加打桩机</td><td><strong>渣土车穿城</strong>、扬尘、夜间运输</td></tr><tr><td><strong>1</strong></td><td><strong>地下室结构</strong></td><td>低层 0% / <strong>中高 15%</strong> / 超高 22%</td><td>坑里铺满钢筋；⭐ <strong>泵车展开臂架浇底板与侧墙（此阶段最忙）</strong></td><td>占道施工（泵车站位）</td></tr><tr><td><strong>2</strong></td><td><strong>地上主体</strong></td><td>低层 34% / <strong>中高 43%</strong> / 超高 27%</td><td><strong>塔吊群</strong> + 逐层升高（<strong>6 天/层，很快</strong>）；≤100 m 用泵车，更高用拖泵+布料机</td><td>噪音、遮挡</td></tr><tr><td><strong>3</strong></td><td><strong>覆土与配套</strong></td><td>低层 46% / 中高 27% / 超高 25%</td><td>回填土、铺路、种灌木、砌围墙</td><td>—</td></tr></tbody></table></div>
+<p>⚠ <strong>2026-11-26 修正（R36）</strong>：本节原来给的绝对工期（6–12 / 6–12 / 12–24 / 3–6 月，合计 27–54 月） 与开发者给的真实锚点冲突（<strong>县级 6 层小区 1–3 年</strong>）。改为<strong>占比</strong>， 总工期由 <code>23-construction</code> §4.1 的公式算出（6 层 = 18 月、121 层 = 72 月）。 ⚠ 这解释了为什么"看到工地两年还没出地面"——<strong>超高层基础占 45%</strong>。</p>
+<p>| <strong>4</strong> | 交付 | — | 完整小区 | — |</p>
 <p>⚠ <strong>阶段 0 的渣土车是中国城市最日常的景观之一</strong>，也是交通压力的真实来源 （工地周边道路被重卡碾压、夜间运输、限行时段）。这条可以接 <code>traffic</code> 的货运 OD。</p>
 <p>⚠ <strong>阶段 2 的"塔吊群"是"中国工地"的核心视觉符号</strong>（F7）。一个 500 m 见方的小区 同时有十几台塔吊——<strong>CS 全球都没这种画面</strong>。</p>
 <h3 id="3-6-4-覆土厚度决定绿化-为什么中国小区-树不大">3.6.4 ⭐ 覆土厚度决定绿化：为什么中国小区"树不大"</h3>
@@ -202,7 +218,7 @@
 <p>  —— 不显示，玩家就无法理解地价和天际线为什么在变</p>
 <ul><li>文保建筑所在宗地：<strong>禁止合并进开发地块</strong>，只能原址保留或整体迁移（<code>heritage</code> 视图里可查）</li></ul>
 <h3 id="3-7-6-验收点-b3-交付时加">3.7.6 验收点（B3 交付时加）</h3>
-<div class="tw"><table><thead><tr><th>#</th><th>断言</th></tr></thead><tbody><tr><td><strong>Z-1</strong></td><td>切分后每宗都满足 <code>min_frontage</code> 与最小面积；不满足的切分必须被拒绝并给出理由</td></tr><tr><td><strong>Z-2</strong></td><td>切分/合并后旧 <code>parcel_id</code> 不再被任何系统引用（墓碑生效）</td></tr><tr><td><strong>Z-3</strong></td><td>同一存档跑两次，地块边界变更序列<strong>完全一致</strong>（月边界结算 + 可回放）</td></tr><tr><td><strong>Z-4</strong></td><td>合并两块地带不同的地，必须被拒绝（或先要求统一地带）</td></tr><tr><td><strong>Z-5</strong></td><td>大院型设施扩展范围时，非连续 / 含文保 / 含他人已建 的请求必须被拒绝并给出具体原因</td></tr><tr><td><strong>Z-6</strong></td><td>扩展的征地成本按当时地价结算，且扩展序列<strong>可回放</strong>（同一存档两次跑结果一致）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>#</th><th>断言</th></tr></thead><tbody><tr><td><strong>Z-1</strong></td><td>切分后每宗都满足 <code>min_frontage</code> 与最小面积；不满足的切分必须被拒绝并给出理由</td></tr><tr><td><strong>Z-2</strong></td><td>切分/合并后旧 <code>parcel_id</code> 不再被任何系统引用（墓碑生效）</td></tr><tr><td><strong>Z-3</strong></td><td>同一存档跑两次，地块边界变更序列<strong>完全一致</strong>（月边界结算 + 可回放）</td></tr><tr><td><strong>Z-4</strong></td><td>合并两块地带不同的地，必须被拒绝（或先要求统一地带）</td></tr><tr><td><strong>Z-5</strong></td><td>大院型设施扩展范围时，非连续 / 含文保 / 含他人已建 的请求必须被拒绝并给出具体原因</td></tr><tr><td><strong>Z-6</strong></td><td>扩展的征地成本按当时地价结算，且扩展序列<strong>可回放</strong>（同一存档两次跑结果一致）</td></tr><tr><td><strong>Z-7</strong></td><td>⭐ <code>height_mix</code> 四档之和 <strong>恒等于</strong> <code>tower_count</code>；<code>floors_spread = 0</code> 时四档只有一个非零</td><td>遍历全部 compound</td></tr><tr><td><strong>Z-8</strong></td><td>⭐ <strong>设计层数低 ≠ 在建</strong>：<code>floors_spread=0</code> 且 <code>stage=4</code> 的矮楼，<strong>不许</strong>有塔吊/绿网；反之 <code>stage&amp;lt;4</code> 的高楼必须有</td><td>视觉抽检 + 单测</td></tr></tbody></table></div>
 <hr>
 <h3 id="3-7-7-特殊建筑-大院型-玩家手动扩展范围-2026-11-23-新增">3.7.7 特殊建筑（"大院型"）：玩家手动扩展范围（2026-11-23 新增）</h3>
 <blockquote>开发者原话：「另外一些特别的建筑可以手动扩展范围。」</blockquote>

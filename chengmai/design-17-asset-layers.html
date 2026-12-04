@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -122,6 +130,7 @@
 <h3 id="5-1-一栋楼的三个部分">5.1 一栋楼的三个部分</h3>
 <div class="tw"><table><thead><tr><th>部分</th><th>归谁</th><th>说明</th></tr></thead><tbody><tr><td><strong>体量</strong>（L1）</td><td>本体 glb</td><td>决定天际线，必须精确</td></tr><tr><td><strong>基座/裙房</strong>（L2）</td><td><code>compose.base</code></td><td>商铺裙房、设备平台、台基</td></tr><tr><td><strong>附属</strong>（L2）</td><td><code>compose.attach</code></td><td>雨棚、单元门、外挂楼梯、屋顶设备</td></tr></tbody></table></div>
 <p>⚠ 现有 <code>compose.json</code> 的 <code>archetype_rules</code> 已经有 <code>body/roof/base/attach</code> 四个挂点， <strong>本节不新增机制，只明确"这四类各自的零件从哪来"</strong>。</p>
+<blockquote>📌 <strong>装配结果长什么样（<code>blueprint</code> 的字段与三层结构）见 <code>27-building-editor</code> §三–§五</strong>。<br>本篇只管"分几层、各归谁"；<strong>装配描述的唯一 schema 在那篇</strong>，不在这里重写。</blockquote>
 <h3 id="5-2-地基类的东西不是建筑的一部分">5.2 地基类的东西<strong>不是</strong>建筑的一部分</h3>
 <div class="tw"><table><thead><tr><th>物件</th><th>归谁</th><th>为什么</th></tr></thead><tbody><tr><td>散水（房屋四周的坡）</td><td><strong>L5 程序化</strong></td><td>沿建筑 footprint 外扩 0.6 m 生成，长度随建筑</td></tr><tr><td>台基 / 台阶</td><td>L3 或 L2</td><td>单独摆件，尺寸可复用</td></tr><tr><td>院子铺装</td><td><strong>L4 贴花</strong></td><td>2D，不占体积</td></tr><tr><td>院墙</td><td><strong>L5</strong>（调 L3 围栏零件）</td><td>沿地块边界，长度任意</td></tr></tbody></table></div>
 <p>⚠ <strong>这条要写进 <code>15</code> §四 的补充</strong>：之前那里只写"围墙程序化"，没说"散水也是程序化"。</p>

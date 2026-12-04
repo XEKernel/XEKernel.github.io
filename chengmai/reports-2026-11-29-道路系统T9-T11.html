@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" class="on" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 审查与报告</div><h1 id="道路系统-t9-t11-报告-可达性场-急弯与-bend-lv2-车道连接">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</h1>
+<blockquote>建立于 2026-11-29。<strong>为什么单独成篇</strong>：这三件事是分两晚做的（<code>f60d544</code> / <code>6d1fbd3</code>），<br>当时只写了 commit，<code>2026-11-28-道路系统B2.md</code> §五 只有摘要。<br>本报告是这三件事的<strong>正本</strong>：口径、公式、判据、以及<strong>当时定下、后面不许重新讨论的判断</strong>。<br>与 B2 报告的关系：B2 报告管 T1–T8（主体）；本报告管 T9–T11（补做）；T14 求面性能仍在 B2 §5.3。<br>读代码请按 <strong>R38 拆分后</strong>的文件名（2026-11-29 起 <code>road_graph.cs</code> 已拆成 7 个文件）。</blockquote>
+<hr>
+<h2 id="一-t9-可达性场-accessibility-cs">一、T9 · 可达性场（accessibility.cs）</h2>
+<h3 id="1-1-栅格口径-别再问-每格多少米-总共多少格">1.1 栅格口径（别再问"每格多少米、总共多少格"）</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th><th>出处</th></tr></thead><tbody><tr><td>格边长</td><td><strong>50 m</strong></td><td><code>config/sim/road.json</code> → <code>accessibility.cell_m</code></td></tr><tr><td>每边格数</td><td><strong>1000</strong></td><td><code>accessibility.cells</code></td></tr><tr><td>全图格数</td><td><strong>1000 × 1000 = 100 万</strong>（50 km × 50 km）</td><td>上两项相乘</td></tr><tr><td>值域</td><td><strong>u16，0–65535</strong>；对外用 <code>Normalized()</code> 给 0–1</td><td><code>accessibility.max_value</code></td></tr><tr><td>内存</td><td>8 个平行 <code>float[]</code>/<code>byte[]</code>/<code>ushort[]</code> × 100 万 ≈ <strong>33 MB</strong></td><td>构造函数；⚠ 全量预分配，编辑期不 <code>new</code>（R21）</td></tr><tr><td>是否进存档</td><td>❌ <strong>不进</strong>（派生量）</td><td><code>11-scale</code> §2.4 · M3</td></tr></tbody></table></div>
+<p>⚠ 是<strong>派生索引</strong>，不是真值：任何时候都能从 <code>RoadStore</code> 重算，读写档后必须<strong>逐格一致</strong>（RD8 / R23）。</p>
+<h3 id="1-2-传播规则-8-邻域-dijkstra-不是-bfs">1.2 传播规则（8 邻域 Dijkstra，不是 BFS）</h3>
+<pre class="code"><code>① 种子：每一段的中点（贝塞尔 t=0.5，不是弦中点）→ 该格初始时间 = 等级惩罚
+      快速/主干 0 s（参照系）· 次干 240 s · 支路 420 s
+② 展开：8 邻域，直向步长 = cell_m，斜向 = cell_m × √2（1.41421356，否则场是菱形不是圆形）
+      进入某格的时间增量 = 步长 ÷ 该格速度
+      速度 = (该格最高等级限速 × 0.6) 或 步行 5 km/h（无路格）
+③ 终止：t ≥ decay_seconds × cutoff_factor = 600 × 3 = 1800 s 时不再展开（值已 &lt; e⁻³ ≈ 5%）
+④ 同格多条路取**最高等级**（`_roadClass` 存 class+1，0 = 无路）</code></pre>
+<p><strong>为什么用 Dijkstra 而不是 BFS</strong>：边长不等权（路上 60 km/h×0.6 vs 步行 5 km/h，差 7 倍）， BFS 会把"沿着快速路 10 km"和"穿过空地 1 km"算成同一层。</p>
+<p><strong>为什么源是"每段中点"而不是"高等级路节点"</strong>（T9 的核心改动，<strong>不许改回去</strong>）：</p>
+<ul><li>村庄开局<strong>没有主干</strong>。若只从 <code>class ≤ 1</code> 的节点起算，全图可达性恒为 0，<code>03-zoning</code> 无法分区；</li><li>改成"每段中点 + 等级惩罚"后，一条孤立支路也能让旁边格子有值（约 0.5），</li></ul>
+<p>  <strong>接上主干后被主干的 0 s 重新松弛</strong>到更高 —— 连通性自动体现在值里，不需要额外的"连通分量"逻辑；</p>
+<ul><li>副产品：<code>accessibility.source_max_class</code> <strong>停用</strong>（配置项保留未删，改它没有任何效果，见 §五）。</li></ul>
+<h3 id="1-3-隧道为什么不算">1.3 ⚠ 隧道为什么不算</h3>
+<p><code>RasterizeRoads</code> 与 <code>MultiSourceDijkstra</code> 都显式 <code>continue</code> 掉 <code>StructureMode.Tunnel</code>：</p>
+<ul><li>隧道<strong>不接入地面</strong>，它只改善"两端之间"的通行，不改善"隧道正上方那块地"的进出；</li><li>若把隧道当路面，山顶上的地会因为底下穿了条隧道而变成高可达 —— 这是错的，<code>zoning</code> 会长出悬崖上的楼；</li><li>隧道的价值通过在<strong>洞口</strong>把两端连起来体现（两端本来就是普通路段）。</li></ul>
+<h3 id="1-4-合成公式与衰减">1.4 合成公式与衰减</h3>
+<pre class="code"><code>t   = 旅行时间（秒）
+衰减 decay(t) = exp(−t / 600)                 // 600 s = 10 分钟时间常数
+密度 dens     = min(1, 加权路长 / 6000 m)      // ±500 m 方窗，6 km/1.1 km² ≈ 5.4 km/km²
+密度系数 f    = 0.35 + 0.65 × dens             // floor 不能取 0：只有一条主干也总得有点值
+value         = 65535 × decay × f              // t ≥ 1800 s 直接 0</code></pre>
+<p><strong>边缘归一化（踩过的坑）</strong>：±500 m 的方窗在地图边界会被裁掉一半，不修正的话 "地图边上的城市天生吃亏"（实测边缘值 0.39 → 修正后 0.48）。做法是再跑一遍 "全 1 场"的 box blur 得到覆盖格数，按 <code>full / cov</code> 放大回去。</p>
+<h3 id="1-5-实测">1.5 实测</h3>
+<p><strong>语义正确性</strong>（40×40 格测试场，B2 §5.1 原始数据）：</p>
+<div class="tw"><table><thead><tr><th>位置</th><th>值</th><th>归一</th></tr></thead><tbody><tr><td>主干沿线</td><td>31297</td><td>0.48</td></tr><tr><td>离主干 200 m、<strong>有</strong> 4×4 支路网</td><td>41813</td><td>0.64</td></tr><tr><td>离主干 200 m、<strong>没有</strong>支路</td><td>19833</td><td>0.30</td></tr><tr><td>离主干 900 m</td><td>6649</td><td>0.10</td></tr></tbody></table></div>
+<p>⇒ <strong>RD7 成立</strong>：同距离下密度高的一侧是 2.1 倍。</p>
+<p><strong>性能</strong>（1M 格全量重算，headless）：</p>
+<div class="tw"><table><thead><tr><th>版本</th><th>耗时</th><th>说明</th></tr></thead><tbody><tr><td>无截断</td><td><strong>793 ms</strong></td><td>一次点击卡 0.8 s，不可接受</td></tr><tr><td><code>cutoff_factor = 3</code> 后</td><td><strong>86 ms</strong></td><td>场值不变（被截掉的格子本来就已经 &lt; 5%）</td></tr></tbody></table></div>
+<p>⚠ 这是<strong>全量</strong>重算。真正的大城（几万段）还要做<strong>增量</strong>（只重算脏区），见 §六。</p>
+<h3 id="1-6-断言">1.6 断言</h3>
+<p><code>R23</code>（13 条）：离路衰减 / 密度更高处更高 / <strong>隧道不算</strong> / 重算逐格一致 / 派生量不进存档。 热力图（<code>H</code> 键）只是调试视图，<strong>不是正式 UI</strong>。</p>
+<hr>
+<h2 id="二-t10-急弯-自动插-bend-road_graph-cs-previewparts">二、T10 · 急弯 → 自动插 Bend（road_graph.cs PreviewParts）</h2>
+<h3 id="2-1-触发判据-转角为主-半径为并列条件-两个都要看">2.1 触发判据：<strong>转角</strong>为主、<strong>半径</strong>为并列条件（两个都要看）</h3>
+<pre class="code" data-lang="csharp"><code>float turn   = RoadGeometry.TurnAngleDeg(startDir, endDir);
+float radius = RoadGeometry.ArcRadiusM(chordLen, turn);
+bool tooSharp = radius &lt; BendNodeRadiusFactor(2.0) × 半路宽;
+bool needBend = AutoBend &amp;&amp; MaxBendsPerSegment &gt;= 1 &amp;&amp; turn &gt; StraightTurnDeg(0.5)
+                &amp;&amp; (turn &gt; MaxTurnDeg(45) || tooSharp);</code></pre>
+<div class="tw"><table><thead><tr><th>阈值</th><th>值</th><th>config 项</th></tr></thead><tbody><tr><td>转角上限</td><td><strong>45°</strong></td><td><code>curve.max_turn_deg</code>（对应 CS1 <code>NetInfo.m_maxTurnAngle</code>）</td></tr><tr><td>半径下限</td><td><strong>2.0 × 半路宽</strong></td><td><code>curve.bend_node_radius_factor</code></td></tr><tr><td>视为直线的噪声门</td><td><strong>0.5°</strong></td><td><code>curve.straight_turn_deg</code></td></tr><tr><td>每条路最多插几段</td><td><strong>1</strong></td><td><code>curve.max_bends_per_segment</code></td></tr></tbody></table></div>
+<p>⚠ <strong>两个条件并列，不是二选一</strong>：一条长弧弯可能转角只有 30°，但半径小于 2×半路宽 （比如 10 m 宽支路拉个 8 m 半径的弧），内侧照样会拧，所以半径条件必须留着。 <code>02-road.md</code> §3.6.4 写"阈值该按转角而不是曲率半径"，指的是<strong>主判据</strong>是转角（CS1 的语义）， 不是说半径条件该删 —— 别按字面把它删掉。</p>
+<h3 id="2-2-急弯-与-真自交-是两件事-本条最容易混">2.2 "急弯"与"真自交"是两件事（本条最容易混）</h3>
+<div class="tw"><table><thead><tr><th>现象</th><th>判据</th><th>处理</th></tr></thead><tbody><tr><td><strong>急弯</strong></td><td>转角 &gt; 45° 或 半径 &lt; 2×半路宽</td><td><strong>自动插 1 段 Bend</strong>（2 段各约一半转角），不拒绝</td></tr><tr><td><strong>真自交</strong></td><td><code>RoadGeometry.Folds()</code>：把断面左缘按采样点串起来，<strong>某一步的前进方向与切线点积 ≤ 0</strong>（内侧翻面 = 有向面积变号）</td><td><code>BuildError.TooSharp</code> <strong>拒绝</strong></td></tr></tbody></table></div>
+<p><strong>为什么急弯不拒绝</strong>：CS1 的 <code>bending segments</code> 目的不是好看，是<strong>别让急角路口的车道连接拧成一团</strong> （<code>NetInfo.cs:740</code>）。拒绝会让玩家"画不出来但不知道为什么"；插一段弯折把 30° 变成两个 15°，问题就没了。</p>
+<p><strong>为什么真自交必须拒绝</strong>：那不是观感问题，是<strong>几何上画不出来</strong> —— 断面自己穿过自己， 扫掠出来的路是"8 字形"，任何后续（求面、车道、贴图）都无解。</p>
+<h3 id="2-3-三段配套行为-缺一段就不成立">2.3 三段配套行为（缺一段就不成立）</h3>
+<ol><li><strong>预览与提交同源</strong>：<code>PreviewParts()</code> 返回 1 或 2 段，<code>Click()</code> 用<strong>同一份</strong> <code>SegmentPlan</code> 建；</li></ol>
+<p>   "看到的"与"建出来的"不可能不一致（这是 B2 的既定做法）。</p>
+<ol><li><strong>任一段失败 ⇒ 整次点击回滚</strong>（<code>UndoClick</code>）：不允许留下"半条路"。</li><li><strong>拆完反而非法时退回整段</strong>（比如半段 &lt; <code>min_segment_m</code>）：宁可保留急弯，也不把路截断。</li></ol>
+<h3 id="2-4-autobend-为什么是开关而不是永远开">2.4 AutoBend 为什么是<strong>开关</strong>而不是永远开</h3>
+<p>CS1 也是逐 prefab 的 <code>m_enableBendingSegments</code>。对我们的实际作用：</p>
+<ul><li>断言 <code>R11</code>（90° 圆弧弧长 = πR/2）需要<strong>单段</strong>圆弧才能量；开着 Bend 会变成两个半弧，基线就红了；</li><li>快速路/主干以后可能要"急弯直接拒绝"（现实里主干不做急弯），这是 prefab 级策略。</li></ul>
+<p><code>RoadEdit</code> 默认开（<code>_b.AutoBend = true</code>），HUD 显示当前状态。</p>
+<h3 id="2-5-断言">2.5 断言</h3>
+<p><code>R25</code>（13 条）：45° 不插 / 120° 插 1 段且<strong>接头切线连续</strong>（两段各 ~60°）/ <code>AutoBend=false</code> 不插 / 快速路 150° 急弯内侧翻面 ⇒ <code>TooSharp</code> / 支路同半径不翻（证明"宽路才翻"）。</p>
+<hr>
+<h2 id="三-t11-lv2-车道连接-road_lanelink-cs-lanelinks-derive">三、T11 · Lv2 车道连接（road_lanelink.cs → LaneLinks.Derive）</h2>
+<h3 id="3-1-推导表-进口-turn_mask-出口车道">3.1 推导表（进口 turn_mask → 出口车道）</h3>
+<div class="tw"><table><thead><tr><th>进口道 <code>turn_mask</code></th><th>连到哪个出口段</th><th>出口车道</th></tr></thead><tbody><tr><td>含<strong>左转</strong>（bit 0）</td><td>行进方向左转 90° 的那条（<code>min_dot</code> 过滤）</td><td>按序号映射到<strong>最左 k 条</strong>（k = 含左转的进口道数）</td></tr><tr><td>含<strong>直行</strong>（bit 1）</td><td>对向直行（<code>min_dot</code> 过滤）</td><td><strong>同位映射</strong>（第 i 条 → 第 i 条）</td></tr><tr><td>含<strong>右转</strong>（bit 2）</td><td>右转 90° 的那条</td><td>映射到<strong>最右 m 条</strong>（m = 含右转的进口道数）</td></tr><tr><td><strong>混行</strong>（≥2 种）</td><td>每种都生成一条 → <strong>一对多</strong></td><td>各自按上面的规则</td></tr><tr><td>含<strong>掉头</strong>（bit 3）</td><td>❌ <strong>不生成</strong></td><td>—</td></tr></tbody></table></div>
+<p>出口段用 <code>lane_link_min_dot</code>（<strong>0.7</strong>，<code>curve.lane_link_min_dot</code>）找"方向最贴"的那条； 找不到就<strong>不连</strong>（宁缺不错连 —— 错连会让车在路口里掉头）。</p>
+<p><strong>混行为什么允许一对多</strong>：GB 50647 允许进口道混行（一条道既直又右）， 中国市场常态是"直右"（<code>lane_turn_defaults</code> 的 2 道 = <code>[3, 6]</code> = 直左 + 直右）。 按流量比例分流是 <code>08-traffic</code> 的事，这里只负责<strong>把拓扑关系列全</strong>。</p>
+<h3 id="3-2-为什么推导不存盘-r35">3.2 ⚠ 为什么推导<strong>不存盘</strong>（R35）</h3>
+<ul><li>全量存 = "4 进口 × 4 道 × 3 向 ≈ 48 条/路口 × 数万路口" ≈ <strong>百万级</strong>，存档与内存都吃不消；</li><li>推导是<strong>纯函数</strong>（输入只有 SoA 的 <code>turn_mask</code> + 段方向），重算成本 O(度数 × 车道数)，</li></ul>
+<p>  在 <code>Derive</code> 被调用时（渲染/交通初始化）现算即可；</p>
+<ul><li>只有<strong>玩家手工覆盖</strong>（"这条进口道我要禁左"）才稀疏存盘 —— 这部分是 <strong>T22</strong>，现在<strong>一条都不存</strong>。</li></ul>
+<p>⇒ 断言 <code>R26</code> 里有一条专门检查：<strong>存档 JSON 中不得出现 <code>lane_links</code></strong>。</p>
+<h3 id="3-3-断言">3.3 断言</h3>
+<p><code>R26</code>（16 条）：4 进口 × 主干 3 道（<code>[左, 直, 直右]</code>）⇒ <strong>16 条连接</strong>（左 4 / 直 8 / 右 4）； 出口车道方向必须<strong>离开</strong>节点（不能指向节点）；推导结果不残留、不入档。</p>
+<hr>
+<h2 id="四-这一批定下的判断-后面不许重新讨论">四、这一批定下的判断（后面不许重新讨论）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>判断</th><th>落在哪</th><th>理由</th></tr></thead><tbody><tr><td><strong>J1</strong></td><td>可达性的源 = <strong>每一段的中点</strong> + 等级惩罚，<strong>不是</strong> <code>class ≤ 1</code> 的节点</td><td><code>accessibility.cs</code> · <code>02</code> §3.4</td><td>村庄开局没有主干，否则全图恒 0</td></tr><tr><td><strong>J2</strong></td><td><strong>隧道不产生地面可达性</strong></td><td><code>accessibility.cs</code> · <code>02</code> §3.4</td><td>隧道不接入地面，否则山顶会长楼</td></tr><tr><td><strong>J3</strong></td><td>急弯判据 = <strong>转角 &gt; 45° 或 半径 &lt; 2×半路宽</strong>（两条并列）→ <strong>插 Bend</strong>，不是拒绝</td><td><code>road_graph.cs</code> · <code>02</code> §3.6.4 · config</td><td>拒绝会让玩家"画不出来且不知道为什么"</td></tr><tr><td><strong>J4</strong></td><td><strong>真自交</strong>（<code>Folds</code>：内侧翻面）才 <code>TooSharp</code> 拒绝</td><td><code>road_geometry.cs</code></td><td>几何无解，不是观感问题</td></tr><tr><td><strong>J5</strong></td><td>Bend 是<strong>每 prefab 的开关</strong>（<code>AutoBend</code>），不是永远开</td><td><code>road_graph.cs</code> · <code>RoadEdit</code></td><td>单段圆弧断言需要它关；主干以后可能改策略</td></tr><tr><td><strong>J6</strong></td><td>Lv2 <strong>推导不存盘</strong>，只存玩家覆盖（现在 0 条）</td><td>R35 · <code>road_lanelink.cs</code></td><td>百万级；纯函数可现算</td></tr><tr><td><strong>J7</strong></td><td>混行进口道<strong>允许一对多</strong>连接</td><td><code>road_lanelink.cs</code></td><td>GB 50647 允许混行，中国常态是"直右"</td></tr></tbody></table></div>
+<p>⚠ J1 与 <code>02</code> §3.4 原文（"从高等级路入口出发"）冲突，<strong>已按 J1 更新 <code>02</code></strong>； <code>config/sim/road.json</code> 的 <code>accessibility.source_max_class</code> 因此<strong>停用</strong>（保留未删，改它无效果）。 ⚠ J3 与 <code>02</code> §3.6.4 "阈值该按转角而不是半径"<strong>不冲突</strong>：那条说的是主判据，半径条件是并列补充。</p>
+<hr>
+<h2 id="五-缺口-诚实清单-按优先级">五、缺口（诚实清单，按优先级）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>缺口</th><th>影响</th><th>下一步</th></tr></thead><tbody><tr><td>1</td><td>可达性是<strong>全量重算</strong>（86 ms @1M 格）</td><td>大城每次画路都会卡一下</td><td>增量：只重算脏区（段包围盒 + 一阶邻域）</td></tr><tr><td>2</td><td><code>accessibility.source_max_class</code> 是<strong>死配置</strong>（停用未删）</td><td>有人改它以为生效</td><td>要么删，要么做成"只从某等级起算"的调试开关 —— <strong>待拍板</strong></td></tr><tr><td>3</td><td>口内<strong>弧线</strong>（进口道指引线）未做</td><td>表现层，不影响模拟</td><td>归 <code>RoadView</code>（T19 一起做）</td></tr><tr><td>4</td><td>Lv2 <strong>覆盖的存/读闭环</strong>未做</td><td>玩家改不了车道</td><td><strong>T22</strong></td></tr><tr><td>5</td><td><code>Folds</code> 只在单段上判，Bend 拆出的两段各自判</td><td>极端情况下"两段都不翻但合起来翻"漏判</td><td>上真图后观察；若出现再加整体判</td></tr></tbody></table></div>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-11-29</strong>：首版。补 T9–T11 的正式记录（此前只有 <code>f60d544</code> / <code>6d1fbd3</code> 两个 commit 与</li></ul>
+<p>  B2 报告 §五 的摘要）。同时做三件对齐：   ① <code>02</code> §3.4 从"从高等级路入口出发"改为 <strong>每段中点 + 等级惩罚</strong>（J1）并补上栅格口径与隧道规则；   ② <code>config/sim/road.json</code> 两条<strong>过时注释</strong>修正（<code>source_max_class</code> 标注停用、<code>bend_node_radius_factor</code>   从"现在拒绝"改为"自动插 Bend"）；   ③ <code>accessibility.cs</code> 文件头注释与实现对齐（原文还写着按等级筛节点）。   代码行为<strong>一行未改</strong>（本轮只有注释与文档）。</p><div class="pager"><a href="reports-2026-11-29-道路系统T17走廊.html">← 道路系统 · T17 走廊（corridor / band）</a><a href="reports-2026-11-29-道路系统收尾.html">道路系统 · 阶段收尾对表（A1） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-t9-可达性场-accessibility-cs">一、T9 · 可达性场（accessibility.cs）</a><a class="l3" href="#1-1-栅格口径-别再问-每格多少米-总共多少格">1.1 栅格口径（别再问"每格多少米、总共多少格"）</a><a class="l3" href="#1-2-传播规则-8-邻域-dijkstra-不是-bfs">1.2 传播规则（8 邻域 Dijkstra，不是 BFS）</a><a class="l3" href="#1-3-隧道为什么不算">1.3 ⚠ 隧道为什么不算</a><a class="l3" href="#1-4-合成公式与衰减">1.4 合成公式与衰减</a><a class="l3" href="#1-5-实测">1.5 实测</a><a class="l3" href="#1-6-断言">1.6 断言</a><a class="l2" href="#二-t10-急弯-自动插-bend-road_graph-cs-previewparts">二、T10 · 急弯 → 自动插 Bend（road_graph.cs PreviewP</a><a class="l3" href="#2-1-触发判据-转角为主-半径为并列条件-两个都要看">2.1 触发判据：转角为主、半径为并列条件（两个都要看）</a><a class="l3" href="#2-2-急弯-与-真自交-是两件事-本条最容易混">2.2 "急弯"与"真自交"是两件事（本条最容易混）</a><a class="l3" href="#2-3-三段配套行为-缺一段就不成立">2.3 三段配套行为（缺一段就不成立）</a><a class="l3" href="#2-4-autobend-为什么是开关而不是永远开">2.4 AutoBend 为什么是开关而不是永远开</a><a class="l3" href="#2-5-断言">2.5 断言</a><a class="l2" href="#三-t11-lv2-车道连接-road_lanelink-cs-lanelinks-derive">三、T11 · Lv2 车道连接（road_lanelink.cs → LaneLink</a><a class="l3" href="#3-1-推导表-进口-turn_mask-出口车道">3.1 推导表（进口 turn_mask → 出口车道）</a><a class="l3" href="#3-2-为什么推导不存盘-r35">3.2 ⚠ 为什么推导不存盘（R35）</a><a class="l3" href="#3-3-断言">3.3 断言</a><a class="l2" href="#四-这一批定下的判断-后面不许重新讨论">四、这一批定下的判断（后面不许重新讨论）</a><a class="l2" href="#五-缺口-诚实清单-按优先级">五、缺口（诚实清单，按优先级）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

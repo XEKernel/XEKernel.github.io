@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -90,7 +98,7 @@
 <hr>
 <h2 id="二-总览">二、总览</h2>
 <div class="tw"><table><thead><tr><th>#</th><th>系统</th><th>拥有什么（唯一写入者）</th><th>产出给谁</th></tr></thead><tbody><tr><td>1</td><td><strong><code>road</code></strong></td><td>路网图（节点/路段/车道）、<strong>围合面</strong>、可达性场</td><td>全部</td></tr><tr><td>2</td><td><strong><code>utility</code></strong></td><td>电力网络、供水链、污水、通信、燃气的<strong>容量与覆盖</strong></td><td><code>zoning</code>（能否建设）</td></tr><tr><td>3</td><td><strong><code>zoning</code></strong></td><td><strong>parcel</strong>（含用途/容积率/限高/<code>code_era</code>）、建筑、建材需求</td><td><code>population</code> <code>employment</code> <code>finance</code></td></tr><tr><td>4</td><td><strong><code>population</code></strong></td><td>个人、家庭、街区汇总、<strong>流动人口与外出务工</strong></td><td><code>employment</code> <code>services</code> <code>finance</code></td></tr><tr><td>5</td><td><strong><code>employment</code></strong></td><td>岗位、工业产能、<strong>建材供给</strong>、资源产出</td><td><code>finance</code> <code>zoning</code>（滞后一期）</td></tr><tr><td>6</td><td><strong><code>services</code></strong></td><td>学校评分、菜市场覆盖、绿地服务</td><td><code>finance</code>（地价）</td></tr><tr><td>7</td><td><strong><code>finance</code></strong></td><td>财政收支、<strong>地价</strong>、收储与出让、税、债务</td><td><code>zoning</code>（需求抑制）</td></tr><tr><td>8</td><td><strong><code>traffic</code></strong></td><td>OD 矩阵、4 时段流量、<strong>方式分担</strong>、<strong>地铁网络</strong>、拥堵度、agent</td><td><code>population</code>（通勤）、<code>finance</code>（可达性溢价）</td></tr></tbody></table></div>
-<p>⚠ <code>core</code> 不算功能系统：<code>clock</code> / <code>bus</code> / <code>sim</code> / <code>save</code> / <code>check</code>，共 5 文件，谁都能读。 ⚠ <strong><code>scripts/sim/</code> 与 <code>core/</code> 为 C#（<code>.cs</code>），<code>view/</code> <code>ui/</code> <code>tools/</code> 为 GDScript（<code>.gd</code>）</strong> —— 依据 <code>decisions.md</code> <strong>R19</strong>（实测：GDScript 做不到 15 万 agent / 1000 万月结）。 <code>core</code> 还负责<strong>游戏状态机</strong>（<code>Boot/Menu/Playing/Paused/GameOver</code>）与<strong>存档版本迁移</strong> （<code>13-player-loop</code> §一、§6.3）。</p>
+<p>⚠ <code>core</code> 不算功能系统：<code>clock</code> / <code>bus</code> / <code>sim</code> / <code>save</code> / <code>check</code>，共 5 文件，谁都能读。 ⚠ <strong>语言：全仓 C#（<code>.cs</code>）</strong> —— <code>scripts/</code> 下 <code>core/</code> <code>sim/</code> <code>view/</code> <code>ui/</code> <code>tools/</code> 一律 <code>.cs</code>。 依据 <code>decisions.md</code> <strong>R37</strong>（2026-11-28），<strong>废除 R19 中"<code>view</code>/<code>ui</code>/<code>tools</code> 用 GDScript"那一半</strong>： 跨语言没有合法桥接位（<code>sim/</code> 不许碰 Godot、<code>core/</code> 引 Godot 就失去纯 .NET 可测性）， 算法只能复制两份、必然漂移。<strong>遗留 <code>.gd</code> 登记在 <code>tools/gd_migration_allowlist.json</code>，只减不增</strong>（C6B）。 ⚠ R19 中<strong>仍然有效</strong>的部分只有：<code>sim/</code> + <code>core/</code> 必须是纯 C#、不许引 Godot 类型（实测依据不变）。 <code>core</code> 还负责<strong>游戏状态机</strong>（<code>Boot/Menu/Playing/Paused/GameOver</code>）与<strong>存档版本迁移</strong> （<code>13-player-loop</code> §一、§6.3）。</p>
 <hr>
 <h2 id="三-逐系统明细">三、逐系统明细</h2>
 <h3 id="1-road-唯一的空间来源">1 · road — 唯一的空间来源</h3>
@@ -154,10 +162,12 @@
 <hr>
 <h2 id="六-文件预算核对-d5-每系统-3-文件">六、文件预算核对（D5：每系统 ≤3 文件）</h2>
 <div class="tw"><table><thead><tr><th>系统</th><th>文件数</th><th>状态</th></tr></thead><tbody><tr><td><code>road</code></td><td>3</td><td>✅</td></tr><tr><td><code>utility</code></td><td>3</td><td>✅（电力/链/框架，正好卡满）</td></tr><tr><td><code>zoning</code></td><td>3</td><td>✅</td></tr><tr><td><code>population</code></td><td>3</td><td>✅</td></tr><tr><td><code>employment</code></td><td>3</td><td>✅</td></tr><tr><td><code>services</code></td><td>3</td><td>✅</td></tr><tr><td><code>finance</code></td><td>3</td><td>✅</td></tr><tr><td><code>traffic</code></td><td>3</td><td>✅</td></tr></tbody></table></div>
-<p><strong>合计 24 个 <code>.cs</code> + <code>core/</code> 5 个 <code>.cs</code> = 29 个。</strong>（<code>view</code>/<code>ui</code>/<code>tools</code> 的 <code>.gd</code> 不计入 D4/D5） v1 是 41 个且职责混乱，v2 的目标是<strong>少而清</strong>。</p>
+<p><strong>合计 24 个 <code>.cs</code> + <code>core/</code> 5 个 <code>.cs</code> = 29 个。</strong>（<code>view</code>/<code>ui</code>/<code>tools</code> 不计入 D4/D5） ⚠ <code>road/</code> 在 <strong>R38</strong>（2026-11-29）后上限放宽到 <strong>8 个文件</strong>（已用满），<strong>其余七个系统仍 ≤3</strong>。 v1 是 41 个且职责混乱，v2 的目标是<strong>少而清</strong>。</p>
 <p>⚠ <strong>任何系统要加第 4 个文件，必须先提裁定</strong>（<code>decisions.md</code>），并且说明为什么不能合并。</p>
 <hr>
 <h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-04</strong>：修掉本文的三处过时表述——正文原写"<code>view</code>/<code>ui</code>/<code>tools</code> 为 GDScript"（<strong>R37 已废除</strong>），</li></ul>
+<p>  改为全仓 <code>.cs</code> 并写明 R19 仅"<code>sim</code>/<code>core</code> 纯 C#"这半仍有效；文件数一节补 <strong>R38 的 <code>road/</code> ≤8</strong>。   （纯文档修正，不改任何边界定义。）</p>
 <ul><li><strong>2026-11-17</strong>：依 <strong>R19</strong> 把 <code>sim/</code> 与 <code>core/</code> 的文件后缀全部改为 <strong><code>.cs</code></strong></li></ul>
 <p>  （<code>view</code>/<code>ui</code>/<code>tools</code> 仍为 <code>.gd</code>）。<strong>目录结构、"每系统 ≤3 文件"（D5）、   "<code>ls scripts/sim/</code> = 8"（D4）全部不变</strong> —— 只换语言，不动边界。</p>
 <ul><li><strong>2026-11-17</strong>：新增 <strong>§四·五 数据缺失时的降级规则</strong>（补系统间耦合的空白）：</li></ul>

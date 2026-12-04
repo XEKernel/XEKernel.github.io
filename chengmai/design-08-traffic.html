@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -88,6 +96,7 @@
 <div class="tw"><table><thead><tr><th>负责</th><th>不负责</th></tr></thead><tbody><tr><td>出行需求（OD 矩阵）与路段流量分配</td><td>人口与就业的生成（在 04 / 05）</td></tr><tr><td>拥堵度、行程时间、服务水平的产出</td><td>道路几何与拓扑（在 02）</td></tr><tr><td>车辆 / 行人 agent 的激活与推进</td><td>渲染（在 <code>view/vehicle_view</code>）</td></tr><tr><td>4 个日内时段的流量表</td><td>时段与昼夜的映射（在 <code>09-core-tick</code> §五）</td></tr><tr><td>双层模型的边界（宏观全量 / 微观代表）</td><td>公交与地铁的<strong>车辆 agent</strong>（R18：本体只做"OD 分流"，地铁不跑车；扩展轨道方式归 DLC5）</td></tr><tr><td><strong>铁路的运行</strong>（区间占用 / 堵火车 / 平交道口）</td><td><strong>铁路干线的走向</strong>（地图预置，玩家不可改）</td></tr><tr><td><strong>航空的机制设计</strong>（DLC，本篇只留接口）</td><td>机场建模与航班生成（DLC）</td></tr><tr><td><strong>水运</strong>（港口吞吐 / 航道等级 / 轮渡）</td><td><strong>水域的生成</strong>（地图提供；玩家画不出江）</td></tr></tbody></table></div>
 <hr>
 <h2 id="二-三层模型-千万人口能跑的唯一结构">二、三层模型（千万人口能跑的唯一结构）</h2>
+<blockquote>⚠ <strong>入口闸门（R36，2026-11-26）</strong>：路径计算<strong>只许读 <code>road.usable_segments</code></strong>（仅 <code>state=2</code> 建成的路段），<br>⛔ <strong>不许直接遍历 <code>segment</code> 表</strong>。规划态与在建路段不贡献任何通行能力（<code>23-construction</code> §3.2）。<br>这条闸门是"规划模式"能成立的前提——漏了它，规划路会偷偷进 OD，玩家会看到"路没修通却有车流"。</blockquote>
 <pre class="code"><code>① 需求层  OD 矩阵        2500 个交通小区（TA，1 km²）→ 非零 OD 对约 50–80 万
             ↓ 月边界算一次
 ② 流量层  时段分配       同一份 OD × 4 个时段系数 → 4 次分配 → 4 份路段流量表

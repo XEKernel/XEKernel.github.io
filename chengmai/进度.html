@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>城脉 v2 · 开发进度</title>
+<style>
+  :root {
+    --bg:#12161c; --surface:#1a1f27; --text:#f0ede8; --title:#f7f2e8;
+    --muted:#8a94a6; --accent:#d2382c; --ok:#1e8449; --warn:#d68910; --danger:#c0392b;
+  }
+  * { box-sizing:border-box; border-radius:0 !important; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:14px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+    padding:40px 24px 72px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; color:var(--title); font-weight:700; letter-spacing:.02em; }
+  h2 { font-size:14px; margin:44px 0 14px; color:var(--title); font-weight:700;
+       padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,.08); }
+  h2 .sub { font-weight:400; color:var(--muted); font-size:12px; margin-left:8px; }
+  .meta { color:var(--muted); font-size:12px; }
+  .hero { background:var(--surface); border:1px solid rgba(255,255,255,.07); padding:26px 28px; margin-top:22px; }
+  .hero .big { font-size:56px; font-weight:700; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .hero .big small { font-size:20px; color:var(--muted); font-weight:400; margin-left:6px; }
+  .hero .cap { color:var(--muted); font-size:12px; margin-top:10px; }
+  .bar { background:rgba(255,255,255,.07); width:100%; margin:8px 0 0; }
+  .bar i { display:block; height:100%; }
+  .v0row,.orow { background:var(--surface); border:1px solid rgba(255,255,255,.06);
+       padding:16px 18px; margin-bottom:10px; }
+  .v0head,.ohead { display:flex; align-items:baseline; gap:12px; }
+  .v0head .w { color:var(--muted); font-size:11px; }
+  .v0head .pct,.ohead .pct { margin-left:auto; font-variant-numeric:tabular-nums; font-weight:700; }
+  .goal { color:var(--text); font-size:13px; margin-top:10px; }
+  .detail { color:var(--muted); font-size:12px; margin-top:4px; }
+  .brow,.trow { display:grid; gap:16px; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .brow { grid-template-columns:104px 1fr 56px; align-items:start; }
+  .trow { grid-template-columns:56px 1fr; }
+  .bid { font-weight:700; font-size:13px; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+  .bname { font-weight:700; font-size:13px; }
+  .bpct { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+  .tag { font-size:11px; font-weight:400; border:1px solid; padding:0 5px; }
+  .eta { color:var(--muted); font-size:11px; }
+  .tid { font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid; padding:3px 7px; font-size:11px; font-variant-numeric:tabular-nums; }
+  .legend { display:flex; gap:16px; margin-top:12px; color:var(--muted); font-size:11px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:10px; height:10px; margin-right:5px; vertical-align:middle; }
+  footer { margin-top:52px; padding-top:18px; border-top:1px solid rgba(255,255,255,.08);
+       color:var(--muted); font-size:11px; line-height:1.9; }
+  code { background:rgba(255,255,255,.06); padding:1px 5px; font-size:11px; }
+
+  /* 总进度：堆叠条 */
+  .hero .row { display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap; }
+  .hero .hl { color:var(--text); font-size:13px; padding-bottom:6px; }
+  .hero .hl span { color:var(--muted); font-size:11px; display:block; margin-top:3px; line-height:1.6; }
+  .stack { display:flex; gap:2px; height:14px; margin-top:18px; }
+  .seg { background:rgba(255,255,255,.05); position:relative; overflow:hidden; }
+  .seg i { display:block; height:100%; }
+  .legend2 { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:14px; }
+  .legend2 div { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .legend2 b { color:var(--text); font-weight:700; }
+  .legend2 em { font-style:normal; color:var(--muted); }
+
+  /* 阶段轨道 */
+  .track { display:flex; gap:0; margin:26px 0 8px; }
+  .stop { flex:1; position:relative; padding:0 10px 0 0; }
+  .stop::before { content:""; position:absolute; left:0; right:0; top:5px; height:1px; background:rgba(255,255,255,.10); }
+  .stop:last-child::before { right:40%; }
+  .dot { width:11px; height:11px; background:var(--c); position:relative; z-index:1;
+       box-shadow:0 0 0 3px var(--bg); }
+  .sname { margin-top:12px; font-size:12px; font-weight:700; }
+  .sgate { margin-top:5px; font-size:11px; color:var(--muted); line-height:1.5; }
+</style></head>
+<body><div class="wrap">
+
+  <h1>城脉 v2 · 开发进度</h1>
+  <div class="meta">更新于 2026-12-05 · 目标里程碑 <b>V0 村庄</b>（独院 + 村道 + 田，&lt; 3000 人）</div>
+
+  <div class="hero">
+    <div class="row">
+      <div class="big">24<small>% 实现进度</small></div>
+      <div class="hl">从立项 → 本体完成 → 发布
+        <span>本体完成 = B0–B7 全绿 + V3 市能玩到 30 万人口　·　发布 = 本体 + 预设地图 + 八语本地化 + 性能档位</span>
+      </div>
+    </div>
+    <div class="stack"><div class="seg" style="flex:5" title="B0 立法 100%（权重 5%）"><i style="width:100%;background:#1e8449"></i></div><div class="seg" style="flex:10" title="B1 骨架 38%（权重 10%）"><i style="width:38%;background:#d2382c"></i></div><div class="seg" style="flex:15" title="B2 路网 95%（权重 15%）"><i style="width:95%;background:#1e8449"></i></div><div class="seg" style="flex:15" title="B3 分区生长 0%（权重 15%）"><i style="width:0%;background:rgba(255,255,255,.06)"></i></div><div class="seg" style="flex:15" title="B4 人口经济 0%（权重 15%）"><i style="width:0%;background:rgba(255,255,255,.06)"></i></div><div class="seg" style="flex:12" title="B5 交通 0%（权重 12%）"><i style="width:0%;background:rgba(255,255,255,.06)"></i></div><div class="seg" style="flex:10" title="B6 核心循环 0%（权重 10%）"><i style="width:0%;background:rgba(255,255,255,.06)"></i></div><div class="seg" style="flex:8" title="B7 手感与音频 5%（权重 8%）"><i style="width:5%;background:#d2382c"></i></div><div class="seg" style="flex:8" title="资产 3%（权重 8%）"><i style="width:3%;background:#d2382c"></i></div><div class="seg" style="flex:2" title="发布前置 0%（权重 2%）"><i style="width:0%;background:rgba(255,255,255,.06)"></i></div></div>
+    <div class="legend2"><div><b>B0 立法</b> 100% <em>· 权重 5%</em></div><div><b>B1 骨架</b> 38% <em>· 权重 10%</em></div><div><b>B2 路网</b> 95% <em>· 权重 15%</em></div><div><b>B3 分区生长</b> 0% <em>· 权重 15%</em></div><div><b>B4 人口经济</b> 0% <em>· 权重 15%</em></div><div><b>B5 交通</b> 0% <em>· 权重 12%</em></div><div><b>B6 核心循环</b> 0% <em>· 权重 10%</em></div><div><b>B7 手感与音频</b> 5% <em>· 权重 8%</em></div><div><b>资产</b> 3% <em>· 权重 8%</em></div><div><b>发布前置</b> 0% <em>· 权重 2%</em></div></div>
+    <div class="cap">每段宽度 = 该工作包的相对体量，段内亮色 = 它自己的完成度。
+      <b>所以"路网写完了"只占整条的一小截 —— 八个系统里还有六个没开工。</b></div>
+    <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,.07);padding-top:14px">
+      <div class="row" style="align-items:center">
+        <div style="font-size:13px;font-weight:700;color:#8a94a6">已验收　0 项</div>
+        <div class="hl" style="padding:0">按 <b>R44</b>：只有开发者实机试过并确认的才算数。
+          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>0</b> 条、§二 待验收 <b>10</b> 条。
+            「写完了」和「做好了」是两件事，上面那条是前者。</span></div>
+      </div>
+      <div class="bar" style="height:8px"><i style="width:0%;background:#8a94a6"></i></div>
+    </div>
+  </div>
+
+  <h2>阶段轨道<span class="sub">亮绿 = 已过 · 红色 = 现在这里 · 灰 = 未到</span></h2>
+  <div class="track"><div class="stop" style="--c:#1e8449"><div class="dot"></div><div class="sname" style="color:#1e8449">立项</div><div class="sgate">2026-11-15 定名 City Veins、50×50 km、100 万人口</div></div><div class="stop" style="--c:#1e8449"><div class="dot"></div><div class="sname" style="color:#1e8449">B0 立法</div><div class="sgate">待拍板 ⬜ = 0；契约九条可跑</div></div><div class="stop" style="--c:#d2382c"><div class="dot"></div><div class="sname" style="color:#d2382c">B1 骨架</div><div class="sgate">能打开、能看、相机能飞 + 存档能存能读</div></div><div class="stop" style="--c:#8a94a6"><div class="dot"></div><div class="sname" style="color:#8a94a6">V0 村庄</div><div class="sgate">P-1 玩 30 分钟不出错 · P-2 财政转正 · P-3 存档能升</div></div><div class="stop" style="--c:#8a94a6"><div class="dot"></div><div class="sname" style="color:#8a94a6">V1 镇 · V2 县</div><div class="sgate">B3 原型补齐 · B5 车在跑 · B6b 水电</div></div><div class="stop" style="--c:#8a94a6"><div class="dot"></div><div class="sname" style="color:#8a94a6">V3 市（本体完整）</div><div class="sgate">B0–B7 全绿；V3 能玩到 30 万人口</div></div><div class="stop" style="--c:#8a94a6"><div class="dot"></div><div class="sname" style="color:#8a94a6">发布就绪</div><div class="sgate">预设地图 · 八语本地化 · 性能档位 · 30 分钟引导</div></div></div>
+
+  <h2>当前里程碑：V0 村庄<span class="sub">就绪度 33% · 权重 = 该批次在 V0 中的分量</span></h2>
+  <div class="hero" style="padding:18px 22px;margin-top:0">
+    <div class="cap" style="margin:0 0 8px">V0 = 独院 + 村道 + 田，人口 &lt; 3000。它<b>不是</b>总进度的一部分，
+      而是"下一片能不能玩"的单独刻度。</div>
+    <div class="bar" style="height:8px"><i style="width:33.25%;background:#d2382c"></i></div>
+  </div>
+  
+      <div class="v0row">
+        <div class="v0head"><b>B1 骨架</b><span class="w">权重 25%</span>
+          <span class="pct" style="color:#d2382c">33%</span></div>
+        <div class="bar" style="height:6px"><i style="width:33%;background:#d2382c"></i></div>
+        <div class="goal">目标 · 能打开、能看、相机能飞</div>
+        <div class="detail">core 5 文件 ✅ · UI 骨架 ✅ · 装配根 ❌ · 存档接线 ❌ · 相机与地形 ❌</div>
+      </div>
+      <div class="v0row">
+        <div class="v0head"><b>B2 路网</b><span class="w">权重 25%</span>
+          <span class="pct" style="color:#1e8449">100%</span></div>
+        <div class="bar" style="height:6px"><i style="width:100%;background:#1e8449"></i></div>
+        <div class="goal">目标 · 画出一条曲线路，且能围合出地块</div>
+        <div class="detail">road/ 8 文件全实现 · RD 39 条中 17 条达成 · 走廊 / 桥隧 / 可达性都已通</div>
+      </div>
+      <div class="v0row">
+        <div class="v0head"><b>B3 分区生长</b><span class="w">权重 20%</span>
+          <span class="pct" style="color:#8a94a6">0%</span></div>
+        <div class="bar" style="height:6px"><i style="width:0%;background:#8a94a6"></i></div>
+        <div class="goal">目标 · 画区就长楼，60 游戏日内出现建筑并升级</div>
+        <div class="detail">zoning/ 3 个文件仍是空桩，parcel 无处可挂</div>
+      </div>
+      <div class="v0row">
+        <div class="v0head"><b>B4 数字活了</b><span class="w">权重 20%</span>
+          <span class="pct" style="color:#8a94a6">0%</span></div>
+        <div class="bar" style="height:6px"><i style="width:0%;background:#8a94a6"></i></div>
+        <div class="goal">目标 · 顶栏不再是「—」，人口 = 家庭之和</div>
+        <div class="detail">population / employment / finance 全空桩</div>
+      </div>
+      <div class="v0row">
+        <div class="v0head"><b>B6a 核心循环</b><span class="w">权重 10%</span>
+          <span class="pct" style="color:#8a94a6">0%</span></div>
+        <div class="bar" style="height:6px"><i style="width:0%;background:#8a94a6"></i></div>
+        <div class="goal">目标 · 卖地赚钱、卖完就慌</div>
+        <div class="detail">land_value / land_sale / school 未开工</div>
+      </div>
+
+  <h2>八个批次<span class="sub">B 批次 = 能力纵切；V 切片 = 可玩横切，两者并行不互替</span></h2>
+  <div>
+      <div class="brow">
+        <div class="bid">B0<span class="tag" style="border-color:#1e8449;color:#1e8449">已验收</span></div>
+        <div class="bmain">
+          <div class="bname">立法</div>
+          <div class="goal">目标 · 把「不许做什么」和「谁是主线」定死</div>
+          <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
+          <div class="detail">裁定 R1–R44 · 8 系统边界表 · 九篇契约 · 待拍板 0 条（文档验收：命令可复现）</div>
+        </div>
+        <div class="bpct" style="color:#1e8449">100</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B1<span class="tag" style="border-color:#d2382c;color:#d2382c">进行中</span></div>
+        <div class="bmain">
+          <div class="bname">骨架</div>
+          <div class="goal">目标 · 能打开、能看、相机能飞</div>
+          <div class="bar" style="height:5px"><i style="width:33%;background:#d2382c"></i></div>
+          <div class="detail">core ✅ / UI 骨架 ✅ ‖ 装配根 · 存档接线 · 相机 · 地形 · acceptance 全缺</div>
+        </div>
+        <div class="bpct" style="color:#d2382c">33</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B1.5<span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
+        <div class="bmain">
+          <div class="bname">地图编辑器</div>
+          <div class="goal">目标 · 能画出能玩的图（发布前要用它做预设地图）</div>
+          <div class="bar" style="height:5px"><i style="width:0%;background:#8a94a6"></i></div>
+          <div class="detail">R43 定为必做；依赖地形数据契约（N2 先定格式）</div>
+        </div>
+        <div class="bpct" style="color:#8a94a6">0</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B2<span class="tag" style="border-color:#f0ede8;color:#f0ede8">已实现·待验收</span></div>
+        <div class="bmain">
+          <div class="bname">路网</div>
+          <div class="goal">目标 · 能画出一条曲线路</div>
+          <div class="bar" style="height:5px"><i style="width:95%;background:#f0ede8"></i></div>
+          <div class="detail">8 文件 / 419 条断言 / 存档 V5；**RD 断言覆盖 17，开发者验收 0**（R44）；实机连报 4 个缺陷</div>
+        </div>
+        <div class="bpct" style="color:#f0ede8">95</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B3<span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
+        <div class="bmain">
+          <div class="bname">分区生长</div>
+          <div class="goal">目标 · 画区就长楼</div>
+          <div class="bar" style="height:5px"><i style="width:0%;background:#8a94a6"></i></div>
+          <div class="detail">空桩</div>
+        </div>
+        <div class="bpct" style="color:#8a94a6">0</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B4<span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
+        <div class="bmain">
+          <div class="bname">数字活了</div>
+          <div class="goal">目标 · 顶栏不再是「—」</div>
+          <div class="bar" style="height:5px"><i style="width:0%;background:#8a94a6"></i></div>
+          <div class="detail">空桩</div>
+        </div>
+        <div class="bpct" style="color:#8a94a6">0</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B5<span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
+        <div class="bmain">
+          <div class="bname">交通</div>
+          <div class="goal">目标 · 车在跑、堵得住、地铁能分流、车道级连接</div>
+          <div class="bar" style="height:5px"><i style="width:0%;background:#8a94a6"></i></div>
+          <div class="detail">空桩</div>
+        </div>
+        <div class="bpct" style="color:#8a94a6">0</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B6a<span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
+        <div class="bmain">
+          <div class="bname">核心循环</div>
+          <div class="goal">目标 · 卖地赚钱、卖完就慌</div>
+          <div class="bar" style="height:5px"><i style="width:0%;background:#8a94a6"></i></div>
+          <div class="detail">空桩</div>
+        </div>
+        <div class="bpct" style="color:#8a94a6">0</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B6b<span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
+        <div class="bmain">
+          <div class="bname">市政配套</div>
+          <div class="goal">目标 · 没水没电就长不出楼</div>
+          <div class="bar" style="height:5px"><i style="width:0%;background:#8a94a6"></i></div>
+          <div class="detail">空桩</div>
+        </div>
+        <div class="bpct" style="color:#8a94a6">0</div>
+      </div>
+      <div class="brow">
+        <div class="bid">B7<span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
+        <div class="bmain">
+          <div class="bname">手感</div>
+          <div class="goal">目标 · 玩满 2 小时，输了知道为什么</div>
+          <div class="bar" style="height:5px"><i style="width:0%;background:#8a94a6"></i></div>
+          <div class="detail">含引导 / 失败反馈 / 音效</div>
+        </div>
+        <div class="bpct" style="color:#8a94a6">0</div>
+      </div></div>
+
+  <h2>道路系统验收 RD1–RD31 + RD-C1–C8
+    <span class="sub">39 条 · 0 已验收 / 17 断言通过待验收 / 4 部分 / 17 未做 / 1 阻塞</span></h2>
+  <div class="chips"><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD1</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD2</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD3</span><span class="chip" style="border-color:#d68910;color:#d68910" title="part">RD4</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD5</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD6</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD7</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD8</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD9</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD10</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD11</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD12</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD13</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD14</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD15</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD16</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD17</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD18</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD19</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD20</span><span class="chip" style="border-color:#d68910;color:#d68910" title="part">RD21</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD22</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD23</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD24</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD25</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD26</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD27</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD28</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD29</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD30</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD31</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD-C1</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD-C2</span><span class="chip" style="border-color:#d68910;color:#d68910" title="part">RD-C3</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD-C4</span><span class="chip" style="border-color:#f0ede8;color:#f0ede8" title="assert">RD-C5</span><span class="chip" style="border-color:#c0392b;color:#c0392b" title="block">RD-C6</span><span class="chip" style="border-color:#8a94a6;color:#8a94a6" title="todo">RD-C7</span><span class="chip" style="border-color:#d68910;color:#d68910" title="part">RD-C8</span></div>
+  <div class="legend">
+    <span><i style="background:#1e8449"></i>已验收（开发者确认过）</span>
+    <span><i style="background:#f0ede8"></i>断言通过 · 待验收（没人试过）</span>
+    <span><i style="background:#d68910"></i>部分</span>
+    <span><i style="background:#8a94a6"></i>未做</span>
+    <span><i style="background:#c0392b"></i>阻塞</span>
+    <span>RD22–RD31 共 10 条同属 B1.5 地形修改（不是遗漏）</span>
+  </div>
+
+  <h2>下一批任务<span class="sub">按序，别跳 —— 详见 docs/NEXT.md §四</span></h2>
+  <div>
+      <div class="trow">
+        <div class="tid" style="color:#d2382c">N1</div>
+        <div class="tmain">
+          <div><b>总装 + 存档</b> <span class="eta">3–4 天</span>
+            <span class="tag" style="border-color:#d2382c;color:#d2382c">进行中</span></div>
+          <div class="goal">目标 · 游戏能启动、能存能读</div>
+          <div class="detail">零件齐全但没有装配根：Sim 里没有 SaveGame，main.tscn 是空 Node3D</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N2</div>
+        <div class="tmain">
+          <div><b>相机 + 地形</b> <span class="eta">2–3 天</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 能看着城市飞，地形读地图文件</div>
+          <div class="detail">定下地形数据格式，编辑器才不会返工</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N3</div>
+        <div class="tmain">
+          <div><b>R41 village 档</b> <span class="eta">半天</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 村道 3.5 m、无路缘无标线</div>
+          <div class="detail">规则已定，config 与断面模板未改</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N4</div>
+        <div class="tmain">
+          <div><b>R39 桥造价指数</b> <span class="eta">半天</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 跨径翻倍造价 ≥ ×2.5</div>
+          <div class="detail">现在是档内线性，只有 1.2–2.3×</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N5</div>
+        <div class="tmain">
+          <div><b>R40 面数预算生效</b> <span class="eta">半天</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 超 8 万面要报警而不是悄悄放过</div>
+          <div class="detail">config 改了，代码从没读过这个键</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N6</div>
+        <div class="tmain">
+          <div><b>tools 迁 C#</b> <span class="eta">1–2 天</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · acceptance + 三个探针变 .cs</div>
+          <div class="detail">R42 已裁定；--script 跑 .cs 已实测可用</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N7</div>
+        <div class="tmain">
+          <div><b>ui 迁 C#</b> <span class="eta">2–3 天</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 16 个 .gd 清零</div>
+          <div class="detail">R37 遗留；地基 ui_kit / i18n / page_base 先动</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N8</div>
+        <div class="tmain">
+          <div><b>渲染收尾</b> <span class="eta">1 天</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · UV 沿弧长 + 顶点计数</div>
+          <div class="detail">合批层有了，RD15/RD17 还没验</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">N9</div>
+        <div class="tmain">
+          <div><b>地图编辑器</b> <span class="eta">1–2 周</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 能产出发行用预设地图</div>
+          <div class="detail">R43 必做；M4 双向读写是硬门槛</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#c0392b">N10</div>
+        <div class="tmain">
+          <div><b>真 V3 旧档</b> <span class="eta">阻塞</span>
+            <span class="tag" style="border-color:#c0392b;color:#c0392b">阻塞</span></div>
+          <div class="goal">目标 · 迁移链用真档验一遍</div>
+          <div class="detail">需要 2026-11-24 那份存档，不许造假档</div>
+        </div>
+      </div></div>
+
+  <h2>其它维度</h2>
+  
+      <div class="orow">
+        <div class="ohead"><b>资产（建筑/道路件/车辆）</b><span class="pct" style="color:#d68910">8 / 271 类</span></div>
+        <div class="bar" style="height:5px"><i style="width:3%;background:#d68910"></i></div>
+        <div class="detail">第一批 8 件交付但 49 条写实 FAIL；matlib.blend 不存在，阻塞一切</div>
+      </div>
+      <div class="orow">
+        <div class="ohead"><b>音频</b><span class="pct" style="color:#d2382c">UI 6 + BGM 6</span></div>
+        <div class="bar" style="height:5px"><i style="width:50%;background:#d2382c"></i></div>
+        <div class="detail">环境音由开发者实地采集；BGM 同质化，远观 b/c 需重做</div>
+      </div>
+      <div class="orow">
+        <div class="ohead"><b>文档</b><span class="pct" style="color:#1e8449">98 个 .md 全登记</span></div>
+        <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
+        <div class="detail">DOCS.md 98/98 有归属；本轮修掉 4 处事实错误 + 11 个未登记文档，另新增 gaps.md 空白登记</div>
+      </div>
+
+  <footer>
+    数据出处：<code>plan.md</code> §二 / §七 · <code>design/16-progressive-play.md</code>（V 切片）·
+    <code>reports/2026-11-29-道路系统收尾.md</code>（RD 逐条）· <code>NEXT.md</code> §四（任务）·
+    <code>gaps.md</code>（文档空白）· <code>assets/modeling-backlog.md</code>（资产）<br>
+    本页由 <code>python tools/build_progress.py</code> 生成 —— **数字全部从文档解析**（`acceptance-log.md` 的验收条数、
+    `reports/2026-11-29-道路系统收尾.md` 的 RD 逐条、`plan.md` §七 的批次状态），**不手写**；
+    配色读 <code>config/ui/theme.json</code>，不硬编码色号。<br>
+    口径：<b>总进度</b> = 各工作包完成度 × 相对体量权重（B0 5 / B1 10 / B2 15 / B3 15 / B4 15 / B5 12 / B6 10 / B7 8 / 资产 8 / 发布前置 2）。<br>
+    ⚠ 权重是"相对工作量"的估计，不是精确工时；它只用来回答"离本体完成还有多远"，<b>不能当工期承诺</b>。<br>
+    ⚠ <b>实现进度</b>回答「代码写到哪」，<b>已验收</b>回答「开发者确认过哪几件事」（R44）。
+    两者**必须分开看**：道路系统的断言 419 条全绿，但它仍然一堆毛病 —— 断言只证明契约没破。<br>
+    ⚠ 真正算不算完，以 <code>docs/acceptance-log.md</code> 为准。
+  </footer>
+
+</div><a href="index.html" style="position:fixed;right:18px;bottom:18px;z-index:99;background:var(--surface,#1a1f27);border:1px solid rgba(255,255,255,.16);color:var(--text,#f0ede8);padding:8px 12px;font-size:12px;text-decoration:none">← 返回文档总览</a></body></html>

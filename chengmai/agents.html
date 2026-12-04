@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -91,13 +99,13 @@
 ❌ 错误：子代理 A 做"人口与就业"，子代理 B 做"财政与土地"  ← 按功能切，会交叉改文件</code></pre>
 <p><strong>判断标准：两个子代理的产出文件列表有没有交集。有交集就不能并行。</strong></p>
 <hr>
-<h2 id="二-五-语言分工-2026-11-17-r19">二·五、语言分工（2026-11-17，R19）</h2>
-<div class="tw"><table><thead><tr><th>层</th><th>语言</th><th>派活时的注意</th></tr></thead><tbody><tr><td><code>scripts/sim/</code> <code>core/</code></td><td><strong>C#（<code>.cs</code>）</strong></td><td>⚠ <strong>禁 <code>Vector3</code>，用 <code>float[]</code> / <code>int[]</code></strong></td></tr><tr><td><code>view/</code> <code>ui/</code> <code>tools/</code></td><td><strong>GDScript（<code>.gd</code>）</strong></td><td>照旧</td></tr></tbody></table></div>
+<h2 id="二-五-语言分工-2026-11-17-立-2026-11-28-由-r37-改为全-c">二·五、语言分工（2026-11-17 立，2026-11-28 由 R37 改为全 C#）</h2>
+<div class="tw"><table><thead><tr><th>层</th><th>语言</th><th>派活时的注意</th></tr></thead><tbody><tr><td><code>scripts/sim/</code> <code>core/</code></td><td><strong>C#（<code>.cs</code>）</strong></td><td>⚠ <strong>禁 <code>Vector3</code>，用 <code>float[]</code> / <code>int[]</code></strong></td></tr><tr><td><code>view/</code> <code>ui/</code> <code>tools/</code></td><td><strong>C#（<code>.cs</code>）</strong></td><td><strong>R37（11-28）改为全 C#</strong>；遗留 <code>.gd</code> 见白名单</td></tr></tbody></table></div>
 <p>⚠ <strong>R32（2026-11-22）</strong>：<strong>不要给子代理提"用 Rust 重写某系统"这类任务</strong>。 C# 已在预算内（月结 71 ms / 400 ms）；Rust 只允许按三门槛<strong>局部</strong>下沉，且不进每帧路径。</p>
 <p>⚠ <strong>子代理写错语言会直接编译失败</strong>——派活提示里必须写明后缀。</p>
 <p>⚠ <strong>C# 侧三条硬约束</strong>（<code>11-scale</code> §6.4 实测）：</p>
 <ol><li>空间数据用 <code>float[]</code> / <code>int[]</code>，<strong>不用 <code>Vector3</code></strong>（纯数组快 21 倍）</li><li><code>MultiMesh</code> 用 <code>Buffer</code> 批量写，<strong>禁用逐个 <code>SetInstanceTransform</code></strong>（快 9 倍）</li><li>月结里<strong>不许 <code>new</code> 对象</strong>（GC 会卡帧），用数组池 + <code>struct</code></li></ol>
-<p>⚠ <strong>跨语言只传整块数组</strong>：<code>bus</code> 若承载大数组（如 agent 位置）， <strong>一次传一个 <code>float[]</code></strong>，不要在 GDScript 里 for 循环逐个 <code>get</code>。</p>
+<p>⚠ <strong>跨语言只传整块数组</strong>：<code>bus</code> 若承载大数组（如 agent 位置）， <strong>一次传一个 <code>float[]</code></strong>，不要在 view 侧 for 循环逐个 <code>get</code>（R37 后同进程内，但批量仍然更快）。</p>
 <hr>
 <h2 id="二-五-五-接到-新现象-时-先归类-别急着加功能-2026-11-22">二·五·五、接到"新现象"时：先归类，别急着加功能（2026-11-22）</h2>
 <p>用户在描述<strong>现象</strong>（"堵火车""地铁有段在地上""初五商店开门"），不是在下需求。 子代理（或你）<strong>不许把现象直接翻译成一个新系统/新文件</strong>。</p>
@@ -133,7 +141,7 @@
 <pre class="code"><code># 任务
 
 实现 v2 的 &lt;系统名&gt;，只写以下文件，不允许新建或修改其它文件：
-- scripts/sim/&lt;系统&gt;/&lt;a&gt;.cs      ← **C#，不是 GDScript（R19）**
+- scripts/sim/&lt;系统&gt;/&lt;a&gt;.cs      ← **C#（R37：全仓一律 .cs）**
 - scripts/sim/&lt;系统&gt;/&lt;b&gt;.cs
 
 # 必读（按顺序，读完再动手）
@@ -174,6 +182,12 @@ godot --headless --path . --script tools/acceptance.gd -- --case=&lt;系统名&g
 <h2 id="四-子代理不许做的七件事">四、子代理不许做的七件事</h2>
 <ol><li><strong>不许改 <code>core/</code></strong>：基类/总线/时钟冻结。需要新接口 → 写进报告由协调者统一加</li><li><strong>不许 <code>get_node("../别的系统")</code></strong>：只走 <code>bus</code></li><li><strong>不许引用 <code>view/</code> <code>ui/</code></strong>：模拟层不认识引擎（宪法 §四）</li><li><strong>不许写 <code>_process</code> / <code>_physics_process</code></strong>：只写 <code>simulate(tick)</code></li><li><strong>不许在代码里写数字</strong>：参数进 <code>config/sim/*.json</code></li><li><strong>不许"顺手优化"别人的代码</strong>：发现问题写报告，不直接改</li><li><strong>不许说"基本完成"</strong>：要么验收命令跑绿，要么写清哪条没过</li></ol>
 <hr>
+<h2 id="四-五-数字的三种可信度-2026-11-26-立-起因一次真实误判">四·五、数字的三种可信度（2026-11-26 立，起因一次真实误判）</h2>
+<div class="tw"><table><thead><tr><th>级别</th><th>定义</th><th>能不能拿它自证</th></tr></thead><tbody><tr><td><strong>【实测】</strong></td><td>真跑出来的（bench / 截图 / 计时）</td><td>✅ 唯一能</td></tr><tr><td><strong>【拟合】</strong></td><td>用 N 个真实锚点反推参数得到的公式</td><td>❌ <strong>拿拟合用的锚点回代，不算验证</strong>（必然对上）</td></tr><tr><td><strong>【推测】</strong></td><td>凭印象或常识（"大概 3 年吧"）</td><td>❌ 最危险，必须逐步替换</td></tr></tbody></table></div>
+<p>⭐ <strong>拟合公式只有在「拟合之后才出现的独立数据点」上对上，才算验证。</strong></p>
+<p>实例（<code>23-construction</code> §4.1）：工期公式用"6 层 18 月 / 121 层 72 月"两点拟合， 这两点对上毫无意义。后来开发者补了第三条：<strong>8 栋 15 层、不到 2 年主体完成、只剩绿化道路</strong>—— 公式在没用这个数据的情况下给出<strong>主体 21.4 月 + 场地 6.0 月</strong>，两个数都对上。 <strong>这才是验证。</strong></p>
+<p>⚠ 反之的教训：本项目已四次口头算错数字（169→171、45→48、187→185、124→126）。 <strong>凡是要写进文档的数字，先跑脚本统计，再写。</strong></p>
+<hr>
 <h2 id="五-验收清单-每个子代理提交前自查-9-条">五、验收清单（每个子代理提交前自查，9 条）</h2>
 <pre class="code"><code>[ ] extends SimSystem，只重写 simulate()
 [ ] tick_interval 与 tick_budget_ms 明确声明
@@ -189,11 +203,11 @@ godot --headless --path . --script tools/acceptance.gd -- --case=&lt;系统名&g
 <h2 id="六-冲突处理">六、冲突处理</h2>
 <div class="tw"><table><thead><tr><th>情况</th><th>处理</th></tr></thead><tbody><tr><td>两个子代理都要改 <code>core/</code></td><td><strong>停。</strong> 改成在 <code>bus</code> 里加一条，或由协调者统一改基类</td></tr><tr><td>两个子代理都要改装配文件</td><td><strong>停。</strong> 各自建子场景，协调者合并时统一挂</td></tr><tr><td>发现别人系统有 bug</td><td>不改，写报告 + 复现命令</td></tr><tr><td>基类接口不够用</td><td>报告里写「需要什么方法、为什么」</td></tr><tr><td>性能超预算</td><td><strong>先报数字</strong>（哪个系统、多少 ms），不要先优化别人的代码</td></tr><tr><td>两个人的 bus key 撞名</td><td>命名一律 <code>&amp;lt;系统&amp;gt;.&amp;lt;字段&amp;gt;</code>，如 <code>population.total</code></td></tr></tbody></table></div>
 <hr>
-<h2 id="七-已知的坑-17-条-13-条-v1-实测-2-条跨语言-1-条空桩装配-1-条别让用户点编辑器">七、已知的坑（17 条 = 13 条 v1 实测 + 2 条跨语言 + 1 条空桩装配 + 1 条别让用户点编辑器）</h2>
+<h2 id="七-已知的坑-18-条-13-条-v1-实测-2-条跨语言-c-rust-native-r32-1-条空桩装配-1-条别让用户点编辑器-1-条-godot-c-命名">七、已知的坑（18 条 = 13 条 v1 实测 + 2 条跨语言（C#↔Rust native，R32）+ 1 条空桩装配 + 1 条别让用户点编辑器 + 1 条 Godot C# 命名）</h2>
 <blockquote>这些是引擎层的坑，与架构无关，v2 一定还会遇到。<strong>先看一遍能省两天。</strong></blockquote>
 <ol><li><strong><code>AStarGrid2D</code> 必须先 <code>update()</code> 再 <code>set_point_solid()</code></strong>，否则每格报一条错，16384 条刷屏像是卡死</li><li><strong><code>--headless</code> 下 <code>get_cmdline_args()</code> 不含 <code>--</code> 之后的参数</strong>，要用 <code>get_cmdline_user_args()</code></li><li><strong><code>MultiMesh.instance_color</code> 写不进去</strong>（读回恒为黑，渲染成纯白）→ 要颜色区分时用「每类一个 MultiMesh + 固定材质」</li><li><strong><code>PanelContainer</code> 不能挂 <code>extends Panel</code> 的脚本</strong>，直接运行时报错</li><li><strong><code>anchors_preset = 0</code> 配负 <code>offset_bottom</code> 会得到负高度</strong>，面板塌成 0。要配 <code>anchor_bottom = 1.0</code></li><li><strong><code>RichTextLabel</code> 设完 text 立刻 <code>get_content_height()</code> 拿到旧值</strong>，要等一帧</li><li><strong>CJK 与拉丁在等宽字体下宽度不同</strong>，<code>rpad()</code> 按字符数补空格会错位，要按显示宽度补</li><li><strong>自定义 Autoload 的方法不能叫 <code>tr()</code></strong>：与 <code>Object.tr()</code> 冲突，整个 autoload 编译失败</li><li><strong><code>--script</code> 探针里 autoload 全局标识符编译期不可见</strong>（<code>Identifier not found</code>），要等几帧后从 <code>/root/&amp;lt;名字&amp;gt;</code> 取</li><li><strong>在下拉框 <code>item_selected</code> 回调里别直接重建该下拉框所在容器</strong>，用 <code>call_deferred()</code></li><li><strong><code>--script</code> 探针别给变量写引用 autoload 的类型注解</strong>，会报 <code>Identifier not found</code> 并让探针死循环</li><li><strong>模拟系统里别直接写 <code>bus.publish(...)</code>，用 <code>SimSystem.bus()</code></strong>：探针模式下 autoload 注册晚于脚本编译。v1 的 <code>probe_game_save.gd</code> 曾因此挂死 4 分钟</li><li><strong>会被改写的 MultiMesh 要在视图层各自 <code>duplicate()</code></strong>，别让 <code>.tscn</code> 共享子资源。</li></ol>
 <p>    同时实例化两个主场景时，后一个的 <code>_ready</code> 会把共享的 <code>instance_count</code> 重置成 1 →     <code>Instance index out of bounds</code>。⚠ <strong>不要用 <code>resource_local_to_scene = true</code> 解决</strong>，会触发     <code>Cannot set a buffer on a Multimesh that is a different size</code></p>
-<h3 id="跨语言-等-v2-引入-native-时再看">跨语言（等 v2 引入 native 时再看）</h3>
+<h3 id="跨语言-c-rust-native-r32-三条门槛全过才用-与-r37-的-全-c-不冲突-那说的是-gdscript-已取消">跨语言：C# ↔ Rust native（R32 三条门槛全过才用，<strong>与 R37 的"全 C#"不冲突</strong>——那说的是 GDScript 已取消）</h3>
 <ol><li><strong>一次调用处理整批，输出完整数组让上层整体赋值。</strong> v1 逐实体回写 70,000 个实体用了 <strong>52.98 ms</strong>，</li></ol>
 <p>    Rust 只占 4.59 ms —— <strong>92% 花在边界上</strong>。改成 5 次引用赋值后降到 5.70 ms</p>
 <ol><li><strong>换边这类"少量但每 tick 都发生"的逻辑也要留在 native 侧</strong>，交给脚本逐个处理会从 5.56 ms 涨到 13.7 ms</li></ol>
@@ -202,6 +216,9 @@ godot --headless --path . --script tools/acceptance.gd -- --case=&lt;系统名&g
 <p>    否则要到"注册 8 个系统"那一步才炸。2026-11-22 真踩过：<code>service_system.cs</code> 漏了接口、<code>road/</code> 没有 <code>*_system</code> 文件     ⇒ 现在由 <code>bench/coretest</code> 的 <strong>DG4</strong> 断言兜住（8 个系统 + 频率与宪法 §三 一致）。</p>
 <ol><li><strong>别把"该用 CLI 的活"丢给用户点编辑器</strong>：<code>Chengmai.csproj</code> / <code>.sln</code> / <code>project.godot</code> 的 <code>assembly_name</code></li></ol>
 <p>    都能手写，<code>dotnet new sln -f sln</code>（⚠ <code>.NET 10</code> 默认生成 <code>.slnx</code>，Godot 4.7 不认）也能一次生成。     编辑器点击步骤<strong>不可复现、不可 review、写不进交接单</strong>。2026-11-22 真踩过：把"创建 C# 解决方案"当成了用户任务。</p>
+<ol><li><strong>Godot C# 的类名必须等于文件名</strong>（区分大小写）。<code>class RoadEdit</code> 必须放在 <code>RoadEdit.cs</code>，</li></ol>
+<p>    否则引擎加载脚本时报找不到类型。2026-11-28 从 GDScript 迁 <code>view/</code> 时真踩过：     <code>road_edit.cs</code> 里写 <code>class RoadEdit</code> 直接挂 ⇒ 节点脚本一律 <strong>PascalCase</strong>；     而 <code>sim/</code> 里的非节点脚本（<code>road_geometry.cs</code> 等）不受此限，保持 snake_case。</p>
+<hr>
 <h2 id="八-完成报告模板">八、完成报告模板</h2>
 <p>写到 <code>docs/reports/&amp;lt;YYYY-MM-DD&amp;gt;-&amp;lt;系统&amp;gt;.md</code>：</p>
 <pre class="code" data-lang="markdown"><code># &lt;系统名&gt; 交付报告
@@ -239,8 +256,10 @@ godot --headless --path . --script tools/acceptance.gd -- --case=&lt;系统名&g
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-11-22</strong>：新增 <strong>§二·六 多子代理并行：靠契约互通</strong>（四条原则 / 并行度 / 契约冻结三步 / 反例 / 接口留痕），</li></ul>
 <p>  配套 <code>docs/contracts/</code> 八张契约卡；完成报告模板加「接口变更」段（缺它视为未完成）。</p>
+<ul><li><strong>2026-12-04</strong>：坑表 17 → <strong>18 条</strong>（补「Godot C# 类名必须等于文件名」，<code>view/</code> 迁移时真踩过）；</li></ul>
+<p>  并把第 14/15 条的「跨语言」注明是 <strong>C#↔Rust native（R32）</strong>，与 R37「全 C#」不冲突。</p>
 <ul><li><strong>2026-11-15</strong>：首版（AI 起草，待开发者拍板）。含六段派活模板、七条禁令、九条验收清单、</li></ul>
-<p>  冲突处理表、15 条已踩过的坑（13 条继承 v1 + 2 条跨语言）。</p><div class="pager"><a href="handoff.html">← 交接单（HANDOFF）</a><a href="glossary.html">术语表 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-什么时候才开">一、什么时候才开</a><a class="l2" href="#二-怎么切-按目录-不按功能">二、怎么切：按目录，不按功能</a><a class="l2" href="#二-五-语言分工-2026-11-17-r19">二·五、语言分工（2026-11-17，R19）</a><a class="l2" href="#二-五-五-接到-新现象-时-先归类-别急着加功能-2026-11-22">二·五·五、接到"新现象"时：先归类，别急着加功能（2026-11-22）</a><a class="l2" href="#二-五-六-开发者点到的只是样本-不是全集-2026-11-25">二·五·六、⭐ 开发者点到的只是样本，不是全集（2026-11-25）</a><a class="l2" href="#二-六-多子代理并行-靠契约互通-不靠对话互通-2026-11-22">二·六、多子代理并行：靠契约互通，不靠对话互通（2026-11-22）</a><a class="l3" href="#四条原则">四条原则</a><a class="l3" href="#并行度-沿用-plan-md-六">并行度（沿用 ../plan.md §六）</a><a class="l3" href="#并行前的-契约冻结-三步-缺一步就会撞车">并行前的"契约冻结"三步（缺一步就会撞车）</a><a class="l3" href="#反例-v1-就是这么散的">反例（v1 就是这么散的）</a><a class="l3" href="#交付时的-接口留痕-并入-八-报告模板">交付时的"接口留痕"（并入 §八 报告模板）</a><a class="l2" href="#三-派活提示词模板-复制改数字即可">三、派活提示词模板（复制改数字即可）</a><a class="l2" href="#四-子代理不许做的七件事">四、子代理不许做的七件事</a><a class="l2" href="#五-验收清单-每个子代理提交前自查-9-条">五、验收清单（每个子代理提交前自查，9 条）</a><a class="l2" href="#六-冲突处理">六、冲突处理</a><a class="l2" href="#七-已知的坑-17-条-13-条-v1-实测-2-条跨语言-1-条空桩装配-1-条别让用户点编辑器">七、已知的坑（17 条 = 13 条 v1 实测 + 2 条跨语言 + 1 条空桩装配 </a><a class="l3" href="#跨语言-等-v2-引入-native-时再看">跨语言（等 v2 引入 native 时再看）</a><a class="l2" href="#八-完成报告模板">八、完成报告模板</a><a class="l2" href="#九-在各工具里怎么落地">九、在各工具里怎么落地</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  冲突处理表、15 条已踩过的坑（13 条继承 v1 + 2 条跨语言）。</p><div class="pager"><a href="handoff.html">← 交接单（HANDOFF）</a><a href="glossary.html">术语表 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-什么时候才开">一、什么时候才开</a><a class="l2" href="#二-怎么切-按目录-不按功能">二、怎么切：按目录，不按功能</a><a class="l2" href="#二-五-语言分工-2026-11-17-立-2026-11-28-由-r37-改为全-c">二·五、语言分工（2026-11-17 立，2026-11-28 由 R37 改为全 C</a><a class="l2" href="#二-五-五-接到-新现象-时-先归类-别急着加功能-2026-11-22">二·五·五、接到"新现象"时：先归类，别急着加功能（2026-11-22）</a><a class="l2" href="#二-五-六-开发者点到的只是样本-不是全集-2026-11-25">二·五·六、⭐ 开发者点到的只是样本，不是全集（2026-11-25）</a><a class="l2" href="#二-六-多子代理并行-靠契约互通-不靠对话互通-2026-11-22">二·六、多子代理并行：靠契约互通，不靠对话互通（2026-11-22）</a><a class="l3" href="#四条原则">四条原则</a><a class="l3" href="#并行度-沿用-plan-md-六">并行度（沿用 ../plan.md §六）</a><a class="l3" href="#并行前的-契约冻结-三步-缺一步就会撞车">并行前的"契约冻结"三步（缺一步就会撞车）</a><a class="l3" href="#反例-v1-就是这么散的">反例（v1 就是这么散的）</a><a class="l3" href="#交付时的-接口留痕-并入-八-报告模板">交付时的"接口留痕"（并入 §八 报告模板）</a><a class="l2" href="#三-派活提示词模板-复制改数字即可">三、派活提示词模板（复制改数字即可）</a><a class="l2" href="#四-子代理不许做的七件事">四、子代理不许做的七件事</a><a class="l2" href="#四-五-数字的三种可信度-2026-11-26-立-起因一次真实误判">四·五、数字的三种可信度（2026-11-26 立，起因一次真实误判）</a><a class="l2" href="#五-验收清单-每个子代理提交前自查-9-条">五、验收清单（每个子代理提交前自查，9 条）</a><a class="l2" href="#六-冲突处理">六、冲突处理</a><a class="l2" href="#七-已知的坑-18-条-13-条-v1-实测-2-条跨语言-c-rust-native-r32-1-条空桩装配-1-条别让用户点编辑器-1-条-godot-c-命名">七、已知的坑（18 条 = 13 条 v1 实测 + 2 条跨语言（C#↔Rust na</a><a class="l3" href="#跨语言-c-rust-native-r32-三条门槛全过才用-与-r37-的-全-c-不冲突-那说的是-gdscript-已取消">跨语言：C# ↔ Rust native（R32 三条门槛全过才用，与 R37 的"全 </a><a class="l2" href="#八-完成报告模板">八、完成报告模板</a><a class="l2" href="#九-在各工具里怎么落地">九、在各工具里怎么落地</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

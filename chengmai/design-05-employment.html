@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -149,14 +157,19 @@
 <p>⚠ <strong>EM14 是本节的核心</strong>：如果"砸钱就能升级"，整个产业系统就退化成了数值滑块。</p>
 <h2 id="五-数据契约">五、数据契约</h2>
 <h3 id="5-1-结构">5.1 结构</h3>
-<div class="tw"><table><thead><tr><th>结构</th><th>字段</th><th>上限</th></tr></thead><tbody><tr><td><code>job_slot</code></td><td><code>parcel_id(u32)</code> <code>subtype(u8)</code> <code>skill(u8)</code> <code>filled(u32)</code> <code>capacity(u32)</code></td><td>≤ 30 万</td></tr><tr><td><code>industry</code></td><td><code>parcel_id(u32)</code> <code>subtype(u8)</code> <code>output(u32)</code> <code>fuel_ratio(u8)</code> <code>upgrading(bool)</code></td><td>≤ 5 万</td></tr><tr><td><code>resource_site</code></td><td><code>cell_x(u16)</code> <code>cell_y(u16)</code> <code>kind(u8)</code> <code>reserve(u32)</code> <code>grade(u8)</code> <code>annual_cap(u32)</code></td><td>≤ 5,000</td></tr><tr><td><code>material</code></td><td><code>demand_cement</code> <code>demand_steel</code> <code>demand_sand</code> <code>supply_*</code> <code>import_cost</code> <code>shortage_ratio</code></td><td>4×6 标量</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>结构</th><th>字段</th><th>上限</th></tr></thead><tbody><tr><td><code>job_slot</code></td><td><code>parcel_id(u32)</code> <code>subtype(u8)</code> <code>skill(u8)</code> <code>filled(u32)</code> <code>capacity(u32)</code></td><td>≤ 30 万</td></tr><tr><td><code>industry</code></td><td><code>parcel_id(u32)</code> <code>subtype(u8)</code> <code>output(u32)</code> <code>fuel_ratio(u8)</code> <code>upgrading(bool)</code></td><td>≤ 5 万</td></tr></tbody></table></div>
+<p>⚠ <strong><code>industry</code> 表要扩为企业场所（establishment）</strong>：<code>+employees / +revenue / +firm_name_id / +chain_id / +months_loss</code>（字段定义与理由见 <code>20-economy</code> §四）。 这属<strong>改数据形状</strong>，按 <code>INDEX.md</code> §五 是<strong>高危改动</strong>，动手前须回 <code>decisions.md</code> 立条； <code>FORMAT_VERSION</code> 需 +1 并写迁移（新字段给默认值）。 ⚠ <strong>本篇不定义三次产业占比</strong>：<code>employment</code> 面板的 <code>industry_mix</code> 行只读 <code>economy.industry_mix</code>（<code>20-economy</code> §9.2），<strong>不许面板或本系统自行重算</strong>。</p>
+<p>| <code>resource_site</code> | <code>cell_x(u16)</code> <code>cell_y(u16)</code> <code>kind(u8)</code> <code>reserve(u32)</code> <code>grade(u8)</code> <code>annual_cap(u32)</code> | ≤ 5,000 |</p>
+<p>| <code>material</code> | <code>demand_cement</code> <code>demand_steel</code> <code>demand_sand</code> <code>supply_*</code> <code>import_cost</code> <code>shortage_ratio</code> | 4×6 标量 |</p>
 <p>⚠ <strong><code>job_slot</code> 的 30 万上限待核（2026-11-21 标）</strong>：100 万人口按 50–60 % 就业率需要 <strong>50–60 万岗位</strong>。 两种解释二选一，<strong>必须在 B4 前定</strong>： ① <code>job_slot</code> 是<strong>聚合槽位</strong>（<code>capacity</code> 为该槽位可容纳人数，一个槽位 = 一栋楼的岗位包）⇒ 30 万够； ② <code>job_slot</code> 是<strong>逐岗位</strong> ⇒ 上限必须提到 60 万，且 <code>filled(u32)</code> 的数组会涨到 240 MB 量级。 <strong>当前文档没有写清是哪一种，这是 <code>11-scale</code> §6.1 内存表之外的一块隐性开销。</strong></p>
 <p>⚠ <strong>资源点是地图数据</strong>（B1 地形契约的一部分），<code>employment</code> 只读不写储量以外的东西。</p>
+<p>⚠ <strong>材料消耗系数与造价见 <code>25-cost</code></strong>。本篇只管"供需怎么对上"，<strong>不定义单位消耗</strong>。 ⚠ <strong>沥青是新增依赖</strong>：沥青路面需要 <code>M1b</code> 炼化副产，无炼化城市只能进口（×1.6）。 这让"有没有石化产业"直接影响修路成本——产业链的可见后果。</p>
 <h3 id="5-2-bus-key">5.2 bus key</h3>
 <div class="tw"><table><thead><tr><th>key</th><th>方向</th><th>内容</th></tr></thead><tbody><tr><td><code>employment.jobs</code></td><td>写</td><td>岗位空缺（按技能档）</td></tr><tr><td><code>employment.material_supply</code></td><td>写</td><td>建材供给（<strong>供 <code>zoning</code> 滞后一期读</strong>）</td></tr><tr><td><code>employment.resource_output</code></td><td>写</td><td>资源产量与储量</td></tr><tr><td><code>employment.high_skill_ratio</code></td><td>写</td><td>高薪岗位占比（轨二评级用）</td></tr><tr><td><code>zoning.material_demand</code></td><td>读</td><td>在建面积 × 单位消耗</td></tr><tr><td><code>population.labor</code></td><td>读</td><td>劳动力（按技能档）</td></tr><tr><td><code>road.accessibility</code></td><td>读</td><td>货车可达性（影响进口成本）</td></tr><tr><td><code>utility.gas_ok</code></td><td>读</td><td>工业用气（化工必需）</td></tr></tbody></table></div>
 <h3 id="5-3-config-config-sim-employment-json">5.3 config（config/sim/employment.json）</h3>
 <pre class="code" data-lang="json"><code>{
   "material_per_m2": { "cement": 0.20, "steel": 0.045, "sand": 0.35 },
+  "_material_note": "⚠ 系数权威在 25-cost §七。钢 0.045 t/m² 偏低（框剪应 0.05-0.07），待 V1 按结构类型分档；另需补沥青/混凝土/砌块三种",
   "import_price_multiplier": 1.6,
   "import_distance_factor": 0.15,
   "sand_to_cement_ratio": 3.0,
@@ -166,6 +179,7 @@
 <p>⚠ 单位：建材为<strong>吨/月</strong>，容量为<strong>吨</strong>。数字是初始手感值，必须跑出来调。</p>
 <hr>
 <h2 id="六-验收点">六、验收点</h2>
+<blockquote>📌 <strong>跨系统的产业口径与资金守恒验收在 <code>20-economy</code> §十（EC-1~EC-8）</strong>，本篇不重复。<br>本篇只保证：<code>job_slot.filled</code> 之和与该地块 <code>industry.employees</code> 一致（<code>20</code> EC-2 的前置）。</blockquote>
 <div class="tw"><table><thead><tr><th>#</th><th>断言</th><th>怎么测</th></tr></thead><tbody><tr><td><strong>EM1</strong></td><td>岗位空缺 &gt; 0 → <code>population</code> 净迁移为正（联动 P3）</td><td>探针对照</td></tr><tr><td><strong>EM2</strong></td><td>拆掉全部 <code>M1</code> → 建材缺口 &gt; 0，<strong>进口成本上升</strong>，且在建工地减速</td><td>探针三步对照</td></tr><tr><td><strong>EM3</strong></td><td><strong>砂石产能为 0 时，即使水泥厂充足，水泥产出也受限</strong></td><td>探针断言</td></tr><tr><td><strong>EM4</strong></td><td>资源点采完 → <code>M0</code> 岗位归零，该 parcel 建筑废弃</td><td>探针快进</td></tr><tr><td><strong>EM5</strong></td><td>采煤累积到阈值 → 周边 parcel <code>subsidence</code> 生效，<strong>不能新建</strong></td><td>探针断言</td></tr><tr><td><strong>EM6</strong></td><td>技改后 <code>fuel_ratio</code> 显著下降，且<strong>停产期产出为 0</strong></td><td>探针断言</td></tr><tr><td><strong>EM7</strong></td><td>不技改的化工城市：2050 年同产能的<strong>收入明显低于</strong>技改城市</td><td>两支对照快进</td></tr><tr><td><strong>EM8</strong></td><td><code>employment</code> <strong>不写</strong> <code>zoning</code>（只在 bus 上写自己的 key）</td><td><code>check_contract</code></td></tr><tr><td><strong>EM9</strong></td><td>存档 → 读档后储量、<code>fuel_ratio</code>、<code>filled</code> 完全一致</td><td>探针比对</td></tr><tr><td><strong>EM10</strong></td><td>5 万工业 + 5000 资源点下月结 ≤ 300 ms</td><td><code>probe_tick</code></td></tr><tr><td><strong>EM11</strong></td><td><strong>人口翻倍不会让岗位翻倍</strong>（岗位只来自建筑）</td><td>探针两组对照</td></tr><tr><td><strong>EM12</strong></td><td>远郊工厂<strong>招不满人</strong>（通勤超 27 个小区），近城同规模工厂能招满</td><td>探针三组对照</td></tr><tr><td><strong>EM13</strong></td><td>技改停产期内该厂岗位<strong>归零</strong>，结束后恢复</td><td>探针断点</td></tr></tbody></table></div>
 <p>⚠ <strong>EM2 是 F60 存在的唯一证据</strong>：如果拆了水泥厂工地照跑，那建材供应链就是白做。 ⚠ <strong>EM7 是"减燃料增化工"这个机制的全部意义</strong>：不做技改的城市必须真的吃亏， 否则玩家没有理由选择它。</p>
 <hr>

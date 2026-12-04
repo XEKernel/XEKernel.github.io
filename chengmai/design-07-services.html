@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -87,6 +95,7 @@
 <div class="tw"><table><thead><tr><th>负责</th><th>不负责</th></tr></thead><tbody><tr><td><strong>教育服务</strong>：学校评分（R3）、学位容量、覆盖</td><td>学区对地价的影响（在 <code>06-finance-land</code>，A5）</td></tr><tr><td><strong>电力网络</strong>：杆塔（四级）+ 链路 + 容量衰减（<strong>F52</strong>）</td><td>水/气/通信的管网几何（埋地，不画）</td></tr><tr><td><strong>水 / 燃气 / 通信</strong>：容量 + 覆盖半径（F52）</td><td>医院、文化、体育（推 DLC / 打磨年）</td></tr><tr><td>容量不足的后果（建筑无法生长 / 降级）</td><td>污染（DLC1，<code>zoning.pollution</code> 预留；R27）</td></tr></tbody></table></div>
 <hr>
 <h2 id="二-两类服务-两种算法-这是本篇最关键的区分">二、两类服务，两种算法（这是本篇最关键的区分）</h2>
+<blockquote>📌 <strong>每类服务设施的造价、年运营费率、人员编制见 <code>25-cost</code> §六</strong>。<br>⚠ 建一所学校会同时产生<strong>三件事</strong>：建设支出（<code>06</code>）+ <code>A</code> 类岗位需求（<code>05</code>）+ 月度运营费（<code>06</code>）。<br>三者必须一起算——本篇只管<strong>容量与覆盖</strong>，不管钱和编制。</blockquote>
 <div class="tw"><table><thead><tr><th>类型</th><th>代表</th><th>覆盖方式</th><th>计算</th></tr></thead><tbody><tr><td><strong>半径型</strong></td><td>学校、医院、菜市场</td><td>以设施为圆心，半径衰减</td><td><code>coverage = Σ f(dist)</code>，与容量无关</td></tr><tr><td><strong>网络型</strong></td><td>水、电、燃气、网络</td><td><strong>容量 + 覆盖半径</strong></td><td><code>需求 ≤ 容量</code> 且 <code>距离 ≤ 半径</code></td></tr></tbody></table></div>
 <p>⚠ <strong>这两类不能混成一个"服务水平"数字</strong>。半径型不够是"不方便"，网络型不够是<strong>"楼长不出来 / 直接荒废"</strong>。 后者是硬门槛，前者是软影响。</p>
 <hr>
@@ -192,6 +201,35 @@
 <h3 id="4-5-为什么电力不能也简化成容量法">4.5 为什么电力不能也简化成容量法</h3>
 <p>因为<strong>电塔是城市天际线的一部分</strong>。老城区一根水泥杆挂着三个变压器、电线横过窄巷—— 这是中国县城最有辨识度的画面之一，跟"招牌 + 空调外机 + 晾衣杆"是同一层的东西。</p>
 <p>而水厂只是一个点（<code>utility_plant</code> 原型），它不需要网络。</p>
+<h3 id="4-6-供热-南方没有-北方是命-2026-11-27-补">4.6 供热：南方没有，北方是命（2026-11-27 补）</h3>
+<p>⚠ 这是<strong>唯一一个按气候带决定"有没有"的基础设施</strong>（<code>climate_zone</code>，F29）：</p>
+<div class="tw"><table><thead><tr><th>气候带</th><th>供热</th><th>说明</th></tr></thead><tbody><tr><td><strong>严寒 / 寒冷</strong>（东北、华北、西北）</td><td><strong>集中供暖，法定</strong></td><td>一般 11 月 15 日 – 3 月 15 日，<strong>由市政府定，不是玩家随意开关</strong></td></tr><tr><td>夏热冬冷（长江流域）</td><td><strong>无集中供暖</strong>（近年有小区自建）</td><td>这是"南北差异"最直观的一条</td></tr><tr><td>夏热冬暖（华南）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<p><strong>链路是四级，不是一级</strong>：</p>
+<pre class="code" data-lang="text"><code>热源（热电厂 / 区域锅炉房 / 工业余热）
+  → 一次网（高温水 110–130℃，主干管，走城市主路）
+    → 换热站（每个片区一个，把高温水换成 60–70℃ 的二次水）
+      → 二次网（进小区、进楼栋）
+        → 用户（散热器 / 地暖）</code></pre>
+<div class="tw"><table><thead><tr><th>环节</th><th>关键约束</th></tr></thead><tbody><tr><td><strong>热源</strong></td><td>优先接<strong>热电厂</strong>（热电联产，效率最高）；不够再建区域锅炉房（<strong>有烟囱，是邻避设施</strong>）</td></tr><tr><td><strong>一次网</strong></td><td>高温高压，<strong>必须走主路且不能覆盖</strong>（检修口要留）；造价高</td></tr><tr><td><strong>换热站</strong></td><td>每个片区一个，占地小但要靠近负荷中心；<strong>噪音</strong>（邻避）</td></tr><tr><td><strong>二次网</strong></td><td>与小区同步建设；老旧小区常常<strong>没有</strong>（这是"老旧小区改造"的重点内容之一）</td></tr></tbody></table></div>
+<p>⚠ <strong>"供暖季"是一个年度周期事件</strong>，会同时影响三个系统：</p>
+<ul><li><code>utility</code>：热负荷在 11 月陡增（像电力的夏季峰值，但更集中）</li><li><code>finance</code>：采暖费按面积收（居民支出），<strong>收缴率</strong>是真实难题</li><li><code>04</code> 满意度：<strong>暖气不热是冬季投诉第一大户</strong></li></ul>
+<p>⚠ <strong>供热不达标 = 满意度暴跌</strong>，而且<strong>只能靠加锅炉/换热站解决，不能靠"多收费"</strong>。 这条让北方城市在财政上比南方更紧张——<strong>是真实的</strong>。</p>
+<p>⚠ <strong>不做</strong>：分户计量、供暖时间精细调度（那是运营层，玩家感知不到）。 但<strong>"提前/延后供暖"可以做成政策</strong>（每提前一天都是钱），这是中国北方每年都讨论的事。</p>
+<h3 id="4-7-燃气-一条更长的链-且冬季保供">4.7 燃气：一条更长的链，且冬季保供</h3>
+<div class="tw"><table><thead><tr><th>环节</th><th>说明</th></tr></thead><tbody><tr><td><strong>门站</strong>（城市入口）</td><td>接收长输管线来气，<strong>调压 + 计量 + 加臭</strong>；城市只有一个或几个</td></tr><tr><td><strong>储配站</strong></td><td>球罐 / 高压管束；<strong>冬季调峰</strong>用</td></tr><tr><td><strong>中压管网</strong></td><td>沿主路敷设，形成环网（<strong>环网才能保证一处故障不停气</strong>）</td></tr><tr><td><strong>调压箱/柜</strong></td><td>每个小区一个，中压 → 低压</td></tr><tr><td><strong>用户</strong></td><td>居民（做饭/热水）+ 工业（窑炉）+ 商业</td></tr></tbody></table></div>
+<p>⚠ <strong>三个真实约束，都不在 CS 里</strong>：</p>
+<div class="tw"><table><thead><tr><th>约束</th><th>后果</th></tr></thead><tbody><tr><td><strong>冬季保供</strong></td><td>北方"气荒"：居民优先、工业限气 → <strong>工业停产</strong>（这是真实发生过的）</td></tr><tr><td><strong>环网 vs 枝状</strong></td><td>枝状网一处故障就停一片；环网造价高但可靠 ⇒ 一个真实的取舍</td></tr><tr><td><strong>加臭</strong></td><td>不是装饰：漏气能闻到才安全（可以不建模，但事故半径与它相关）</td></tr></tbody></table></div>
+<p>⚠ 与 <code>M1b</code> 化工的关系：有炼化/煤化工的城市可以<strong>本地供气</strong>（成本低）， 否则靠长输管线（<strong>受上游价格波动</strong>，对应 <code>20-economy</code> 的外生变量"大宗价格"）。</p>
+<p>⚠ <strong>燃气是"用得起才装"</strong>：老城区常有"有管网但没接入"的楼（居民不愿付初装费）—— 这是<code>04</code> 满意度与 <code>utility</code> 覆盖率脱节的一个真实原因，<strong>不要用"覆盖率"一个数糊过去</strong>。</p>
+<h3 id="4-8-拉链路-管网与道路必须同期施工-这是最中国的一条">4.8 ⭐ "拉链路"：管网与道路必须<strong>同期</strong>施工（这是最中国的一条）</h3>
+<blockquote>中国特色原话：<strong>"这条路去年才修好，今年又挖开了。"</strong></blockquote>
+<p>⚠ 这是中国城市治理里被吐槽最多的事之一，而它<strong>完全是个工程时序问题</strong>，非常适合做成机制：</p>
+<div class="tw"><table><thead><tr><th>做法</th><th>代价</th></tr></thead><tbody><tr><td>✅ <strong>道路施工时同步敷设管网</strong>（"统一规划、一次开挖"）</td><td>一次造价 <strong>+15–25%</strong>（要挖得更深、要预留）</td></tr><tr><td>❌ <strong>先修路，后埋管</strong>（各管各的）</td><td>3–5 年内<strong>必然开挖</strong>：路面破除费 + 拥堵 + 满意度下降 + <strong>路面寿命减半</strong></td></tr></tbody></table></div>
+<p><strong>机制</strong>：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td>每段路记录 <code>laid_utilities</code>（已敷设哪些管线：给水/排水/燃气/供热/电力/通信）</td><td>位掩码，6 位</td></tr><tr><td>新建道路时<strong>默认同步敷设</strong>（可关，省钱但埋雷）</td><td>玩家决策点</td></tr><tr><td>道路建成后补敷管线 ⇒ <strong>必须开挖</strong></td><td>该路段 <code>closed_half</code>（半幅施工）<strong>1–3 月</strong>，通行能力 −50%</td></tr><tr><td>开挖过的路 ⇒ <strong>路面寿命 × 0.6</strong></td><td>反复开挖是路面损坏的主因</td></tr><tr><td>满意度</td><td>开挖期间周边居民 <strong>−5~−10</strong>，且<strong>同一段路 5 年内挖第二次</strong>额外 −5（"又挖"）</td></tr></tbody></table></div>
+<p>⚠ <strong>这条把三个系统串起来了</strong>：<code>road</code>（施工占道）→ <code>traffic</code>（拥堵）→ <code>04</code>（满意度）， 而且它给玩家一个<strong>真实的长期决策</strong>：多花 20% 现在做，还是省 20% 以后年年挖。</p>
+<p>⚠ <strong>不做</strong>：综合管廊（造价 3–5 倍，只在新区主干道偶尔用；推 DLC）。 但可以<strong>留接口</strong>：管廊 = 一次开挖敷设全部管线 + 路面寿命不减。</p>
+<p>⚠ <strong>与 <code>23</code> §三 的关系</strong>：开挖是<strong>道路工程的一种</strong>，走同一套工期与占道规则， 不要另造"开挖"这种独立工程类型——它就是一个 <code>road_repair</code> 订单。</p>
 <hr>
 <h2 id="五-数据契约">五、数据契约</h2>
 <h3 id="5-1-结构">5.1 结构</h3>
@@ -258,7 +296,9 @@
 <ul><li><strong>2026-11-15（二）</strong>：<strong>§四 重写</strong>。依据用户「水路管路也是重要的东西，尤其是电网，</li></ul>
 <p>  中国电网的电塔有多种，并且能够承载不同的容量（老城区常见）」——   我原方案"全部容量法、不建管网"错在<strong>把基础设施当成一类东西</strong>。   改为按<strong>可见性</strong>分：<strong>电力做真实网络</strong>（四级杆塔 + 链路 + 容量衰减 + 老城改造），   水/气/通信仍用容量法。新增 SV9–SV12 四条断言、<code>power_grid</code> 文件（后由 <strong>R15</strong> 定案为独立系统 <code>utility</code>，现为 <code>utility/power_grid.cs</code>）。</p>
 <ul><li><strong>2026-11-15</strong>：首版（AI 起草，待开发者拍板）。按 R10 补齐「数据契约 + 验收点」两节。</li></ul>
-<p>  依据 R7（R3 最小实现）/ R9（7 系统）建立：   <strong>半径型 vs 网络型两类服务</strong>的区分、学区单一标量公式与上限、   <strong>市政用"容量法 + 覆盖半径"替代管网</strong>（含"最近优先"制造决策）、8 条验收断言。   同轮标记 Q13（基础设施归属是否成立）—— 后由 <strong>R15</strong> 裁定为独立系统 <code>utility</code>。</p><div class="pager"><a href="design-06-finance-land.html">← 06 · 财政与土地：地价、收储出让、税、债务</a><a href="design-08-traffic.html">08 · 交通流：三层模型、时段系数、分层路网、LOD →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#目录">目录</a><a class="l2" href="#一-范围">一、范围</a><a class="l2" href="#二-两类服务-两种算法-这是本篇最关键的区分">二、两类服务，两种算法（这是本篇最关键的区分）</a><a class="l2" href="#三-教育服务-r3-的载体-最小实现">三、教育服务（R3 的载体，最小实现）</a><a class="l3" href="#3-1-学校评分-一个标量-不建三本账">3.1 学校评分（一个标量，不建三本账）</a><a class="l3" href="#3-2-自我强化-r3-的正反馈">3.2 自我强化（R3 的正反馈）</a><a class="l3" href="#3-3-寒暑假-f25-2026-11-18-修正-不清零">3.3 寒暑假（F25）⚠ 2026-11-18 修正：不清零</a><a class="l2" href="#三-五-教育阶梯与技能产出-普职分流决定产业上限-2026-11-18-新增">三·五、教育阶梯与技能产出：普职分流决定产业上限（2026-11-18 新增）</a><a class="l3" href="#3-5-1-四段阶梯-不是六段">3.5.1 四段阶梯（不是六段）</a><a class="l3" href="#3-5-2-中考普职分流-中国最独特的机制">3.5.2 ⭐ 中考普职分流：中国最独特的机制</a><a class="l3" href="#3-5-3-五条路径-四档技能">3.5.3 五条路径 → 四档技能</a><a class="l3" href="#3-5-4-玩家的决策-普职比-一个真实的两难">3.5.4 ⭐ 玩家的决策：普职比，一个真实的两难</a><a class="l3" href="#3-5-5-关键简化-不跟踪个体教育路径">3.5.5 ⚠ 关键简化：不跟踪个体教育路径</a><a class="l3" href="#3-5-6-学校的两种-配建-vs-重点">3.5.6 ⭐ 学校的两种：配建 vs 重点</a><a class="l3" href="#3-5-7-验收点">3.5.7 验收点</a><a class="l2" href="#三-六-补习班与放学小吃摊-中国街头最真实的两种-非正式设施-2026-11-18">三·六、补习班与放学小吃摊：中国街头最真实的两种"非正式设施"（2026-11-18）</a><a class="l3" href="#3-6-1-补习班-三种形态-正好对应三种用地">3.6.1 补习班：三种形态，正好对应三种用地</a><a class="l3" href="#3-6-2-补习班产生的三件事">3.6.2 补习班产生的三件事</a><a class="l3" href="#3-6-3-一个真实的社会张力-可选机制">3.6.3 ⭐ 一个真实的社会张力（可选机制）</a><a class="l3" href="#3-6-4-放学小吃摊-纯视觉-但必须有">3.6.4 放学小吃摊：纯视觉，但必须有</a><a class="l3" href="#3-6-5-验收点">3.6.5 验收点</a><a class="l2" href="#四-市政基础设施-按-看不看得见-分两类">四、市政基础设施：按"看不看得见"分两类</a><a class="l3" href="#4-0-分界线-可见的才值得画">4.0 分界线：可见的才值得画</a><a class="l3" href="#4-1-电力网络-本篇最重的一块">4.1 电力网络（本篇最重的一块）</a><a class="l4" href="#四级杆塔-对应不同容量与时代">四级杆塔（对应不同容量与时代）</a><a class="l4" href="#网络规则-三条">网络规则（三条）</a><a class="l3" href="#4-2-供水-一条链-不是一滴水">4.2 供水：一条链，不是一滴水</a><a class="l3" href="#4-3-污水-必须在下游">4.3 污水：必须在下游</a><a class="l3" href="#4-4-通信-基站是可见的">4.4 通信：基站是可见的</a><a class="l3" href="#4-5-为什么电力不能也简化成容量法">4.5 为什么电力不能也简化成容量法</a><a class="l2" href="#五-数据契约">五、数据契约</a><a class="l3" href="#5-1-结构">5.1 结构</a><a class="l3" href="#5-2-bus-key">5.2 bus key</a><a class="l3" href="#5-3-config-config-sim-services-json">5.3 config（config/sim/services.json）</a><a class="l2" href="#六-验收点">六、验收点</a><a class="l3" href="#6-1-文件数说明-已定拆系统-r15">6.1 文件数说明：已定拆系统（R15）</a><a class="l2" href="#七-待定">七、待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  依据 R7（R3 最小实现）/ R9（7 系统）建立：   <strong>半径型 vs 网络型两类服务</strong>的区分、学区单一标量公式与上限、   <strong>市政用"容量法 + 覆盖半径"替代管网</strong>（含"最近优先"制造决策）、8 条验收断言。   同轮标记 Q13（基础设施归属是否成立）—— 后由 <strong>R15</strong> 裁定为独立系统 <code>utility</code>。</p>
+<ul><li><strong>2026-11-27</strong>：⭐ 补 <strong>§4.6 供热 / §4.7 燃气 / §4.8「拉链路」</strong>（开发者："基础设施建设还有欠缺"）。</li></ul>
+<p>  扫描确认 <code>12</code> §二·十六（F94–F99）已覆盖<strong>老化 / 内涝 / 垃圾 / 邻避 / 峰值</strong>，本篇不重复；   真缺口是这三块：   ① <strong>供热</strong>是唯一<strong>按 <code>climate_zone</code> 决定有没有</strong>的基础设施，四级链路（热源→一次网→换热站→二次网），   ⚠ <strong>供暖季是年度周期事件</strong>，同时打 <code>utility</code>（负荷陡增）/ <code>finance</code>（采暖费与收缴率）/ <code>04</code>（投诉）；   ⚠ 供热不达标只能靠<strong>加设施</strong>解决，不能靠多收费；   ② <strong>燃气</strong>四级链路（门站→储配站→中压环网→调压箱），三条真实约束：   <strong>冬季保供会限工业用气</strong>、<strong>枝状 vs 环网</strong>是取舍、<strong>"有管网但没接入"</strong>（初装费）不能用一个覆盖率糊过去；   ③ ⭐ <strong>§4.8「拉链路」</strong>：管网与道路<strong>同期敷设</strong>则造价 +15–25%，不同期则 3–5 年内必开挖   （半幅施工 1–3 月、路面寿命 ×0.6、满意度 −5~−10，同段 5 年内二次开挖额外 −5）。   ⚠ 它把 <code>road</code>→<code>traffic</code>→<code>04</code> 三个系统串起来，给玩家"多花 20% 现在 vs 以后年年挖"的长期决策。   ⚠ 开挖<strong>不另造工程类型</strong>，就是 <code>road_repair</code> 订单，走 <code>23</code> §三 同一套工期与占道规则。</p><div class="pager"><a href="design-06-finance-land.html">← 06 · 财政与土地：地价、收储出让、税、债务</a><a href="design-08-traffic.html">08 · 交通流：三层模型、时段系数、分层路网、LOD →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#目录">目录</a><a class="l2" href="#一-范围">一、范围</a><a class="l2" href="#二-两类服务-两种算法-这是本篇最关键的区分">二、两类服务，两种算法（这是本篇最关键的区分）</a><a class="l2" href="#三-教育服务-r3-的载体-最小实现">三、教育服务（R3 的载体，最小实现）</a><a class="l3" href="#3-1-学校评分-一个标量-不建三本账">3.1 学校评分（一个标量，不建三本账）</a><a class="l3" href="#3-2-自我强化-r3-的正反馈">3.2 自我强化（R3 的正反馈）</a><a class="l3" href="#3-3-寒暑假-f25-2026-11-18-修正-不清零">3.3 寒暑假（F25）⚠ 2026-11-18 修正：不清零</a><a class="l2" href="#三-五-教育阶梯与技能产出-普职分流决定产业上限-2026-11-18-新增">三·五、教育阶梯与技能产出：普职分流决定产业上限（2026-11-18 新增）</a><a class="l3" href="#3-5-1-四段阶梯-不是六段">3.5.1 四段阶梯（不是六段）</a><a class="l3" href="#3-5-2-中考普职分流-中国最独特的机制">3.5.2 ⭐ 中考普职分流：中国最独特的机制</a><a class="l3" href="#3-5-3-五条路径-四档技能">3.5.3 五条路径 → 四档技能</a><a class="l3" href="#3-5-4-玩家的决策-普职比-一个真实的两难">3.5.4 ⭐ 玩家的决策：普职比，一个真实的两难</a><a class="l3" href="#3-5-5-关键简化-不跟踪个体教育路径">3.5.5 ⚠ 关键简化：不跟踪个体教育路径</a><a class="l3" href="#3-5-6-学校的两种-配建-vs-重点">3.5.6 ⭐ 学校的两种：配建 vs 重点</a><a class="l3" href="#3-5-7-验收点">3.5.7 验收点</a><a class="l2" href="#三-六-补习班与放学小吃摊-中国街头最真实的两种-非正式设施-2026-11-18">三·六、补习班与放学小吃摊：中国街头最真实的两种"非正式设施"（2026-11-18）</a><a class="l3" href="#3-6-1-补习班-三种形态-正好对应三种用地">3.6.1 补习班：三种形态，正好对应三种用地</a><a class="l3" href="#3-6-2-补习班产生的三件事">3.6.2 补习班产生的三件事</a><a class="l3" href="#3-6-3-一个真实的社会张力-可选机制">3.6.3 ⭐ 一个真实的社会张力（可选机制）</a><a class="l3" href="#3-6-4-放学小吃摊-纯视觉-但必须有">3.6.4 放学小吃摊：纯视觉，但必须有</a><a class="l3" href="#3-6-5-验收点">3.6.5 验收点</a><a class="l2" href="#四-市政基础设施-按-看不看得见-分两类">四、市政基础设施：按"看不看得见"分两类</a><a class="l3" href="#4-0-分界线-可见的才值得画">4.0 分界线：可见的才值得画</a><a class="l3" href="#4-1-电力网络-本篇最重的一块">4.1 电力网络（本篇最重的一块）</a><a class="l4" href="#四级杆塔-对应不同容量与时代">四级杆塔（对应不同容量与时代）</a><a class="l4" href="#网络规则-三条">网络规则（三条）</a><a class="l3" href="#4-2-供水-一条链-不是一滴水">4.2 供水：一条链，不是一滴水</a><a class="l3" href="#4-3-污水-必须在下游">4.3 污水：必须在下游</a><a class="l3" href="#4-4-通信-基站是可见的">4.4 通信：基站是可见的</a><a class="l3" href="#4-5-为什么电力不能也简化成容量法">4.5 为什么电力不能也简化成容量法</a><a class="l3" href="#4-6-供热-南方没有-北方是命-2026-11-27-补">4.6 供热：南方没有，北方是命（2026-11-27 补）</a><a class="l3" href="#4-7-燃气-一条更长的链-且冬季保供">4.7 燃气：一条更长的链，且冬季保供</a><a class="l3" href="#4-8-拉链路-管网与道路必须同期施工-这是最中国的一条">4.8 ⭐ "拉链路"：管网与道路必须同期施工（这是最中国的一条）</a><a class="l2" href="#五-数据契约">五、数据契约</a><a class="l3" href="#5-1-结构">5.1 结构</a><a class="l3" href="#5-2-bus-key">5.2 bus key</a><a class="l3" href="#5-3-config-config-sim-services-json">5.3 config（config/sim/services.json）</a><a class="l2" href="#六-验收点">六、验收点</a><a class="l3" href="#6-1-文件数说明-已定拆系统-r15">6.1 文件数说明：已定拆系统（R15）</a><a class="l2" href="#七-待定">七、待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

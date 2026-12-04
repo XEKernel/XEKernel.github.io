@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -159,7 +167,7 @@
 <p>⚠ <strong>服务设施最容易被 AI 画成"通用公共建筑"</strong>（一堆玻璃盒子）。<strong>每型必须在提示词里锁死 2 个不可省的形制特征</strong>： 消防站 = 红色车库门 + 训练塔；派出所 = 蓝白配色 + 院墙岗亭；小学 = 塑胶跑道 + 校门。</p>
 <hr>
 <h2 id="六-批量生成配额-建议">六、批量生成配额（建议）</h2>
-<blockquote>⚠ <strong>完整清单（257 类 / 18 组）与总量（≈723 个资产）见 <code>15-model-inventory.md</code></strong>；<br>体积不再设上限，改为<strong>四档精度 + 玩家自选</strong>（<code>15</code> §5.2–5.3）。<br>下面这张表只管一件事：<strong>每类先做几个变体就够"不重样"</strong>。</blockquote>
+<blockquote>⚠ <strong>完整清单（271 类 / 18 组）与总量（≈730 个资产）见 <code>15-model-inventory.md</code></strong>；<br>体积不再设上限，改为<strong>四档精度 + 玩家自选</strong>（<code>15</code> §5.2–5.3）。<br>下面这张表只管一件事：<strong>每类先做几个变体就够"不重样"</strong>。</blockquote>
 <div class="tw"><table><thead><tr><th>类型</th><th>原型数</th><th>每原型变体</th><th>合计</th><th>备注</th></tr></thead><tbody><tr><td>住宅</td><td>4（板/塔/洋房/联排）</td><td>5</td><td><strong>20</strong></td><td>覆盖 4 个 <code>code_era</code></td></tr><tr><td>工业</td><td>4（钢架/多层/装置区/仓储）</td><td>4</td><td><strong>16</strong></td><td>按工艺组合区分</td></tr><tr><td>商业</td><td>4（街铺/百货/mall/综合体）</td><td>4</td><td><strong>16</strong></td><td>街铺要 6 间混排</td></tr><tr><td>服务</td><td>9（上表）</td><td>2</td><td><strong>18</strong></td><td>每型 2 个变体够用</td></tr><tr><td>市政</td><td>4（变电站/供热站/污水厂/垃圾站）</td><td>2</td><td><strong>8</strong></td><td>形体差异小</td></tr><tr><td><strong>合计</strong></td><td></td><td></td><td><strong>78</strong></td><td>每个 ≤ 5 MB ⇒ 资产包 ≤ 390 MB（可压）</td></tr></tbody></table></div>
 <p>⚠ 78 个是<strong>起步集</strong>。<code>11-scale</code> 说全图 5–15 万栋建筑，但那是<strong>实例</strong>；原型 78 个 + 参数化微调（层数/进深/材质）足够撑住"不重样"的观感。</p>
 <hr>
@@ -182,7 +190,7 @@
 <p>⚠ <strong>光写 "photorealistic / 写实风格" 是无效的</strong>——那是风格词，不改变材质与几何。 必须写<strong>物理事实</strong>：有什么污渍、在哪个位置、多深。</p>
 <p>⚠ 补充第四条（住宅类必写）：<strong>"空调外机凌乱外挂，位置毫无规律"</strong>。 这是中国住宅立面的第一识别特征，一栋 11 层板楼正面能数出 30–60 台。</p>
 <h3 id="8-4-目标档位-避免无限返工">8.4 目标档位（避免无限返工）</h3>
-<div class="tw"><table><thead><tr><th>档</th><th>能否达到</th></tr></thead><tbody><tr><td><strong>照片级</strong>（分辨不出是渲染）</td><td>❌ 257 类不可能；只给 3–5 个地标用扫描/照片重建</td></tr><tr><td><strong>写实游戏资产</strong>（CS2 / Anno 级）</td><td>✅ <strong>目标</strong>，靠 <code>realism-spec</code> 的 L1+L2+L3</td></tr><tr><td>精致动画（第一批现状）</td><td>❌</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>档</th><th>能否达到</th></tr></thead><tbody><tr><td><strong>照片级</strong>（分辨不出是渲染）</td><td>❌ 271 类不可能；只给 3–5 个地标用扫描/照片重建</td></tr><tr><td><strong>写实游戏资产</strong>（CS2 / Anno 级）</td><td>✅ <strong>目标</strong>，靠 <code>realism-spec</code> 的 L1+L2+L3</td></tr><tr><td>精致动画（第一批现状）</td><td>❌</td></tr></tbody></table></div>
 <p>⚠ 一个反直觉但重要的判断：<strong>俯视视角下，L3（不整齐+生活痕迹）比 L2（贴图精度）更重要。</strong> 玩家离建筑 100 m 时看不清砖缝，但<strong>一眼能看出"这排楼太整齐了"</strong>。 <strong>所以只能先做一件事时，先做 L3。</strong></p>
 <h3 id="8-5-验收">8.5 验收</h3>
 <p>脚本：<code>bench/check_realism.py</code>（R-1~R-8）——查 normal/ORM 存在、材质参数不得与同批完全相同、饱和度、明度标准差。 人眼：<code>realism-spec.md</code> §8.2 的 V-1~V-6（最省时间的是 V-6：<strong>把图缩到 25% 再看，还像建筑吗</strong>）。</p>
@@ -191,7 +199,7 @@
 <h3 id="9-1-材质分区-6-个-且命名固定">9.1 材质分区 ≤ 6 个，且命名固定</h3>
 <p>每个模型必须按部位分成<strong>不超过 6 个材质槽</strong>，槽名固定为：</p>
 <div class="tw"><table><thead><tr><th>槽名</th><th>放什么</th><th>举例</th></tr></thead><tbody><tr><td><code>body</code></td><td>主体墙面</td><td>真石漆、彩钢板、瓷砖</td></tr><tr><td><code>roof</code></td><td>屋顶/女儿墙压顶</td><td>瓦、卷材、彩钢</td></tr><tr><td><code>base</code></td><td>底部/裙房/门厅</td><td>石材裙房、卷帘门</td></tr><tr><td><code>glass</code></td><td>窗与玻璃</td><td>窗、幕墙、橱窗</td></tr><tr><td><code>metal</code></td><td>金属构件</td><td>栏杆、雨棚、货梯</td></tr><tr><td><code>sign</code></td><td>招牌/标识</td><td>店招、厂名、路名牌</td></tr></tbody></table></div>
-<p>⚠ <strong>为什么必须命名固定</strong>：T3/T4 降级时要按槽取色、按面积合并。槽名乱了，降级只能靠人工一栋栋配， 238 类没有可能手工维护。</p>
+<p>⚠ <strong>为什么必须命名固定</strong>：T3/T4 降级时要按槽取色、按面积合并。槽名乱了，降级只能靠人工一栋栋配， 271 类没有可能手工维护。</p>
 <h3 id="9-2-每个槽必须给一个-hex-主色">9.2 每个槽必须给一个 hex 主色</h3>
 <ul><li>导出时附一份极小的元数据（贴在 <code>.glb</code> 同级，或写进 glTF 的 <code>extras</code>）：</li></ul>
 <p>  ``<code>json   { "slots": { "body": "#d8cfc0", "roof": "#5b5b5b", "glass": "#7fa8c9", "sign": "#c62828" } }   </code>``</p>

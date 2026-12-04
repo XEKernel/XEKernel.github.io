@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,11 +76,17 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 资产与建模</div><h1 id="建模组工作总纲-2026-11-24-重写">建模组工作总纲（2026-11-24 重写）</h1>
-<blockquote>🅰 <strong>本文是「规则总纲」</strong>（提示词模板、负向词库、翻车清单）——给建模组<strong>边做边查</strong>。<br>🅱 <strong>要「一次性粘给建模 AI」的总指令，在 <code>docs/prompts/for-modeling-ai.md</code></strong>。<br>⚠ 不要拿本文整篇去当 prompt：它太长，且含大量"为什么"，粘过去会稀释重点。</blockquote>
+<blockquote>🅰 <strong>本文是「规则总纲」</strong>（提示词模板、负向词库、翻车清单）——给建模组<strong>边做边查</strong>。<br>🅱 <strong>要「一次性粘给建模 AI」的总指令，在 <code>docs/prompts/for-modeling-ai.md</code></strong>。<br>🅲 <strong>要「现在做什么、什么顺序」看 <code>modeling-backlog.md</code></strong>；逐件规格 <code>batch-01</code> / <code>batch-02</code> / <strong><code>batch-03</code>（2026-12-01 新增）</strong>。<br>⚠ 不要拿本文整篇去当 prompt：它太长，且含大量"为什么"，粘过去会稀释重点。</blockquote>
 <blockquote><strong>为什么重写</strong>：第一批 8 个模型技术项全过（槽名/单体/降级都对），但开发者一看就说<br>「像动画片里面的一样」，要求「几乎要跟现实的一样」。<br>旧版提示词有三个病，<strong>只改文案治不好</strong>：<br>① 写着<code>【相机】等轴测视角，浅灰底，无环境</code> —— 这条本身就在要求<strong>无光照出图</strong>；<br>② <code>【材质】白瓷砖+水泥抹灰</code> —— 只给材料名，<strong>没给 PBR 数值、没要求法线</strong>；<br>③ <code>【细节】女儿墙压顶、门口台阶</code> —— 只列构件，<strong>不说"多脏、哪里不齐"</strong>。<br>所以这次重写的是<strong>三件事一起</strong>：提示词结构 + 技术要求 + 验收标准。<br>只改其中一件，结果不会变。</blockquote>
 <hr>
 <h2 id="一-这份文件怎么用">一、这份文件怎么用</h2>

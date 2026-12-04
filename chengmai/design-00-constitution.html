@@ -14,8 +14,10 @@
   </div>
 </div>
 <div class="shell">
-  <nav class="nav"><div class="grp">入门</div>
-<a href="NEXT.html" title="NEXT · 新会话开工指南（V0 村庄）">NEXT · 新会话开工指南（V0 村庄）</a>
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="INDEX.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -74,6 +76,12 @@
 <a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
 <a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
 <a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a></nav>
@@ -90,8 +98,8 @@
 <p><strong>新增系统前必须先删掉一个旧的，或证明它是现有系统的子模块。</strong> （v1 的 16 个系统平铺，就是乱的根源。）</p>
 <blockquote><strong>2026-11-15 从 7 改为 8（R15）。</strong> 新增 <code>utility</code>（市政：电 / 水 / 污水 / 通信 / 燃气）。<br>理由不是"想加"，而是<strong>旧边界画错了</strong>：基础设施有 6 个子领域、三种数据结构<br>（图 / 链 / 点），塞进 <code>services</code> 要 7 个文件，超过 DG5 的 3 个上限。<br>更硬的理由是<strong>时序</strong>：市政必须在 <code>zoning</code> 之前算（决定这块地能不能建设），<br>排在 <code>finance</code> 之后等于用今年的水电决定去年的楼能不能盖。<br>8 个仍是收敛后的数量（v1 是 16 个）。</blockquote>
 <hr>
-<h2 id="二-五-语言分工-r19">二·五、语言分工（R19）</h2>
-<div class="tw"><table><thead><tr><th>层</th><th>语言</th></tr></thead><tbody><tr><td><code>scripts/sim/</code> · <code>core/</code></td><td><strong>C#（<code>.cs</code>）</strong></td></tr><tr><td><code>view/</code> · <code>ui/</code> · <code>tools/</code></td><td><strong>GDScript（<code>.gd</code>）</strong></td></tr></tbody></table></div>
+<h2 id="二-五-语言分工-r19-修正为-r37-全-c">二·五、语言分工（R19 修正为 R37：全 C#）</h2>
+<div class="tw"><table><thead><tr><th>层</th><th>语言</th></tr></thead><tbody><tr><td><code>scripts/sim/</code> · <code>core/</code></td><td><strong>C#（<code>.cs</code>）</strong></td></tr><tr><td><code>view/</code> · <code>ui/</code> · <code>tools/</code></td><td><strong>C#（<code>.cs</code>）</strong> —— R37 起不再用 GDScript</td></tr></tbody></table></div>
 <p><strong>三条硬约束（实测得出，不是风格偏好）</strong>：</p>
 <div class="tw"><table><thead><tr><th>#</th><th>约束</th><th>违反的后果</th></tr></thead><tbody><tr><td><strong>L6</strong></td><td><strong><code>sim/</code> 里禁用 <code>Vector3</code>，空间用 <code>float[]</code> / <code>int[]</code></strong></td><td>慢 21 倍（<code>Vector3</code> 走引擎 API，一样过 interop）</td></tr><tr><td><strong>L7</strong></td><td><strong><code>MultiMesh</code> 一律用 <code>Buffer</code> 批量写，禁用逐个 <code>SetInstanceTransform</code></strong></td><td>慢 9 倍（每次跨 C#/C++ 边界约 90 ns）</td></tr><tr><td><strong>L8</strong></td><td><strong>跨语言只传整块数组，不逐个传</strong></td><td>每元素一次 interop，把 C# 的优势吃光</td></tr></tbody></table></div>
 <p>⚠ <strong>L6 与 §四"空间用整数坐标"是同一件事的两面</strong>：§四 说"不许用引擎类型"， L6 说"不用就会慢 21 倍"。<strong>两条规则互为证明。</strong></p>
@@ -127,7 +135,7 @@
 <hr>
 <h2 id="六-契约检查-tools-check_contract-gd-必须查这九条">六、契约检查：tools/check_contract.gd 必须查这九条</h2>
 <p>B1 就要把这个脚本写出来，之后每一批都要跑。<strong>它不通过，这一批不算完成。</strong></p>
-<div class="tw"><table><thead><tr><th>#</th><th>检查什么</th><th>对应</th></tr></thead><tbody><tr><td>1</td><td><code>sim/</code> 里的跨系统引用只出现在 <code>bus</code>，<strong>没有 <code>get_node("../")</code></strong></td><td>L3</td></tr><tr><td>2</td><td><code>sim/</code> 里<strong>没有</strong> <code>view/</code> <code>ui/</code> 的 import</td><td>L2</td></tr><tr><td>3</td><td><code>sim/</code> 里<strong>没有</strong> <code>Node3D</code> <code>Vector3</code> <code>MultiMesh</code> <code>get_viewport</code> <code>Input</code></td><td>§四</td></tr><tr><td>4</td><td><code>sim/</code> 里<strong>没有</strong> <code>visual_day_phase</code>（只有 <code>traffic</code> 可读 <code>time_slot</code>）</td><td>R13</td></tr><tr><td>5</td><td><strong>没有魔法数字</strong>：<code>sim/</code> 里出现的常量必须在 <code>config/sim/*.json</code> 有对应项</td><td>L5</td></tr><tr><td>6</td><td><code>ls scripts/sim/</code> <strong>恰为 8 个目录</strong></td><td>DG4</td></tr><tr><td>6b</td><td><strong><code>sim/</code> 与 <code>core/</code> 里没有 <code>.gd</code>，<code>view/</code> <code>ui/</code> <code>tools/</code> 里没有 <code>.cs</code></strong></td><td>R19</td></tr><tr><td>6c</td><td><strong><code>sim/</code> 里没有 <code>Vector3</code>，<code>MultiMesh</code> 调用没有逐个写</strong></td><td>L6 / L7</td></tr><tr><td>7</td><td>每个系统目录<strong>文件数 ≤ 3</strong></td><td>DG5</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>#</th><th>检查什么</th><th>对应</th></tr></thead><tbody><tr><td>1</td><td><code>sim/</code> 里的跨系统引用只出现在 <code>bus</code>，<strong>没有 <code>get_node("../")</code></strong></td><td>L3</td></tr><tr><td>2</td><td><code>sim/</code> 里<strong>没有</strong> <code>view/</code> <code>ui/</code> 的 import</td><td>L2</td></tr><tr><td>3</td><td><code>sim/</code> 里<strong>没有</strong> <code>Node3D</code> <code>Vector3</code> <code>MultiMesh</code> <code>get_viewport</code> <code>Input</code></td><td>§四</td></tr><tr><td>4</td><td><code>sim/</code> 里<strong>没有</strong> <code>visual_day_phase</code>（只有 <code>traffic</code> 可读 <code>time_slot</code>）</td><td>R13</td></tr><tr><td>5</td><td><strong>没有魔法数字</strong>：<code>sim/</code> 里出现的常量必须在 <code>config/sim/*.json</code> 有对应项</td><td>L5</td></tr><tr><td>6</td><td><code>ls scripts/sim/</code> <strong>恰为 8 个目录</strong></td><td>DG4</td></tr><tr><td>6b</td><td><strong>工程脚本一律 <code>.cs</code></strong>；遗留 <code>.gd</code> 必须登记在 <code>tools/gd_migration_allowlist.json</code>，且清单<strong>只减不增</strong></td><td>R37</td></tr><tr><td>6c</td><td><strong><code>sim/</code> 里没有 <code>Vector3</code>，<code>MultiMesh</code> 调用没有逐个写</strong></td><td>L6 / L7</td></tr><tr><td>7</td><td>每个系统目录<strong>文件数 ≤ 3</strong>；<strong><code>road/</code> 例外 ≤ 8</strong>（一个文件一件事）</td><td>DG5 / <strong>R38</strong></td></tr></tbody></table></div>
 <p>⚠ 第 5 条只能做<strong>启发式</strong>（扫数字字面量），会有误报，允许白名单，但<strong>白名单每加一条要写理由</strong>。</p>
 <hr>
 <h2 id="七-开工顺序-不可跳步">七、开工顺序（不可跳步）</h2>
@@ -141,7 +149,11 @@
 <p>  ① §四 重写：空间表示从"整数格坐标"改为 <strong><code>parcel_id</code> + int32 分米坐标 + 50 m 派生栅格索引</strong>   （R6 要求，原来的写法与多边形地块直接冲突）；   ② 新增 §六 <strong>契约检查七条</strong>（把 L1–L5 与 DG4/DG5 变成可执行的 <code>check_contract.gd</code> 检查项）；   ③ §七 开工顺序更新（B0 三项 → <code>core/</code> 5 文件 → B1），删掉过期的"Q1–Q4"引用。</p>
 <ul><li><strong>2026-11-15（二）</strong>：<strong>§二 系统数 7 → 8</strong>（新增 <code>utility</code>），<strong>§三 Tick 顺序加 <code>utility</code></strong>（置于 <code>zoning</code> 前）。</li></ul>
 <p>  依据 <code>decisions.md</code> <strong>R15</strong>（原 Q14）。同轮 DG4 判据改为「<code>ls scripts/sim/</code> = 8」。</p>
-<ul><li><strong>2026-11-15</strong>：首版（AI 起草，待开发者拍板）。</li></ul><div class="pager"><a href="DOCS.html">← 文档地图（按分类）</a><a href="decisions.html">v2 裁定记录 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-五条铁律">一、五条铁律</a><a class="l2" href="#二-系统数量冻结为-8">二、系统数量冻结为 8</a><a class="l2" href="#二-五-语言分工-r19">二·五、语言分工（R19）</a><a class="l2" href="#三-tick-顺序-冻结-不得各写各的">三、Tick 顺序（冻结，不得各写各的）</a><a class="l2" href="#四-模拟层不认识引擎-也不认识-格子">四、模拟层不认识引擎，也不认识「格子」</a><a class="l2" href="#五-裁定流程">五、裁定流程</a><a class="l2" href="#六-契约检查-tools-check_contract-gd-必须查这九条">六、契约检查：tools/check_contract.gd 必须查这九条</a><a class="l2" href="#七-开工顺序-不可跳步">七、开工顺序（不可跳步）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<ul><li><strong>2026-11-15</strong>：首版（AI 起草，待开发者拍板）。</li></ul>
+<ul><li><strong>2026-11-28</strong>：§二·五 语言分工由 R37 修正为<strong>全 C#</strong>（废除 view/ui/tools 用 GDScript），</li></ul>
+<p>  §六 第 6b 条改为棘轮式检查（遗留 <code>.gd</code> 白名单只减不增）。</p>
+<ul><li><strong>2026-11-29</strong>：§六 第 7 条按 <strong>R38</strong> 放开 <code>road/</code> 上限（3 → 8，其余目录不变），</li></ul>
+<p>  理由：<code>road_graph.cs</code> 已 2217 行、五件事挤一份，再叠 T17/T18/T22 会到 3000 行。</p><div class="pager"><a href="DOCS.html">← 文档地图（按分类）</a><a href="decisions.html">v2 裁定记录 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-五条铁律">一、五条铁律</a><a class="l2" href="#二-系统数量冻结为-8">二、系统数量冻结为 8</a><a class="l2" href="#二-五-语言分工-r19-修正为-r37-全-c">二·五、语言分工（R19 修正为 R37：全 C#）</a><a class="l2" href="#三-tick-顺序-冻结-不得各写各的">三、Tick 顺序（冻结，不得各写各的）</a><a class="l2" href="#四-模拟层不认识引擎-也不认识-格子">四、模拟层不认识引擎，也不认识「格子」</a><a class="l2" href="#五-裁定流程">五、裁定流程</a><a class="l2" href="#六-契约检查-tools-check_contract-gd-必须查这九条">六、契约检查：tools/check_contract.gd 必须查这九条</a><a class="l2" href="#七-开工顺序-不可跳步">七、开工顺序（不可跳步）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>
