@@ -1,7 +1,7 @@
 /* 城脉文档站 —— 令牌来自 config/ui/theme.json，不硬编码 */
 :root{
   --bg:#12161c; --sf:#1a1f27; --tx:#f0ede8; --tx-t:#f7f2e8;
-  --tx2:rgba(255,255,255,0.58); --tx3:rgba(255,255,255,0.34); --line:rgba(255,255,255,0.075); --ac:#d2382c;
+  --tx2:rgba(255,255,255,0.58); --tx3:rgba(255,255,255,0.46); --line:rgba(255,255,255,0.14); --ac:#d2382c;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
   --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI Emoji","Apple Color Emoji",system-ui,sans-serif;
   --w-nav:264px; --w-toc:212px;

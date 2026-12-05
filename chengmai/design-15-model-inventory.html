@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -259,7 +262,7 @@
 <p>⚠ <strong>统计一下</strong>：① 专属 <strong>约 26 个门类</strong>、② 通用壳 <strong>约 12 个门类</strong>、③ 只登记 <strong>3 个</strong>。 ⇒ <strong>41 大类全覆盖，但工业模型总量只增加 0 个</strong>——② 用的是已有的 <code>factory</code> 壳， 靠<strong>招牌（<code>config/art/shopsigns.json</code>）+ 1–2 个特征件</strong>区分。</p>
 <p>⭐ <strong>这是"门类齐全"的正确做法</strong>：玩家在工业区里看到的是"一栋栋厂房 + 各不相同的厂名招牌 + 偶发的烟囱/罐区/料棚"， 而不是"41 种完全不同的建筑"。真实工业区本来就是这个密度感——<strong>招牌比形体更能区分厂子</strong>。</p>
 <p>⚠ 但有三类<strong>不许走通用壳</strong>（必须专属，否则整片工业区失去识别度）： <strong>高炉/炼化/水泥窑</strong>（天际线）、<strong>船台龙门吊</strong>（体量压倒一切）、<strong>发电厂</strong>（冷却塔/烟囱/风机）。 判据回到 <code>15</code> §四：<strong>"沿某条线重复出现的东西不该是独立模型"，但"一座就能定义一片天际线的东西必须有专属模型"</strong>。</p>
-<p>⚠ 与 <code>03-zoning</code> §2.3 的关系：那里是<strong>用地门类（M0–M4，决定能建什么、税收多少）</strong>； 这里是<strong>行业大类（GB/T 4754，决定长什么样）</strong>。两套编码<strong>多对多</strong>，映射表在 <code>config/sim/industry_map.json</code>（V1 落地，见 <code>20-economy</code> §四）。</p>
+<p>⚠ 与 <code>03-zoning</code> §2.3 的关系：那里是<strong>用地门类（M0–M4，决定能建什么、税收多少）</strong>； 这里是<strong>行业大类（GB/T 4754，决定长什么样）</strong>。两套编码<strong>多对多</strong>，映射表在 <code>config/sim/industry_map.json</code>（⬜ <strong>待建</strong> · V1 落地，见 <code>20-economy</code> §四）。</p>
 <p>⚠ 另外保留一个<strong>通用壳</strong> <code>factory</code>（标准厂房/仓储）：小城镇与开发区里大量"说不清是哪一门类"的      方盒子厂房都用它，避免为每个门类都做小厂变体。</p>
 <h4 id="3-10-1-厂区规模差三个数量级-镇海炼化不是-大一点的厂房">3.10.1 ⚠ 厂区规模差三个数量级（镇海炼化不是"大一点的厂房"）</h4>
 <blockquote>开发者：「一些厂区规模十分巨大，比如现实的镇海炼化这些。」</blockquote>

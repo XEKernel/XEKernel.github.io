@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -130,7 +133,7 @@
 <hr>
 <h2 id="四-道路与桥隧造价-万元-km">四、道路与桥隧造价（万元 / km）</h2>
 <div class="tw"><table><thead><tr><th>类型</th><th>造价</th><th>材料消耗</th></tr></thead><tbody><tr><td><strong>支路</strong>（7–9 m 宽）</td><td><strong>300–800</strong></td><td>沥青混合料 400–600 t/km</td></tr><tr><td><strong>次干</strong>（20–30 m）</td><td>1500–3000</td><td>1200–1800 t/km</td></tr><tr><td><strong>主干</strong>（40–50 m）</td><td>3000–6000</td><td>2500–3500 t/km</td></tr><tr><td><strong>快速路</strong>（含立交）</td><td><strong>8000–20000</strong></td><td>4000–6000 t/km + 桥梁段另计</td></tr><tr><td><strong>高速</strong>（平原）</td><td>8000–15000</td><td>同上</td></tr><tr><td>跨河桥（每 m² 桥面）</td><td><strong>3000–8000</strong></td><td>钢/预应力混凝土</td></tr><tr><td><strong>地铁（地下）</strong></td><td><strong>50000–100000</strong></td><td>每 km 约 5–10 亿</td></tr><tr><td>地铁站（每座）</td><td>15000–30000</td><td>—</td></tr></tbody></table></div>
-<p>⚠ <strong>桥隧是超线性的</strong>（<code>02</code> §3.7.2 已定）：跨度翻倍造价可能翻三倍。这里给的是"常规跨"单价。</p>
+<p>⚠ <strong>桥隧是超线性的</strong>（<code>02</code> §3.7.2 · <strong>R39</strong>）：<strong>造价倍数 = 基准价 × (跨度 ÷ 基准跨径) ^ 指数</strong>， <code>road.json</code> 的 <code>bridge.cost_model</code> = 100 m / ×8 / 指数 1.8（主梁 ∝ 跨² 权重 0.6 + 塔缆 ∝ 跨^1.5 权重 0.4）。 ⇒ <strong>100 m ×8 · 200 m ×27.9 · 400 m ×97.0 · 900 m ×417.6</strong>；跨径翻倍 = ×3.48（RD21 要求 ≥ ×2.5）。 ⚠ 上表的"跨河桥（每 m² 桥面）"是<strong>【量级】参照</strong>，不是可执行单价 —— <strong>可执行口径以 <code>road.json</code> 的 <code>bridge.cost_model</code> 为准</strong>， 本表不再维护"每档 [min,max] 区间"（旧 <code>cost_mult</code> 字段已删）。曲线<strong>无上界</strong>，大跨会贵得离谱，这是有意的（让玩家去找最窄的过江点）。</p>
 <p>⚠ <strong>沥青 vs 水泥的造价差</strong>（<code>23</code> §4.3.2 的 ×1.0 / ×0.7）与这里的量级一致： 水泥路面便宜约 30%，但要等养护。</p>
 <hr>
 <h2 id="五-市政管网造价与容量">五、市政管网造价与容量</h2>
@@ -173,18 +176,20 @@
 <hr>
 <h2 id="九-与现有系统的接口">九、与现有系统的接口</h2>
 <div class="tw"><table><thead><tr><th>方向</th><th>谁读谁</th><th>内容</th></tr></thead><tbody><tr><td>建设造价 → <code>06</code></td><td><code>06</code> 读本篇表</td><td>提交规划时一次性扣（<code>23</code> §2.2）</td></tr><tr><td>材料消耗 → <code>05</code></td><td><code>05</code> 读本篇系数</td><td><code>zoning.material_demand</code> = 在建面积 × 系数</td></tr><tr><td>维护费 → <code>06</code></td><td><code>06</code> 按月扣</td><td>存量 × 费率 × 老化</td></tr><tr><td>服务运营 → <code>06</code> + <code>05</code></td><td><code>06</code> 扣钱，<code>05</code> 记岗位</td><td>学校医院的人员编制</td></tr><tr><td><code>utility</code> 容量 → <code>zoning</code></td><td><code>zoning</code> 读</td><td>有无水电气决定地块能否生长</td></tr></tbody></table></div>
-<p>⚠ <strong>造价一律从 <code>config/sim/cost.json</code> 读</strong>，不许在代码里写数字（宪法 §六）。</p>
+<p>⚠ <strong>造价一律从 <code>config/sim/cost.json</code> 读</strong>，不许在代码里写数字（宪法 §六）。 ⚠ ⬜ <strong><code>config/sim/cost.json</code> 目前还不存在</strong>（2026-12-05 实测）—— 本篇 §十 是它的<strong>数值权威</strong>； 已落地的只有 <code>config/sim/road.json</code> 的 <code>cost</code> 段（道路<strong>可执行副本</strong>，其 <code>_note</code> 明写「数值权威在 25-cost」）。见 <code>gaps.md</code> <strong>G21</strong>。</p>
 <hr>
 <h2 id="十-数据契约">十、数据契约</h2>
-<p><code>config/sim/cost.json</code>：</p>
+<p><code>config/sim/cost.json</code>（⬜ <strong>待建</strong> · 2026-12-05 实测尚不存在）：</p>
 <pre class="code" data-lang="json"><code>{
   "_note": "全部为【量级】值，未核定额；仅供 B4 让数字动起来。禁止直接用于平衡调参",
   "region_cost_multiplier": { "village": 0.55, "town": 0.60, "county": 0.65, "city": 1.0 },
   "building_per_m2": { "brick": 2000, "frame": 2500, "shear_wall": 3000,
                        "steel_tower": 9000, "portal_frame": 1100, "podium": 3000 },
   "road_per_km_wan": { "L": 500, "M2": 2000, "M1": 4500, "H": 12000, "highway": 11000 },
-  "surface_factor": { "asphalt": 1.0, "concrete": 0.7, "gravel": 0.2 },
+  "surface_factor": { "asphalt": 1.0, "concrete": 0.7, "gravel": 0.2, "dirt": 0.1 },
+  "_surface_factor": "⚠ 2026-12-05 补第 4 档 dirt = 0.1（土路 · gaps.md G17 裁定的**初始手感值**，未核定额）；可执行副本在 config/sim/road.json 的 cost.surface_factor（**数组** [1.0, 0.7, 0.2, 0.1]，下标 = surface u8：0 沥青 / 1 水泥 / 2 砂石 / 3 土路）",
   "bridge_per_m2": 5000,
+  "_bridge_per_m2": "⚠【量级】参照。桥梁的可执行造价不在这里：走 config/sim/road.json 的 bridge.cost_model（R39 指数曲线，02 §3.7.2）",
   "pipe_per_km_wan": { "water": 450, "sewer": 650, "gas": 220,
                        "heat": 750, "power": 600, "telecom": 200 },
   "material_per_m2": { "concrete_m3": 0.35, "steel_t": 0.055, "cement_t": 0.22,

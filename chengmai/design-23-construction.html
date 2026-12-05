@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -204,7 +207,7 @@ T_收尾 = 4 + max(0, 层数 − 30) × 0.17       // 外立面、机电、场�
 <p>⚠ <strong>2026-11-26 修正：原来整张表慢了约 5 倍</strong>（主干 200 m/月 → 1 km 要 5 个月）。 开发者原话：「道路其实很快，得看规划，<strong>如果赶工期的话其实加班加点几天就能修一条路出来</strong>， 慢的话也要几个星期，<strong>道路我看到的基本不超过一个月就修好了，除非是高速</strong>。」</p>
 <p>⭐ <strong>道路是"弹性工期"，建筑是"刚性工期"</strong>：</p>
 <div class="tw"><table><thead><tr><th></th><th>道路</th><th>建筑</th></tr></thead><tbody><tr><td>正常</td><td>2–4 周 / km</td><td>见 §4.1 公式</td></tr><tr><td><strong>赶工</strong>（加钱 + 加班）</td><td><strong>最快可到 1 周以内</strong></td><td>主体可略快，但<strong>地基无法赶</strong>（混凝土养护、降水、监测都要时间）</td></tr></tbody></table></div>
-<p>⚠ <strong>赶工机制</strong>（<code>config/sim/construction.json</code>，实现推 V1）：投入造价 ×1.5 ⇒ 工期 ×0.6； ×2.5 ⇒ ×0.4。<strong>只对道路与场地工程有效，对基坑与地下室无效</strong>—— 因为后者卡在物理过程（养护、降水），不是人力。 ⚠ 同样<strong>【推测】</strong>：不建模拆迁延误（<code>03</code> §3.7 有征地成本，但没有"钉子户拖三年"）——那是另一个系统。</p>
+<p>⚠ <strong>赶工机制</strong>（<code>config/sim/construction.json</code> · ⬜ <strong>待建</strong>，实现推 V1）：投入造价 ×1.5 ⇒ 工期 ×0.6； ×2.5 ⇒ ×0.4。<strong>只对道路与场地工程有效，对基坑与地下室无效</strong>—— 因为后者卡在物理过程（养护、降水），不是人力。 ⚠ 同样<strong>【推测】</strong>：不建模拆迁延误（<code>03</code> §3.7 有征地成本，但没有"钉子户拖三年"）——那是另一个系统。</p>
 <h3 id="4-3-1-铁路与轨道交通-工期对长度不敏感">4.3.1 铁路与轨道交通（工期对长度<strong>不敏感</strong>）</h3>
 <p>⭐ <strong>关键认识</strong>：线性工程可以<strong>多标段同时施工</strong>，所以工期近似常数，而不是"长度 ÷ 速度"。</p>
 <p>真实样本（2026-11-26 开发者提供）：</p>

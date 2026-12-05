@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -134,12 +137,12 @@
 <h2 id="9-缺数据时怎么降级-system-boundaries-4-5">9 · 缺数据时怎么降级（system-boundaries §4.5）</h2>
 <p>无（本系统是全图空间真值的源头）</p>
 <p>⚠ <strong>绝不用 0 兜底</strong>：<code>null</code>（没有）≠ <code>0</code>（有，但是零）。</p>
-<h2 id="10-当前状态-2026-12-04">10 · 当前状态（2026-12-04）</h2>
-<p>🧪 <strong>已实现 · 待验收</strong>（R44；断言 419 条全绿，但开发者实机验收 §一 为空）：SoA 三表 / 建段·拆分·级联删除 / 路口凸包 / DCEL 求面 / 造价 / 存档 <code>FORMAT_VERSION=5</code> / 可达性场 / 转角校验 + 自动插 Bend / Lv2 车道连接推导 / corridor 走廊 / 桥隧几何 / 渲染合批。 断言 <strong><code>R1</code>–<code>R32</code> 共 40 余组 419 条 0 失败</strong>（见 <code>bench/coretest</code>）。</p>
-<p>🟡 <strong>仍欠</strong>：R41 <code>village</code> 档（规则已定未实现）· R39 造价改物理量指数 · R40 <code>max_block_faces</code> 真生效 · RD15/RD17 的 UV 与顶点计数</p>
+<h2 id="10-当前状态-2026-12-05">10 · 当前状态（2026-12-05）</h2>
+<p>🧪 <strong>已实现 · 待验收</strong>（R44；断言 491 条全绿，但开发者实机验收 §一 为空）：SoA 三表 / 建段·拆分·级联删除 / 路口凸包 / DCEL 求面 / 造价 / 存档 <code>FORMAT_VERSION=5</code> / 可达性场 / 转角校验 + 自动插 Bend / Lv2 车道连接推导 / corridor 走廊 / 桥隧几何 / 渲染合批 / <strong>R41 <code>village</code> 档 / R39 桥造价指数 / R40 面数预算 / RD15 弧长 UV / RD17 顶点估算</strong>。 断言 <strong><code>R1</code>–<code>R36</code> 共 45 组 491 条 0 失败</strong>（见 <code>bench/coretest</code>）。</p>
+<p>🟡 <strong>仍欠</strong>（2026-12-05 独立复核）：<strong>短桥造价倍数无下界</strong>（已裁定 A：加下界 ×5）· <strong>村道「土路/砂石/水泥三档路面」只落在注释</strong>（默认路面待开发者定）· <strong>中心线 6 m 阈值接错宽度口径</strong>（应按车行道宽）⇒ 派工单 <code>../prompts/road-fix-01.md</code>，缺口登记 <code>../gaps.md</code> <strong>G16–G20</strong>。 RD17 只有估算、渲染层未切档（实机约超预算 10 倍，取舍与预算口径见 <code>../design/19-tradeoffs.md</code> A23）⇒ 只能算 <code>🟡 部分实现</code>。<strong>T20 真旧档</strong>仍 ⛔（需开发者提供 2026-11-24 的 V3 存档）。</p>
 <h2 id="11-开工前必读三件套">11 · 开工前必读三件套</h2>
 <ol><li><code>../../README.md</code> §三（判据）+ §七（目录约定）</li><li><code>../design/system-boundaries.md</code> 本系统那一节</li><li><code>../design/09-core-tick.md</code> §7.4（已实现接口，别重造）</li></ol>
-<p>设计细节：<code>../design/02-road.md</code></p><div class="pager"><a href="contracts-population.html">← 契约卡 · 人口与家庭（population）</a><a href="contracts-services.html">契约卡 · 公共服务（services） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#1-一句话">1 · 一句话</a><a class="l2" href="#2-拥有什么-唯一写入者">2 · 拥有什么（唯一写入者）</a><a class="l2" href="#3-读什么-含-滞后读-标记">3 · 读什么（含"滞后读"标记）</a><a class="l2" href="#4-写什么-bus-key">4 · 写什么（bus key）</a><a class="l2" href="#5-文件-c-road-上限-8-r38-例外-已用满">5 · 文件（C#；road/ 上限 8，R38 例外，已用满）</a><a class="l2" href="#6-频率">6 · 频率</a><a class="l2" href="#7-下游是谁">7 · 下游是谁</a><a class="l2" href="#8-验收断言">8 · 验收断言</a><a class="l2" href="#9-缺数据时怎么降级-system-boundaries-4-5">9 · 缺数据时怎么降级（system-boundaries §4.5）</a><a class="l2" href="#10-当前状态-2026-12-04">10 · 当前状态（2026-12-04）</a><a class="l2" href="#11-开工前必读三件套">11 · 开工前必读三件套</a></div></div></main>
+<p>设计细节：<code>../design/02-road.md</code></p><div class="pager"><a href="contracts-population.html">← 契约卡 · 人口与家庭（population）</a><a href="contracts-services.html">契约卡 · 公共服务（services） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#1-一句话">1 · 一句话</a><a class="l2" href="#2-拥有什么-唯一写入者">2 · 拥有什么（唯一写入者）</a><a class="l2" href="#3-读什么-含-滞后读-标记">3 · 读什么（含"滞后读"标记）</a><a class="l2" href="#4-写什么-bus-key">4 · 写什么（bus key）</a><a class="l2" href="#5-文件-c-road-上限-8-r38-例外-已用满">5 · 文件（C#；road/ 上限 8，R38 例外，已用满）</a><a class="l2" href="#6-频率">6 · 频率</a><a class="l2" href="#7-下游是谁">7 · 下游是谁</a><a class="l2" href="#8-验收断言">8 · 验收断言</a><a class="l2" href="#9-缺数据时怎么降级-system-boundaries-4-5">9 · 缺数据时怎么降级（system-boundaries §4.5）</a><a class="l2" href="#10-当前状态-2026-12-05">10 · 当前状态（2026-12-05）</a><a class="l2" href="#11-开工前必读三件套">11 · 开工前必读三件套</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

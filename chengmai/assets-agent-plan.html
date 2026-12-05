@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -156,6 +159,7 @@ render_preset.render("out/xxx_real.png", add_human_ref=True)</code></pre>
 <h3 id="3-5-验收">3.5 验收</h3>
 <pre class="code" data-lang="bash"><code>python bench/check_materials.py assets/materials</code></pre>
 <p>（该脚本由 SA-4 提供，见 §6.1；SA-1 交付前自测可以用 <code>matlib_manifest.json</code> 手查）</p>
+<p>⚠ ⬜ <strong>2026-12-05 实测：<code>bench/check_materials.py</code> 还不存在</strong>（<code>bench/</code> 下只有 <code>bench.py</code> / <code>check_assets.py</code> / <code>check_realism.py</code> / <code>glb_inventory.py</code> / <code>lint_docs.py</code>）；而 <code>prompts/roster.md</code> §四 写「任何线不许碰 <code>bench/check_*.py</code>」⇒ <strong>SA-4 被自己的派工单卡住</strong>（要它写的脚本，恰好是它不许碰的路径）。见 <code>gaps.md</code> <strong>G22</strong>。</p>
 <hr>
 <h2 id="四-sa-2-第一批返修-8-个">四、SA-2 第一批返修（8 个）</h2>
 <h3 id="4-1-任务边界">4.1 任务边界</h3>
@@ -190,7 +194,7 @@ python bench/check_realism.py assets/models</code></pre>
 <hr>
 <h2 id="六-sa-4-验收工具-独立-不参与制作">六、SA-4 验收工具（独立，不参与制作）</h2>
 <h3 id="6-1-要写的两个脚本">6.1 要写的两个脚本</h3>
-<p><strong><code>bench/check_materials.py</code></strong> —— 查材质库</p>
+<p><strong><code>bench/check_materials.py</code></strong> —— 查材质库（⬜ <strong>2026-12-05 实测：尚未存在</strong>；✅ <strong>已拍板：收回主会话写</strong> —— SA-4 <strong>不要自己写</strong>（<code>prompts/roster.md</code> §三 红线 3「任何线不许碰 <code>bench/check_*.py</code>」），交付前继续用 <code>matlib_manifest.json</code> 手查。见 <code>gaps.md</code> <strong>G22</strong>）</p>
 <div class="tw"><table><thead><tr><th>检查</th><th>判据</th></tr></thead><tbody><tr><td>M-1</td><td>每个材质有 albedo/normal/orm 三张</td></tr><tr><td>M-2</td><td>albedo 平均饱和度 ≤ 0.35</td></tr><tr><td>M-3</td><td>albedo 明度标准差 ≥ 0.04</td></tr><tr><td>M-4</td><td>glass rough ≤ 0.12</td></tr><tr><td>M-5</td><td>铝件 metal ≥ 0.85</td></tr><tr><td>M-6</td><td>无纯黑/纯白 albedo</td></tr><tr><td>M-7</td><td><code>manifest</code> 与 <code>.blend</code> 内容一致（材质名对得上）</td></tr></tbody></table></div>
 <p><strong><code>bench/check_realism.py</code></strong> —— 查模型（在 <code>check_assets.py</code> 之外新增，不替换）</p>
 <div class="tw"><table><thead><tr><th>检查</th><th>判据</th></tr></thead><tbody><tr><td>R-1</td><td>每个材质有 baseColor 贴图</td></tr><tr><td>R-2</td><td>≥1 个材质有 normal</td></tr><tr><td>R-3</td><td>≥1 个材质有 ORM</td></tr><tr><td>R-4</td><td><strong>同批模型的材质参数指纹不得完全相同</strong></td></tr><tr><td>R-5</td><td>glass rough ≤ 0.15</td></tr><tr><td>R-6</td><td>metal 槽 metal ≥ 0.7</td></tr><tr><td>R-7</td><td><code>checks/*_real.png</code> 存在</td></tr><tr><td>R-8</td><td><code>SOURCE.md</code> 含 normal/ORM 打包说明</td></tr></tbody></table></div>

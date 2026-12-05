@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" class="on" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -154,7 +157,7 @@
 <p><strong>SA-3 第二批新建 16 个</strong>（依赖 SA-1）</p>
 <ul><li>严格按 <code>batch-02.md</code> 与 <code>config/art/batch-02.json</code>；材质一律引用 <code>matlib</code></li><li>三条铁律：</li><li><strong>桥梁/隔音屏是模块件</strong>：长度沿 X、<strong>接缝在 ±X 两端</strong>、标准跨 30 m（隔音屏 4 m）。<strong>不许做整条 500 m 的桥</strong>（只能用一次）</li><li><strong>车轮是实体圆柱</strong>（贴图圆片侧看穿帮）；车窗是独立 glass 面</li><li><strong>标识双面可见 + 杆件独立</strong>（立杆与版面两个对象）</li><li>⚠ <strong>车辆的写实关键是"脏"</strong>：下裙边泥点、轮拱溅泥、轮毂内侧积灰。干净的 4.7 m 车漆在俯视下就是玩具车</li><li>⚠ 路口<strong>只做 2D 俯视 PNG 贴花</strong>（3/4/5+ 路各一档），<strong>不做路面模型</strong></li></ul>
 <p><strong>SA-4 验收工具（独立，不参与制作）</strong></p>
-<ul><li>写 <code>bench/check_materials.py</code>（查材质库）与 <code>bench/check_realism.py</code>（查模型，可能已有，先看）</li><li>⚠ <strong>不许改任何模型文件、不许降低阈值让检查通过</strong></li><li>输出统一 <code>PASS / WARN / FAIL</code> 三态 + 原因</li></ul>
+<ul><li>写 <code>bench/check_materials.py</code>（查材质库）与 <code>bench/check_realism.py</code>（查模型，可能已有，先看）</li><li>✅ **已拍板（2026-12-05）：<code>bench/check_*.py</code> 一律不由 A 线写<strong> —— 你</strong>不要<strong>新建或修改 <code>bench/check_materials.py</code> / <code>bench/check_realism.py</code>（<code>roster.md</code> §三 红线 3）。<code>check_realism.py</code> </strong>已存在<strong>，直接跑；<code>check_materials.py</code> 由</strong>主会话<strong>写（判据 M-1~M-7 见 <code>assets/agent-plan.md</code> §6.1），在此之前材质库交付请用 <code>matlib_manifest.json</code> 手查（<code>gaps.md</code> </strong>G22**）</li><li>⚠ <strong>不许改任何模型文件、不许降低阈值让检查通过</strong></li><li>输出统一 <code>PASS / WARN / FAIL</code> 三态 + 原因</li></ul>
 <p>⚠ <strong>SA-4 必须独立的理由</strong>：第一批的失败不是做得差，是<strong>做的人和判的人是同一个</strong>。</p>
 <h2 id="交付物-每个模型目录下">交付物（每个模型目录下）</h2>
 <pre class="code"><code>&lt;id&gt;/
@@ -189,7 +192,7 @@ python bench/check_realism.py assets/models/buildings    # 写实项</code></pre
 <hr>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-11-24</strong>：首版。把"交给建模 AI 要说什么"从 <code>agent-plan.md</code> 与 <code>modeling-brief.md</code> 里抽出来单独成文</li></ul>
-<p>  （那两份是规则与方案，本文件是可粘贴的总指令）。   核心是把三件事一次说透：<strong>目标档位是"写实游戏资产"而非照片级</strong>、   <strong>只改提示词治不好（必须同时交 normal/ORM）</strong>、<strong>SA-4 验收必须独立于制作</strong>。</p><div class="pager"><a href="prompts-for-road-system.html">← 📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a><a href="prompts-modeling-fix-01.html">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#你要什么风格-这一条决定全部工作">你要什么风格（这一条决定全部工作）</a><a class="l2" href="#第一批的教训-必须知道-否则你会重犯">第一批的教训（必须知道，否则你会重犯）</a><a class="l2" href="#开工前必读-四份-按顺序">开工前必读（四份，按顺序）</a><a class="l2" href="#先回答一个问题-这决定提示词怎么用">⚠ 先回答一个问题（这决定提示词怎么用）</a><a class="l2" href="#现在的优先级-2026-12-04-别自己改顺序">⚠ 现在的优先级（2026-12-04，别自己改顺序）</a><a class="l2" href="#任务-开子代理分工">任务：开子代理分工</a><a class="l2" href="#交付物-每个模型目录下">交付物（每个模型目录下）</a><a class="l2" href="#验收-交付前自己跑-0-fail-才交">验收（交付前自己跑，0 FAIL 才交）</a><a class="l2" href="#三条最容易漏的">三条最容易漏的</a><a class="l2" href="#汇报要求">汇报要求</a><a class="l2" href="#语言">语言</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  （那两份是规则与方案，本文件是可粘贴的总指令）。   核心是把三件事一次说透：<strong>目标档位是"写实游戏资产"而非照片级</strong>、   <strong>只改提示词治不好（必须同时交 normal/ORM）</strong>、<strong>SA-4 验收必须独立于制作</strong>。</p><div class="pager"><a href="prompts-for-road-system.html">← 📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a><a href="prompts-modeling-fix-01.html">🔧 建模任务单 · v2（返修已完成；下一批开工用） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#你要什么风格-这一条决定全部工作">你要什么风格（这一条决定全部工作）</a><a class="l2" href="#第一批的教训-必须知道-否则你会重犯">第一批的教训（必须知道，否则你会重犯）</a><a class="l2" href="#开工前必读-四份-按顺序">开工前必读（四份，按顺序）</a><a class="l2" href="#先回答一个问题-这决定提示词怎么用">⚠ 先回答一个问题（这决定提示词怎么用）</a><a class="l2" href="#现在的优先级-2026-12-04-别自己改顺序">⚠ 现在的优先级（2026-12-04，别自己改顺序）</a><a class="l2" href="#任务-开子代理分工">任务：开子代理分工</a><a class="l2" href="#交付物-每个模型目录下">交付物（每个模型目录下）</a><a class="l2" href="#验收-交付前自己跑-0-fail-才交">验收（交付前自己跑，0 FAIL 才交）</a><a class="l2" href="#三条最容易漏的">三条最容易漏的</a><a class="l2" href="#汇报要求">汇报要求</a><a class="l2" href="#语言">语言</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

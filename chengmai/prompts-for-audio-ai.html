@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" class="on" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -168,7 +171,7 @@ bgm_cityview_a,music,104.0,-20.0,-1.4,是,0,D major,76,自生成,需确认商用
 <div class="tw"><table><thead><tr><th>层</th><th>要录什么</th><th>条数</th></tr></thead><tbody><tr><td>底噪</td><td>街道/小区的城市低鸣（无具体声源）</td><td>2</td></tr><tr><td>交通</td><td>车流、偶尔喇叭、电动车驶过</td><td>3</td></tr><tr><td>施工</td><td>打桩、切割、塔吊</td><td>2</td></tr><tr><td>生活</td><td>菜市场、店铺音响、早餐摊</td><td>3</td></tr><tr><td>自然</td><td>虫鸣、鸟、风（公园/小区绿地）</td><td>3</td></tr><tr><td>事件</td><td>鞭炮、广场舞、龙舟鼓</td><td>2</td></tr></tbody></table></div>
 <p><strong>"素材库里绝对没有、但一听就是中国"的</strong>（优先录）： 电动车警报（循环"滴滴滴"）、菜市场讨价还价、广场舞大喇叭、洒水车走调八音盒、 收废品喇叭（"收——废品——"）、装修电钻、小区门口广播、学校广播操。</p>
 <p>⚠ 采集注意：</p>
-<ul><li><strong>不要录到可识别的对话内容</strong>（隐私）；人声要"模糊、听不清词"才好用；</li><li>每个场景<strong>录 3 分钟以上</strong>，回来剪（现场判断不了哪段能用）；</li><li>同一场景<strong>换 2–3 个位置</strong>各录一段（近/中/远），游戏按距离切换；</li><li>记下<strong>时间、地点、天气</strong>（雨天/晴天、白天/夜里能否复用）。</li></ul><div class="pager"><a href="prompts-modeling-fix-01.html">← 🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a><a href="prompts-audio-redo-farview.html">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#这是什么游戏-决定音色基调">这是什么游戏（决定音色基调）</a><a class="l2" href="#先读这三节-都在仓库里">先读这三节（都在仓库里）</a><a class="l2" href="#你要做的只有两样">你要做的只有两样</a><a class="l2" href="#a-ui-反馈音效-先做这个-最快验收">A · UI 反馈音效（先做这个，最快验收）</a><a class="l2" href="#b-bgm-两个高度档-每档-3-4-首-本任务重点">B · BGM：两个高度档，每档 3–4 首（本任务重点）</a><a class="l3" href="#为什么要分高度-不是我们发明的-是-cs1-实测的">为什么要分高度（不是我们发明的，是 CS1 实测的）</a><a class="l3" href="#所以我们只要两档-不学-cs1-的-7-档-我们曲子少">所以我们只要两档（不学 CS1 的 7 档，我们曲子少）</a><a class="l3" href="#三条硬规则-2026-12-03-修订-上一版把限制加过头了">⭐ 三条硬规则（2026-12-03 修订，上一版把限制加过头了）</a><a class="l3" href="#交付时必须附-差异矩阵-否则不收">⭐ 交付时必须附「差异矩阵」，否则不收</a><a class="l3" href="#音乐本体">音乐本体</a><a class="l2" href="#技术规格-不达标会被退回">技术规格（不达标会被退回）</a><a class="l2" href="#必须附一张清单">必须附一张清单</a><a class="l2" href="#禁止事项">⚠ 禁止事项</a><a class="l2" href="#交付顺序-重要">交付顺序（重要）</a><a class="l2" href="#每条交付时说明三件事">每条交付时说明三件事</a><a class="l2" href="#附-给开发者本人的环境音采集清单-不是给-ai-的">附：给开发者本人的环境音采集清单（不是给 AI 的）</a></div></div></main>
+<ul><li><strong>不要录到可识别的对话内容</strong>（隐私）；人声要"模糊、听不清词"才好用；</li><li>每个场景<strong>录 3 分钟以上</strong>，回来剪（现场判断不了哪段能用）；</li><li>同一场景<strong>换 2–3 个位置</strong>各录一段（近/中/远），游戏按距离切换；</li><li>记下<strong>时间、地点、天气</strong>（雨天/晴天、白天/夜里能否复用）。</li></ul><div class="pager"><a href="prompts-modeling-fix-01.html">← 🔧 建模任务单 · v2（返修已完成；下一批开工用）</a><a href="prompts-audio-redo-farview.html">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#这是什么游戏-决定音色基调">这是什么游戏（决定音色基调）</a><a class="l2" href="#先读这三节-都在仓库里">先读这三节（都在仓库里）</a><a class="l2" href="#你要做的只有两样">你要做的只有两样</a><a class="l2" href="#a-ui-反馈音效-先做这个-最快验收">A · UI 反馈音效（先做这个，最快验收）</a><a class="l2" href="#b-bgm-两个高度档-每档-3-4-首-本任务重点">B · BGM：两个高度档，每档 3–4 首（本任务重点）</a><a class="l3" href="#为什么要分高度-不是我们发明的-是-cs1-实测的">为什么要分高度（不是我们发明的，是 CS1 实测的）</a><a class="l3" href="#所以我们只要两档-不学-cs1-的-7-档-我们曲子少">所以我们只要两档（不学 CS1 的 7 档，我们曲子少）</a><a class="l3" href="#三条硬规则-2026-12-03-修订-上一版把限制加过头了">⭐ 三条硬规则（2026-12-03 修订，上一版把限制加过头了）</a><a class="l3" href="#交付时必须附-差异矩阵-否则不收">⭐ 交付时必须附「差异矩阵」，否则不收</a><a class="l3" href="#音乐本体">音乐本体</a><a class="l2" href="#技术规格-不达标会被退回">技术规格（不达标会被退回）</a><a class="l2" href="#必须附一张清单">必须附一张清单</a><a class="l2" href="#禁止事项">⚠ 禁止事项</a><a class="l2" href="#交付顺序-重要">交付顺序（重要）</a><a class="l2" href="#每条交付时说明三件事">每条交付时说明三件事</a><a class="l2" href="#附-给开发者本人的环境音采集清单-不是给-ai-的">附：给开发者本人的环境音采集清单（不是给 AI 的）</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

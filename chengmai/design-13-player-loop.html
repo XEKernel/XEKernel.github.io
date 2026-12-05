@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -277,14 +280,14 @@ func _migrate(data: Dictionary) -&gt; Dictionary:
 <hr>
 <h2 id="八-平衡流程-靠-基准城市-不靠手感">八、平衡流程：靠"基准城市"，不靠手感</h2>
 <h3 id="8-1-基准城市-balance-baseline">8.1 基准城市（Balance Baseline）</h3>
-<div class="tw"><table><thead><tr><th>项</th><th>定义</th></tr></thead><tbody><tr><td>地图</td><td><strong>固定一张</strong>（<code>maps/balance_plain.json</code>，平原 + 一条河 + 一个煤点）</td></tr><tr><td>操作序列</td><td><strong>固定脚本</strong>（<code>tools/balance_run.gd</code>：修路 → 划区 → 建校 → 卖地，按固定月份执行）</td></tr><tr><td>跑</td><td>到 100 游戏年</td></tr><tr><td>产出</td><td>人口 / 财政 / 地价 / 满意度 / 评级 <strong>五条曲线</strong></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>项</th><th>定义</th></tr></thead><tbody><tr><td>地图</td><td><strong>固定一张</strong>（<code>maps/balance_plain.json</code>，平原 + 一条河 + 一个煤点）</td></tr><tr><td>操作序列</td><td><strong>固定脚本</strong>（<code>tools/balance_run.gd</code>：修路 → 划区 → 建校 → 卖地，按固定月份执行）⬜ <strong>2026-12-05 实测：该脚本不存在</strong>（<code>reports/2026-11-21-文档复查.md</code> <strong>O4</strong> 已登记）⇒ B7 的基准曲线验收<strong>目前无工具</strong>，见 <code>gaps.md</code> <strong>G22</strong></td></tr><tr><td>跑</td><td>到 100 游戏年</td></tr><tr><td>产出</td><td>人口 / 财政 / 地价 / 满意度 / 评级 <strong>五条曲线</strong></td></tr></tbody></table></div>
 <p>⚠ <strong>改任何数值后跑一遍基准，与上一版曲线对比。</strong> 没有基准就等于闭眼调平衡——<strong>v1 就是死在"感觉一下"上</strong>。</p>
 <h3 id="8-2-三个平衡回归-每次调数值都要过">8.2 三个平衡回归（每次调数值都要过）</h3>
 <div class="tw"><table><thead><tr><th>#</th><th>断言</th></tr></thead><tbody><tr><td><strong>K1</strong></td><td>1000 万人口时<strong>不崩</strong>（无负数人口、无 NaN、财政不爆）</td></tr><tr><td><strong>K2</strong></td><td><strong>A6 仍成立</strong>（只收税不卖地，12 个月后财政为负）</td></tr><tr><td><strong>K3</strong></td><td><strong>村庄能活到镇</strong>（基准地图上，30 游戏年内人口 &gt; 3000）</td></tr></tbody></table></div>
 <p>⚠ <strong>K2 是最容易被平衡改动破坏的一条</strong>：调税率、调维护费、调出让金，任何一个都可能让 A6 不再成立。 <strong>每次调数值必须重跑 K1–K3。</strong></p>
 <hr>
 <h2 id="九-验收点">九、验收点</h2>
-<div class="tw"><table><thead><tr><th>#</th><th>断言</th><th>怎么测</th></tr></thead><tbody><tr><td><strong>K4</strong></td><td>暂停 → 等 10 分钟真实时间 → <code>sim_day</code> 不变、昼夜相位不变、建筑不变</td><td>探针 + 截图</td></tr><tr><td><strong>K5</strong></td><td>暂停状态下能建造（画路成功）</td><td>手动</td></tr><tr><td><strong>K6</strong></td><td>建造失败时，<strong>提示里带具体的数字与原因</strong></td><td>手动，五类各一次</td></tr><tr><td><strong>K7</strong></td><td>同种子 + 同操作序列，<strong>1x 与 3x 跑 10 年结果一致</strong></td><td>探针对比两次</td></tr><tr><td><strong>K8</strong></td><td>三种失败各触发一次，且<strong>提前 3 个月有预警</strong></td><td>探针制造条件</td></tr><tr><td><strong>K9</strong></td><td>失败后<strong>自动存档没被覆盖</strong>（最近 5 个都在）</td><td>检查存档目录</td></tr><tr><td><strong>K10</strong></td><td>存档只含 §6.1 的真值，<strong>派生量不在文件里</strong></td><td>打开存档检查</td></tr><tr><td><strong>K11</strong></td><td>旧版本存档能迁移到新版本，且<strong>迁移失败不丢数据</strong></td><td>准备一个 v1 存档</td></tr><tr><td><strong>K12</strong></td><td>新手第一分钟<strong>不同时弹出超过 1 条提示</strong></td><td>手动观察</td></tr><tr><td><strong>K13</strong></td><td>基准城市跑 100 年，五条曲线能生成并导出</td><td><code>tools/balance_run.gd</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>#</th><th>断言</th><th>怎么测</th></tr></thead><tbody><tr><td><strong>K4</strong></td><td>暂停 → 等 10 分钟真实时间 → <code>sim_day</code> 不变、昼夜相位不变、建筑不变</td><td>探针 + 截图</td></tr><tr><td><strong>K5</strong></td><td>暂停状态下能建造（画路成功）</td><td>手动</td></tr><tr><td><strong>K6</strong></td><td>建造失败时，<strong>提示里带具体的数字与原因</strong></td><td>手动，五类各一次</td></tr><tr><td><strong>K7</strong></td><td>同种子 + 同操作序列，<strong>1x 与 3x 跑 10 年结果一致</strong></td><td>探针对比两次</td></tr><tr><td><strong>K8</strong></td><td>三种失败各触发一次，且<strong>提前 3 个月有预警</strong></td><td>探针制造条件</td></tr><tr><td><strong>K9</strong></td><td>失败后<strong>自动存档没被覆盖</strong>（最近 5 个都在）</td><td>检查存档目录</td></tr><tr><td><strong>K10</strong></td><td>存档只含 §6.1 的真值，<strong>派生量不在文件里</strong></td><td>打开存档检查</td></tr><tr><td><strong>K11</strong></td><td>旧版本存档能迁移到新版本，且<strong>迁移失败不丢数据</strong></td><td>准备一个 v1 存档</td></tr><tr><td><strong>K12</strong></td><td>新手第一分钟<strong>不同时弹出超过 1 条提示</strong></td><td>手动观察</td></tr><tr><td><strong>K13</strong></td><td>基准城市跑 100 年，五条曲线能生成并导出</td><td><code>tools/balance_run.gd</code> ⬜ <strong>未建</strong>（见 §8.1 与 <code>gaps.md</code> <strong>G22</strong>）</td></tr></tbody></table></div>
 <p>⚠ <strong>K7 是可复现性的底线</strong>：如果加速会影响结果，所有验收断言都不可信， 而且玩家的"操作"会变成"抢时间"。</p>
 <hr>
 <hr>

@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,12 +110,13 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" class="on" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="交给另一个开发-agent-的提示词-tools-与-ui-迁-c">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</h1>
 <blockquote><strong>这份是给「另一个开发工具」的提示词</strong>（TRAE / opencode / 别的 Agent），不是给人读的说明。<br><strong>用法</strong>：把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 之间的<strong>全部文字</strong>粘进去，不要改。<br>⚠ 它<strong>只管两块</strong>：<code>tools/</code> 与 <code>ui/</code> 的 GDScript → C# 迁移。<br><strong>不要</strong>让它碰 <code>scripts/sim/</code>、<code>scripts/core/</code>、<code>config/sim/</code> —— 那是主会话在动的。</blockquote>
+<blockquote>🟡 <strong>2026-12-05 进度（开工前先看）</strong><br>- <strong>任务 A（<code>tools/</code> 迁 C#）已完成并提交</strong>：<code>c31eaa7</code> <code>acceptance.gd</code> → <code>Acceptance.cs</code>（4 组全绿）·<br><code>0ce84c5</code> probe_tick · <code>9eecf87</code> probe_structure · <code>92e8fbe</code> probe_i18n。<strong>不要再做一遍。</strong><br>- <strong>本单剩下的只有任务 B（<code>scripts/ui/</code>）</strong>：地基 <code>I18n.cs</code> / <code>UiStyle.cs</code> / <code>UiText.cs</code> <strong>已建</strong>，<br>但对应 <code>i18n.gd</code> / <code>ui_style.gd</code> / <code>ui_text.gd</code> <strong>未删、白名单未减</strong> ⇒ 现在是<strong>双实现</strong>，必须收尾。<br>- 遗留 <code>.gd</code> 白名单现在是 <strong>19 条</strong>（原 23，<code>tools/</code> 4 条已减）。<br>- 数字已同步：<code>coretest</code> 现为 <strong>45 组 / 491 条 / 0 失败</strong>（不是 41 / 419）。</blockquote>
 <hr>
 <p>===== 开始 =====</p>
 <h1 id="任务-把-tools-与-ui-的-gdscript-迁成-c-r37-r42">任务：把 tools/ 与 ui/ 的 GDScript 迁成 C#（R37 / R42）</h1>
@@ -120,7 +124,7 @@
 <h2 id="0-环境与命令-先跑一遍确认环境是好的">0. 环境与命令（先跑一遍确认环境是好的）</h2>
 <pre class="code" data-lang="bash"><code>cd &amp;lt;项目根&amp;gt;
 dotnet build Chengmai.csproj                                    # 期望 0 错误
-dotnet run --project bench/coretest                             # 期望 41 组 / 419 条 / 0 失败
+dotnet run --project bench/coretest                             # 期望 45 组 / 491 条 / 0 失败
 &amp;lt;项目根&amp;gt; --headless --path . --script tools/check_contract.gd
 python bench/lint_docs.py                                       # 期望 OK</code></pre>
 <p>任何一条不绿，<strong>先停下来报告</strong>，不要开始改。</p>
@@ -128,14 +132,14 @@ python bench/lint_docs.py                                       # 期望 OK</cod
 <div class="tw"><table><thead><tr><th>#</th><th>文件</th><th>为什么</th></tr></thead><tbody><tr><td>1</td><td><code>docs/decisions.md</code> 的 <strong>R37 / R42 / R44</strong></td><td>全 C# 的由来、<code>tools/</code> 也要迁、<strong>状态词纪律</strong></td></tr><tr><td>2</td><td><code>docs/design/00-constitution.md</code> §二·五 + §六</td><td>语言分工 + 九条契约检查（<code>check_contract</code> 就是查这九条）</td></tr><tr><td>3</td><td><code>docs/agents.md</code> §七（坑）</td><td>尤其第 18 条：<strong>Godot C# 类名必须等于文件名</strong></td></tr><tr><td>4</td><td><code>docs/NEXT.md</code> §四 N6 / N7</td><td>你这两个任务的原始定义</td></tr></tbody></table></div>
 <h2 id="2-你的边界-越界-冲突-返工">2. 你的边界（越界 = 冲突 + 返工）</h2>
 <p><strong>可以写：</strong></p>
-<ul><li><code>scripts/ui/**</code>（16 个 <code>.gd</code> → <code>.cs</code>）</li><li><code>tools/**</code>（<code>acceptance.gd</code> 与 3 个 probe 是 5 行空桩，直接用 C# 写；<code>check_contract.gd</code> 可选）</li><li><code>tools/gd_migration_allowlist.json</code>（<strong>只减不增</strong>：迁完一个删一条）</li><li><code>scenes/ui/*.tscn</code>（只改脚本引用路径，别动布局）</li></ul>
+<ul><li><code>scripts/ui/**</code>（16 个 <code>.gd</code> → <code>.cs</code>）</li><li><code>tools/<strong></code>（✅ </strong>已迁完**：<code>Acceptance.cs</code> + 3 个 probe 已提交；只剩 <code>check_contract.gd</code> 可选）</li><li><code>tools/gd_migration_allowlist.json</code>（<strong>只减不增</strong>：迁完一个删一条）</li><li><code>scenes/ui/*.tscn</code>（只改脚本引用路径，别动布局）</li></ul>
 <p><strong>绝对不许碰：</strong></p>
 <ul><li><code>docs/**</code>（文档由主会话维护；你要改状态就写进回报，不要自己改）</li><li><code>scripts/sim/<strong></code>、<code>scripts/core/</strong></code>、<code>config/<strong></code>、<code>bench/</strong></code>、<code>scenes/main.tscn</code></li></ul>
 <p><strong>提交纪律：</strong></p>
 <ul><li>只 <code>git add</code> 你改的文件，<strong>禁止 <code>git add -A</code> / <code>git add .</code></strong></li><li>提交信息前缀 <code>[dev]</code>，例如 <code>[dev] ui: ui_kit.gd → UiKit.cs</code></li><li><code>git status</code> 里看到别人的改动 → <strong>不要碰、不要提交、不要 stash</strong></li><li>推送失败（本机 GitHub 需要加速器）→ 只本地提交，回报里写"未推送"</li></ul>
 <h2 id="3-硬约束-违反会让契约直接变红">3. 硬约束（违反会让契约直接变红）</h2>
 <div class="tw"><table><thead><tr><th>#</th><th>约束</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td><strong>类名 = 文件名</strong>（区分大小写）</td><td><code>class UiKit</code> 必须在 <code>UiKit.cs</code>。节点脚本用 <strong>PascalCase</strong></td></tr><tr><td>2</td><td><strong>不许新增 <code>.gd</code></strong></td><td>C6B 检查；白名单只减不增</td></tr><tr><td>3</td><td><strong>不许改 <code>.gd</code> 的行为</strong></td><td>这是迁移，不是重构。视觉/交互必须逐像素一致</td></tr><tr><td>4</td><td><strong>不许把数值写死</strong></td><td>颜色/尺寸来自 <code>config/ui/theme.json</code>、<code>layout.json</code>，保持原来的读法</td></tr><tr><td>5</td><td><strong>不许改断言来让自己变绿</strong></td><td>断言红了说明你改坏了</td></tr><tr><td>6</td><td><strong>状态词</strong></td><td>交付只能写 <code>🧪 已实现 · 待验收</code>，<strong>不许写"完成/做好"</strong>（R44）</td></tr></tbody></table></div>
-<h2 id="4-任务-a-tools-迁-c-先做-2-3-小时">4. 任务 A：tools/ 迁 C#（先做，2–3 小时）</h2>
+<h2 id="4-任务-a-tools-迁-c-2026-12-05-已做完-保留作参考-别重做">4. 任务 A：tools/ 迁 C#（✅ 2026-12-05 已做完 —— 保留作参考，别重做）</h2>
 <h3 id="a1-tools-acceptance-gd-5-行空桩-tools-acceptance-cs">A1 tools/acceptance.gd（5 行空桩）→ tools/Acceptance.cs</h3>
 <p><strong>已验证可行的入口方式</strong>（2026-12-04 实测）：C# 可以当 <code>--script</code> 入口，只要类继承 <code>SceneTree</code>：</p>
 <pre class="code" data-lang="csharp"><code>public partial class Acceptance : SceneTree
@@ -174,14 +178,14 @@ godot --path . res://scenes/ui/hud.tscn -- --shot=build/shots/before_hud.png --s
 <ol><li><code>dotnet build Chengmai.csproj</code> → <strong>0 错误</strong>（有错先修，不要继续下一个）</li><li>从 <code>tools/gd_migration_allowlist.json</code> 里<strong>删掉这一条</strong></li><li>跑 <code>check_contract.gd</code>（九条必须全绿；它会报白名单条数，<strong>必须比上次少</strong>）</li><li><code>git add &amp;lt;你改的那几个文件&amp;gt;</code> + <code>git commit -m "[dev] ..."</code></li><li>在回报里记一行（文件、行数、验证方式）</li></ol>
 <h2 id="7-全部做完的验收命令-缺一条都不算交">7. 全部做完的验收命令（缺一条都不算交）</h2>
 <pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                     # 0 错误
-dotnet run --project bench/coretest                              # 41 组 419 条 0 失败（你没改它，它必须还绿）
+dotnet run --project bench/coretest                              # 45 组 491 条 0 失败（你没改它，它必须还绿）
 godot --headless --path . --script tools/check_contract.gd        # 9 条全绿
 godot --headless --path . --script tools/check_contract.gd -- --self-test   # 10 项全过
 godot --headless --path . --script res://tools/Acceptance.cs      # PASS，退出码 0
 python bench/lint_docs.py                                        # OK（你没改文档，它必须还 OK）</code></pre>
 <p>外加两条人工可复核的：</p>
 <ul><li><code>python -c "import json;print(len(json.load(open('tools/gd_migration_allowlist.json'))['files']))"</code></li></ul>
-<p>  → 数字必须<strong>比开始时小</strong>（开始是 23）；</p>
+<p>  → 数字必须<strong>比开始时小</strong>（2026-12-05 现在是 <strong>19</strong>）；</p>
 <ul><li>四个 UI 场景截图与基准<strong>逐像素一致</strong>。</li></ul>
 <h2 id="8-回报格式-照这个写-别自由发挥">8. 回报格式（照这个写，别自由发挥）</h2>
 <pre class="code"><code>## 做了什么
@@ -207,7 +211,7 @@ python bench/lint_docs.py                                        # OK（你没�
 <ul><li><strong>为什么先给 <code>tools/</code></strong>：4 个空桩 + 1 个真实文件，风险低、当天能验；<code>ui/</code> 16 个文件是长活。</li><li><strong><code>check_contract</code> 我更倾向自己迁</strong>：它是守卫，必须九条 + 自检 10/10 完全对齐。</li></ul>
 <p>  外部工具迁它，最可能的失败是"报错变少"却没人发现（自检抓不到语义退化）。</p>
 <ul><li><strong>并行冲突唯一的例外</strong>是 <code>tools/gd_migration_allowlist.json</code> —— 如果 <code>tools/</code> 和 <code>ui/</code> 分给两个工具，</li></ul>
-<p>  这个文件会打架。<strong>所以建议一个工具串行做</strong>，或者约定：谁先做完谁改，另一个只读。</p><div class="pager"><a href="prompts-audio-redo-farview.html">← 🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-环境与命令-先跑一遍确认环境是好的">0. 环境与命令（先跑一遍确认环境是好的）</a><a class="l2" href="#1-先读这四份-按顺序-别跳">1. 先读这四份（按顺序，别跳）</a><a class="l2" href="#2-你的边界-越界-冲突-返工">2. 你的边界（越界 = 冲突 + 返工）</a><a class="l2" href="#3-硬约束-违反会让契约直接变红">3. 硬约束（违反会让契约直接变红）</a><a class="l2" href="#4-任务-a-tools-迁-c-先做-2-3-小时">4. 任务 A：tools/ 迁 C#（先做，2–3 小时）</a><a class="l3" href="#a1-tools-acceptance-gd-5-行空桩-tools-acceptance-cs">A1 tools/acceptance.gd（5 行空桩）→ tools/Accepta</a><a class="l3" href="#a2-三个探针-各-5-行空桩-cs">A2 三个探针（各 5 行空桩）→ .cs</a><a class="l3" href="#a3-可选-难-tools-check_contract-gd-549-行-c">A3（可选，难）tools/check_contract.gd（549 行）→ C#</a><a class="l2" href="#5-任务-b-ui-16-个-gd-cs-1-2-天">5. 任务 B：ui/ 16 个 .gd → .cs（1–2 天）</a><a class="l3" href="#b1-迁移顺序-地基先动-别按字母序">B1 迁移顺序（地基先动，别按字母序）</a><a class="l3" href="#b2-场景引用必须同步改">B2 场景引用必须同步改</a><a class="l3" href="#b3-验收-逐像素-不许-看起来差不多">B3 验收（逐像素，不许"看起来差不多"）</a><a class="l2" href="#6-每迁完一个文件-走这五步">6. 每迁完一个文件，走这五步</a><a class="l2" href="#7-全部做完的验收命令-缺一条都不算交">7. 全部做完的验收命令（缺一条都不算交）</a><a class="l2" href="#8-回报格式-照这个写-别自由发挥">8. 回报格式（照这个写，别自由发挥）</a><a class="l2" href="#9-禁止事项-每条都踩过">9. 禁止事项（每条都踩过）</a><a class="l2" href="#主会话备注-不粘给-ai">主会话备注（不粘给 AI）</a></div></div></main>
+<p>  这个文件会打架。<strong>所以建议一个工具串行做</strong>，或者约定：谁先做完谁改，另一个只读。</p><div class="pager"><a href="prompts-audio-redo-farview.html">← 🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-环境与命令-先跑一遍确认环境是好的">0. 环境与命令（先跑一遍确认环境是好的）</a><a class="l2" href="#1-先读这四份-按顺序-别跳">1. 先读这四份（按顺序，别跳）</a><a class="l2" href="#2-你的边界-越界-冲突-返工">2. 你的边界（越界 = 冲突 + 返工）</a><a class="l2" href="#3-硬约束-违反会让契约直接变红">3. 硬约束（违反会让契约直接变红）</a><a class="l2" href="#4-任务-a-tools-迁-c-2026-12-05-已做完-保留作参考-别重做">4. 任务 A：tools/ 迁 C#（✅ 2026-12-05 已做完 —— 保留作参</a><a class="l3" href="#a1-tools-acceptance-gd-5-行空桩-tools-acceptance-cs">A1 tools/acceptance.gd（5 行空桩）→ tools/Accepta</a><a class="l3" href="#a2-三个探针-各-5-行空桩-cs">A2 三个探针（各 5 行空桩）→ .cs</a><a class="l3" href="#a3-可选-难-tools-check_contract-gd-549-行-c">A3（可选，难）tools/check_contract.gd（549 行）→ C#</a><a class="l2" href="#5-任务-b-ui-16-个-gd-cs-1-2-天">5. 任务 B：ui/ 16 个 .gd → .cs（1–2 天）</a><a class="l3" href="#b1-迁移顺序-地基先动-别按字母序">B1 迁移顺序（地基先动，别按字母序）</a><a class="l3" href="#b2-场景引用必须同步改">B2 场景引用必须同步改</a><a class="l3" href="#b3-验收-逐像素-不许-看起来差不多">B3 验收（逐像素，不许"看起来差不多"）</a><a class="l2" href="#6-每迁完一个文件-走这五步">6. 每迁完一个文件，走这五步</a><a class="l2" href="#7-全部做完的验收命令-缺一条都不算交">7. 全部做完的验收命令（缺一条都不算交）</a><a class="l2" href="#8-回报格式-照这个写-别自由发挥">8. 回报格式（照这个写，别自由发挥）</a><a class="l2" href="#9-禁止事项-每条都踩过">9. 禁止事项（每条都踩过）</a><a class="l2" href="#主会话备注-不粘给-ai">主会话备注（不粘给 AI）</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

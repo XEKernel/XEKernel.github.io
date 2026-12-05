@@ -97,6 +97,9 @@
 <a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
 <a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
 <a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -107,7 +110,7 @@
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
@@ -476,7 +479,7 @@
 <p>     不是"换一套计划"。取消 B 批次会导致"系统做到一半就切走"，那正是 v1 的病。</p>
 <ol><li>⭐ <strong>存档迁移链是硬前提，B1 就要落地</strong>（不是"需要了再做"）：</li></ol>
 <p>     <code>FORMAT_VERSION</code> 单增整数 + 迁移函数注册表 + 读档链式升级 + <strong>每次改完用最老 V0 档跑 100 游戏日</strong>。      理由：本方案的核心是"同一存档从村庄玩到市"，跨十几个版本；<strong>没有迁移链，V0 存档到 V1 就打不开，宣传片方案直接作废</strong>。</p>
-<ol><li><strong>等级闸门是正式功能</strong>（<code>config/sim/city_tier.json</code>）：下一级未实现时<strong>限制在阈值上限 + 明确提示</strong>，</li></ol>
+<ol><li><strong>等级闸门是正式功能</strong>（<code>config/sim/city_tier.json</code> · ⬜ <strong>待建</strong>，2026-12-05 实测尚不存在）：下一级未实现时<strong>限制在阈值上限 + 明确提示</strong>，</li></ol>
 <p>     <strong>不许静默继续涨</strong>——否则会污染存档历史，等做完镇级回头看这条档已不可信。</p>
 <ol><li><strong>"能浅 / 绝不能浅"判据</strong>（防止切片法变成挖坑）：</li><li>能浅：加类型（路网类型、建筑原型、服务种类、UI 面板）</li><li><strong>绝不能浅</strong>：parcel 数据结构、Tick 顺序、bus 契约、存档格式 —— <strong>一改就全线返工</strong></li><li>一句话：<strong>"以后加一个类型"可以浅；"以后要改数据形状"绝对不能浅。</strong></li><li><strong>每片结束必须"回填"</strong>：把为快而浅的实现换成正式实现，<strong>不是往上堆功能</strong>（<code>16</code> §5.4）。</li><li><strong>从 V0 起就分主档/试验档</strong>：主档干净、给宣传片用；试验档随便玩。成本极低，别省。</li><li><strong>待拍三项</strong>（<code>16</code> §八）：</li><li>V0「能玩」的定义（建议：30 分钟不出错 + 财政由负转正 + 人口到 3000 并触发闸门）</li><li>⭐ <strong>存档迁移的容忍度</strong>（建议：接受"能打开但不保证数值等价"——</li></ol>
 <p>     否则等于要求公式第一天就不许改，项目做不完）</p>
@@ -594,6 +597,12 @@
 <p>  <code>config/sim/road.json</code> 的 <code>bridge.cost_mult</code> 从"每档 [min,max] 区间"改为 <strong>指数 + 基准价</strong>（改配置形状 ⇒ 写 changelog）。</p>
 <ul><li><strong>验收判据不变</strong>：RD21 仍是"跨径翻倍，造价 ≥ ×2.5"（不再改判据文字）。</li><li><strong>连带必须做的</strong>：</li><li>重跑 <code>R22</code>（存档往返）与 <code>R28</code>（桥隧）——它们读 <code>cost_mult</code>；</li><li><code>02-road.md</code> §3.7 的造价表与 <code>25-cost</code> 的单价口径同步；</li><li>探针要打印新曲线上的 100 / 200 / 400 / 900 m 四个点，证明 ×2.5 成立。</li><li>⚠ <strong>这是一次配置形状变更</strong>，旧存档不受影响（造价不存盘，只算），但<strong>配置无法向下兼容</strong>，</li></ul>
 <p>  <code>config</code> 里旧字段名要删掉而不是留着"两边都能读"。</p>
+<ul><li><strong>🧪 落地记录（2026-12-05 · 已实现·待验收，R44 不许自己写"完成"）</strong>：</li><li>曲线：<code>倍数 = base_mult × (跨度 ÷ ref_span_m) ^ 指数</code>，<code>ref_span_m = 100</code> / <code>base_mult = 8</code> /</li></ul>
+<p>     <code>girder_exponent = 2.0</code> / <code>cable_exponent = 1.5</code> / <code>girder_weight = 0.6</code> / <code>cable_weight = 0.4</code>      ⇒ 指数 <strong>1.8</strong>（权重和 ≠ 1 时按和归一化）。<strong>100 m ×8 / 200 m ×27.9 / 400 m ×97.0 / 900 m ×417.6</strong>；      <strong>翻倍 ×3.48 ≥ ×2.5</strong>（RD21 达标），曲线<strong>连续</strong>（换桥型档不跳变）。</p>
+<ol><li>配置形状：旧 <code>bridge.type_by_span_m[].cost_mult</code> <strong>已删</strong>（不留兼容分支），新增 <code>bridge.cost_model</code>；</li></ol>
+<p>     <code>cost.bridge_mult_max</code> 退化为"跨度未知时的兜底带"（曲线无上界）；<strong><code>bridge_mult_min</code> 已于 2026-12-05 生效为下界</strong>      （裁定 A / <code>gaps.md</code> G16：<code>max(曲线, 5)</code>，临界跨径 ≈ 77.0 m；20 m ×5 / 60 m ×5）      ⇒ <strong>RD21 只对 ≥ 基准跨径 100 m 成立</strong>（短跨端被下界夹住，详见 <code>02-road</code> §3.7.2）。</p>
+<ol><li>连带三条都做了：<code>R22</code> / <code>R28</code> <strong>未改动、重跑通过</strong>；<code>02</code> §3.7.2 造价表与 <code>25-cost</code> §四/§十 口径已同步；</li></ol>
+<p>     探针 <code>dotnet run --project bench/coretest -- --bench-bridge</code> 打印四点 + 翻倍比；新增断言 <strong>R33</strong>。</p>
 <hr>
 <h3 id="r40-满图面数上限抬到-8-万-q16-的裁定">R40 · 满图面数上限抬到 8 万（Q16 的裁定）</h3>
 <ul><li><strong>裁定人</strong>：开发者（在 A/B/C 三案中选 <strong>A</strong>）</li><li><strong>日期</strong>：2026-11-29</li><li><strong>原话</strong>：「A 先抬上限到 8 万（推荐）」</li><li><strong>内容</strong>：RD4 的"围合面 ≤ 6 万"改为 <strong>≤ 8 万</strong>；求面时间预算 200 ms 不变（实测 153 ms）。</li><li><strong>理由</strong>：方格网是最坏情况（0.497 面/段）；7.5 万面配 100 万人口 ≈ <strong>13 人/地块</strong>，量级合理；</li></ul>
@@ -601,6 +610,10 @@
 <ul><li><strong>⚠ 留的活</strong>：增量求面（只对可见/已分区区域）<strong>推迟到 B3 真正接 parcel 时</strong>再做。</li></ul>
 <p>  到那时如果 7.5 万 parcel 撑不住，再上"按需求面"（原 Q16 的 B 案）。</p>
 <ul><li><strong>连带</strong>：</li><li><code>02-road.md</code> §一 的空间预算表（围合面 2 万–6 万 → <strong>2 万–8 万</strong>）、RD4 判据、§三·十 的注都要改；</li><li><code>19-tradeoffs.md</code> A23 那条要从"超预算"改成"已裁定抬到 8 万"；</li><li>内存预算按 8 万面重算一遍（每面 ≈ 多边形顶点 + 邻接边）。</li></ul>
+<ul><li><strong>🧪 落地记录（2026-12-05 · 已实现·待验收）</strong>：</li><li><strong><code>max_block_faces</code> 真的被读了</strong>（此前"配了没人读"，规则等于没写）：</li></ul>
+<p>     <code>RoadGeomParams.MaxBlockFaces</code> + <code>BlockFaceSolver.SolveBudgeted() → FaceSolveResult</code>（<code>OverBudget</code> + 可读告警），      <code>Solve()</code> 这个老入口也打印告警 —— <strong>不丢面、不崩溃、不悄悄放过</strong>。新增断言 <strong>R34</strong>。</p>
+<ol><li>探针 <code>--bench-face 200</code>：实测 40000 面；<strong>求面 82–99 ms</strong>（⚠ 2026-12-05 更正：原写的「77 ms」是<strong>建网耗时</strong>，不是求面耗时 —— <code>road-fix-01.md</code> S1）；换算 15 万段 <strong>≈152–234 ms</strong>（预算 200 ms 现读 <code>face_solve_budget_ms</code>）；面数换算 <strong>≈74627 面 ⇒ 预算内</strong>（8 万）。</li><li>⚠ <strong>仍未做</strong>：求面<strong>没有生产调用方</strong>（<code>RoadSystem</code> 里发 <code>road.block_faces</code> 还是 TODO），</li></ol>
+<p>     所以告警目前只在探针/断言里生效；<code>face_solve_budget_ms</code> 依旧<strong>配了没人读</strong>；内存预算未按 8 万面重算。</p>
 <hr>
 <h3 id="q17-村庄道路-新增-village-档-还是-让-local-随阶段缩放-2026-12-01-提">Q17 · 村庄道路：新增 village 档 还是 让 local 随阶段缩放（2026-12-01 提）</h3>
 <p><strong>背景</strong>：<code>config/sim/road.json</code> 只有 4 档（highway/arterial/collector/local），<code>local</code> = <strong>2 车道 / 6 m 双向</strong>。 但开发者 2026-12-01 指出"<strong>初期是村庄，道路没这么多要求</strong>"——村道应是 <strong>3–4 m 单车道 + 错车道</strong>。 把 6 m 双向套到 3000 人的村子，做出来就是"美国郊区"（与 <code>R6</code> 里"20 m 栅格吃掉院墙巷道"是同一类错）。</p>
@@ -615,6 +628,14 @@
 <p><strong>连带必须做的</strong>：</p>
 <ol><li><code>config/sim/road.json</code> 把 <code>village</code> 加进 <code>class_lanes / class_width_m / class_speed_kmh / cost_per_m</code>；</li><li>断面模板要能表达「无路缘」（<code>curb</code> 允许为空），否则几何还是城市断面；</li><li>造价单价：村道显著低于 <code>local</code>（土路 / 砂石 / 水泥三档路面，接 <code>12</code> <strong>F19b 白改黑</strong>）；</li><li>通行能力按 20 km/h 单车道算，<strong>会让 / 错车</strong>在 B5 <code>traffic</code> 里体现（错车道作为节点附属）；</li><li>⚠ <strong>3.25 / 3.5 是城市道路的车道值（CJJ 37），村道 3.5 m 是「整车宽 + 余量」，不按车道算</strong>，别混用。</li></ol>
 <p><strong>未做</strong>：本裁定只立规则，<code>config</code> 与断面模板的改动排在道路系统下一批（与 T19 渲染一起动）。</p>
+<ul><li><strong>🧪 落地记录（2026-12-05 · 已实现·待验收）</strong>：</li><li>等级 <strong>4 → 5 档</strong>，<code>village</code> 追加在<strong>末位</strong>（下标 4）⇒ <strong>旧档 0–3 含义不变、不用迁移、不用改 <code>FORMAT_VERSION</code></strong>。</li></ul>
+<p>     <code>class_lanes / class_width_m / class_speed_kmh / cost_per_m / accessibility.class_weight / seed_penalty_seconds</code>      全部补了 <code>village</code>（2 道 / 3.5 m / 20 km/h / 150 元每 m / 0.25 / 600 s）。</p>
+<ol><li><strong>断面模板能表达"无路缘"</strong>：<code>cross_section.village.curb_m = null</code> ⇒ 解析时显式判 null → 0</li></ol>
+<p>     （⚠ 用普通 <code>F()</code> 会退回 fallback 0.15，把"无路缘"读成"有路缘"）。</p>
+<ol><li><strong>3.5 m 不按车道算</strong>：<code>cross_section.village.total_m = 3.5</code>（整车宽 + 余量），内部按 lanes 反推 <code>lane_m</code>；</li></ol>
+<p>     <code>markings: false</code> ⇒ <strong>整档不设标线</strong>；<code>markings.center_line_min_width_m = 6</code> ⇒ <strong>&lt; 6 m 不生成中心线</strong>。      标线推导统一走纯函数 <code>RoadGeometry.PlanMarkings</code>（渲染层 <code>RoadEdit.AddMarkings</code> 与断言 <strong>R36</strong> 共用）。</p>
+<ol><li><code>local</code> 正名<strong>城市支路</strong>（HUD / 文档 / config 注）。</li><li>⚠ <strong>仍未做</strong>：① 村道的<strong>让行 / 错车道</strong>（R41 连带 4，属 B5 <code>traffic</code>）；</li></ol>
+<p>     ② <strong>无排水管</strong>目前只体现在"无路缘石 + 无人行道"（没有排水几何，config 未加 <code>drainage</code> 键 —— 加了没人读就是装饰）；      ③ <code>class_width_m</code> 依旧<strong>配了没人读</strong>，且与 <code>cross_section</code> 推导值不一致（40/20/6 vs 25.5/18/9）；      ④ <code>vertical_alignment.max_grade_permille_by_class</code> 也<strong>没人读</strong>，且没有 <code>village</code> 档。</p>
 <hr>
 <h3 id="r42-工具链全-c-tools-一并迁-acceptance-直接写-c">R42 · 工具链全 C#（tools/ 一并迁，acceptance 直接写 C#）</h3>
 <ul><li><strong>裁定人</strong>：开发者（2026-12-04「全部CS」）</li><li><strong>背景</strong>：R37 已定全 C#，但 <code>tools/</code> 的 5 个 <code>.gd</code>（<code>check_contract</code> / <code>acceptance</code> / <code>probe_tick</code> /</li></ul>
