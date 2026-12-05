@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-audio-redo-farview.html" class="on" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="远观档-bgm-重做单-bgm_farview_b-bgm_farview_c">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</h1>
+<blockquote><strong>这份是给「作曲 AI」的</strong>，是 <code>docs/prompts/for-audio-ai.md</code> 的<strong>补充与覆盖</strong>。<br><strong>用法</strong>：把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 之间全部文字粘给对方。<br><strong>建立于</strong>：2026-12-05，<strong>基于对现有 6 首 BGM 的波形实测</strong>。<br>⚠ <strong>本单覆盖 <code>for-audio-ai.md</code> 的两处</strong>：<br>① 它的「BPM 70–84」与「任意两首 BPM 差 ≥10」在 3 首以上时<strong>数学上冲突</strong>，远观档按本单放宽；<br>② 它「交付格式 WAV 48k/24bit」与「命名 <code>bgm_farview_b.ogg</code>」自相矛盾，本单统一为 <strong><code>.wav</code></strong>。<br>⚠ <strong>状态词（R44）</strong>：交付只能写 <code>🧪 已实现 · 待验收</code>，<strong>不许写"完成"</strong>。</blockquote>
+<hr>
+<p>===== 开始 =====</p>
+<h1 id="任务-重做-城脉-远观档-bgm-的两首-bgm_farview_b-bgm_farview_c">任务：重做《城脉》远观档 BGM 的两首（bgm_farview_b / bgm_farview_c）</h1>
+<p>项目根目录：<code>&amp;lt;项目路径&amp;gt;</code> 先读 <code>docs/prompts/for-audio-ai.md</code>（整体要求）+ <code>docs/design/10-presentation.md</code> §七（重点 §7.3 / §7.3.1）。 <strong>本单与它冲突的地方，以本单为准。</strong></p>
+<h2 id="1-为什么重做-实测-不是感觉">1 · 为什么重做（实测，不是感觉）</h2>
+<p>远观三首的 <code>audio_manifest.csv</code> 备注写的是<strong>同一套配器</strong>：</p>
+<div class="tw"><table><thead><tr><th>id</th><th>备注里的配器</th><th>调性</th><th>BPM</th><th>时长</th></tr></thead><tbody><tr><td><code>bgm_farview_a</code></td><td>稀疏高音钢琴 + 弦乐垫 + 大提琴长音</td><td>D major</td><td>72</td><td>130.00 s</td></tr><tr><td><code>bgm_farview_b</code></td><td>稀疏高音钢琴 + 弦乐垫 + 大提琴长音</td><td>B minor</td><td>75</td><td>128.00 s</td></tr><tr><td><code>bgm_farview_c</code></td><td>稀疏高音钢琴 + 弦乐垫 + 大提琴长音</td><td>D major</td><td>80</td><td>120.00 s</td></tr></tbody></table></div>
+<p><strong>波形实测进一步证实"就是同一首的三个速度版本"</strong> —— 5 秒分段的 RMS 动态轮廓几乎重合：</p>
+<div class="tw"><table><thead><tr><th>id</th><th>5 s 分段 RMS 范围</th><th>全曲 RMS</th></tr></thead><tbody><tr><td><code>bgm_farview_a</code></td><td>−25.4 ~ −22.9 dB</td><td>−24.31 dB</td></tr><tr><td><code>bgm_farview_b</code></td><td>−25.9 ~ −23.8 dB</td><td>−25.03 dB</td></tr><tr><td><code>bgm_farview_c</code></td><td>−25.4 ~ −23.7 dB</td><td>−24.43 dB</td></tr></tbody></table></div>
+<p>⇒ 不只是配器相同，<strong>起伏曲线也相同</strong>。只换调与速度，听感就是"同一首曲子放了三遍"。</p>
+<h2 id="2-角色分配-a-不动">2 · 角色分配（a 不动）</h2>
+<div class="tw"><table><thead><tr><th>id</th><th>角色</th><th>主导乐器</th><th>节奏型</th><th>情绪</th><th>本单是否重做</th></tr></thead><tbody><tr><td><code>bgm_farview_a</code></td><td><strong>清晨</strong></td><td>稀疏高音钢琴 + 弦垫 + 大提琴长音</td><td>稀疏长音</td><td>清冷、开阔</td><td>❌ <strong>保留，不许改</strong></td></tr><tr><td><code>bgm_farview_b</code></td><td><strong>正午</strong></td><td><strong>宽弦乐（中低音区）</strong></td><td>缓慢起伏</td><td>开阔、稳定</td><td>✅ <strong>重做</strong></td></tr><tr><td><code>bgm_farview_c</code></td><td><strong>暮色</strong></td><td><strong>大提琴独奏 + 弦垫</strong></td><td><strong>极慢</strong></td><td>沉、有距离感</td><td>✅ <strong>重做</strong></td></tr></tbody></table></div>
+<blockquote>「夜」这个角色（泛音 / 钟琴 / 长混响）<strong>本单不做</strong> —— 先把三首的差异立住，别一次交太多。</blockquote>
+<h2 id="3-差异判据-硬要求">3 · 差异判据（硬要求）</h2>
+<p><strong>任意两首之间至少 4 个维度不同</strong>（6 维里挑）：调式 · BPM（差 ≥10）· 主导乐器 · 节奏型 · 曲式长度 · 音区重心。</p>
+<h3 id="bpm-范围按本单放宽-for-audio-ai-md-的-70-84-在这里会失效">⚠ BPM 范围按本单放宽（for-audio-ai.md 的 70–84 在这里会失效）</h3>
+<p>原规则「BPM 70–84」+「任意两首差 ≥10」在 3 首时<strong>数学上装不下</strong>（70–84 只有 14 的跨度，最多放 2 个）。 远观档本来就是"稀疏、留白、长混响"，所以：</p>
+<div class="tw"><table><thead><tr><th>id</th><th>BPM 目标</th><th>说明</th></tr></thead><tbody><tr><td><code>bgm_farview_a</code></td><td>72（不动）</td><td>—</td></tr><tr><td><code>bgm_farview_b</code></td><td><strong>60–66</strong></td><td>正午：缓慢起伏，比 a 慢 ≥10</td></tr><tr><td><code>bgm_farview_c</code></td><td><strong>50–58</strong></td><td>暮色：极慢，与 b 也差 ≥10 ❗</td></tr></tbody></table></div>
+<p>⚠ <code>bgm_farview_c</code> 必须与 <strong><code>b</code> 也差 ≥10</strong>，不是只跟 a 比。</p>
+<h3 id="必须附-差异矩阵-3-3-对比-缺了不收">必须附「差异矩阵」（3×3 对比，缺了不收）</h3>
+<div class="tw"><table><thead><tr><th>对比</th><th>调式</th><th>BPM</th><th>主导乐器</th><th>节奏型</th><th>曲式长度</th><th>音区重心</th><th>不同维度数</th></tr></thead><tbody><tr><td>a vs b</td><td></td><td></td><td></td><td></td><td></td><td></td><td>≥4 ?</td></tr><tr><td>a vs c</td><td></td><td></td><td></td><td></td><td></td><td></td><td>≥4 ?</td></tr><tr><td>b vs c</td><td></td><td></td><td></td><td></td><td></td><td></td><td>≥4 ?</td></tr></tbody></table></div>
+<p><strong>互换测试（自己先做）</strong>：把任意两首的标题对调，如果听不出区别 ⇒ <strong>不合格，重做</strong>。</p>
+<h2 id="4-循环接缝-这一条是本次新增的硬要求-实测发现现在不合格">4 · ⭐ 循环接缝：这一条是本次新增的硬要求（实测发现现在不合格）</h2>
+<p><code>audio_manifest.csv</code> 声称三首远观曲都是「尾 12 s 叠回首」，<strong>但波形上找不到对应证据</strong>：</p>
+<div class="tw"><table><thead><tr><th>id</th><th>首 50 ms 峰值</th><th>尾 50 ms 峰值</th><th>接缝电平差</th><th>尾 12 s vs 头 12 s 归一化互相关</th></tr></thead><tbody><tr><td><code>bgm_farview_a</code></td><td>−14.3 dBFS</td><td>−16.4 dBFS</td><td><strong>2.1 dB</strong></td><td>−0.073（最佳滞后 0.50 s，仅 +0.086）</td></tr><tr><td><code>bgm_farview_b</code></td><td>−13.8 dBFS</td><td>−18.6 dBFS</td><td><strong>4.8 dB</strong></td><td>−0.097（最佳滞后 1.15 s，仅 +0.200）</td></tr><tr><td><code>bgm_farview_c</code></td><td>−14.2 dBFS</td><td>−21.8 dBFS</td><td><strong>7.6 dB</strong></td><td>−0.108（最佳滞后 0.80 s，仅 +0.186）</td></tr></tbody></table></div>
+<p>（市景三首同样有问题：接缝差 3.0 / 5.0 / 3.1 dB，互相关 +0.006 ~ +0.019。）</p>
+<p>⇒ <strong>循环点会有可闻的电平跳变</strong>（2–8 dB），而且"叠回首"这件事在数据上不成立。</p>
+<h3 id="重做的两首必须实测验证接缝-交付时附三个数字">重做的两首必须实测验证接缝，交付时附三个数字</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>指标</th><th>门槛</th></tr></thead><tbody><tr><td>①</td><td>首 50 ms 与尾 50 ms 的峰值电平差</td><td><strong>≤ 1.0 dB</strong></td></tr><tr><td>②</td><td>尾→首接缝处 20 ms 窗口内，相邻样点最大跳变</td><td><strong>≤ 满幅的 1 %</strong>（即 24-bit 下 ≤ 83886）</td></tr><tr><td>③</td><td>若采用「尾叠回首」做法</td><td>写明<strong>重叠长度（秒）</strong>与<strong>循环点采样序号</strong></td></tr></tbody></table></div>
+<p>⚠ <strong>不许只声明"无缝"，必须给出这三个实测数字。</strong></p>
+<h3 id="同时消除-manifest-的自相矛盾">同时消除 manifest 的自相矛盾</h3>
+<p>现状：<code>loop_start_samples</code> 写 <code>0</code>，备注却写「39 / 40 小节循环（<strong>第 2 小节起</strong>）」—— 两句话不可能同时成立。</p>
+<ul><li><code>loop_start_samples</code> 必须是<strong>真实的循环点采样序号</strong>（48 kHz 下，第 2 小节起不是 0）。</li><li>如果循环点确实在 0，就<strong>改备注</strong>，不要留两套说法。</li></ul>
+<h2 id="5-技术规格-与-for-audio-ai-md-一致-冲突处以本单为准">5 · 技术规格（与 for-audio-ai.md 一致，冲突处以本单为准）</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>要求</th></tr></thead><tbody><tr><td><strong>交付格式</strong></td><td><strong>WAV 48 kHz / 24-bit 立体声</strong>（游戏内再转 OGG Vorbis）</td></tr><tr><td><strong>文件命名</strong></td><td><strong><code>bgm_farview_b.wav</code> / <code>bgm_farview_c.wav</code></strong> —— ⚠ <code>for-audio-ai.md</code> 的「命名 <code>.ogg</code>」与它自己的「交付 WAV」矛盾，<strong>以 <code>.wav</code> 为准</strong>（现有 6 首也都是 <code>.wav</code>）</td></tr><tr><td>目录</td><td><code>assets/audio/music/</code>（<strong>直接覆盖</strong>同名旧文件）</td></tr><tr><td>响度</td><td><strong>−20 LUFS</strong>；<strong>峰值 ≤ −1 dBTP</strong>（现有一首实测峰值与 manifest 声明吻合，如 <code>farview_a</code> 声明 −7.06 / 实测 −7.08 dBFS —— 这个精度要保持）</td></tr><tr><td>循环</td><td>必须无缝，见 §4</td></tr><tr><td>编制</td><td>弦乐 / 钢琴 / 大提琴；<strong>不要</strong>铜管齐奏、大鼓、人声、歌词</td></tr><tr><td>调性</td><td>温和不悲不亢；远观档可用关系小调（<code>a</code> 是 D 大调，<code>b</code> 原为 B 小调）</td></tr></tbody></table></div>
+<h2 id="6-交付物">6 · 交付物</h2>
+<ol><li><code>assets/audio/music/bgm_farview_b.wav</code>（覆盖）</li><li><code>assets/audio/music/bgm_farview_c.wav</code>（覆盖）</li><li><code>assets/audio/audio_manifest.csv</code> —— <strong>只改这两行</strong>，<code>a</code> 与市景 / UI 的行<strong>一个字都不许动</strong></li><li>汇报里附：<strong>差异矩阵（3×3）</strong> + <strong>§4 的三个接缝实测数字</strong> + 每首「在游戏里什么时候响」</li></ol>
+<h2 id="7-禁止事项">7 · 禁止事项</h2>
+<ol><li>❌ <strong>不许改 <code>bgm_farview_a</code></strong>（它是"清晨"角色的基准，也是差异对比的参照）</li><li>❌ <strong>不许动市景三首与 6 个 UI 音效</strong></li><li>❌ <strong>不许把市景曲降音量 / 加混响当远观曲</strong> —— 必须真的重做</li><li>❌ <strong>不许为了"差异"加史诗管弦 / 战鼓 / 人声</strong>（那是 4X 游戏）</li><li>❌ <strong>不许滥用"五声音阶 + 古筝笛子"</strong> —— 要当代中国的日常，不要旅游宣传片</li><li>❌ <strong>不许只声明"无缝"而不给实测数字</strong></li><li>❌ <strong>不许改 <code>bench/</code> 下的任何脚本</strong></li></ol>
+<h2 id="8-汇报格式">8 · 汇报格式</h2>
+<ol><li>差异矩阵（3×3，每格写"不同 / 相同"，并数出不同维度数）</li><li>三项接缝实测数字（每首各一组）</li><li>两首的时长 / BPM / 调性 / 主导乐器 / 循环点采样序号</li><li>manifest 改动的两行（before / after）</li><li>状态词只能写 <strong><code>🧪 已实现 · 待验收</code></strong></li></ol>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="附-本次实测方法-给开发者留档">附：本次实测方法（给开发者留档）</h2>
+<pre class="code" data-lang="bash"><code># 24-bit WAV 读法：wave 模块读原始字节 → 按 3 字节小端重组 → float32
+# 指标：peak / RMS / 5 s 分段 RMS / 首尾 50 ms 峰值 / 尾 12 s 与头 12 s 的归一化互相关（含 ±2 s 滞后搜索）</code></pre>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-05</strong>：新建。起因：① 实测确认远观三首的配器与动态轮廓都相同（不只是配器）；</li></ul>
+<p>  ② 实测发现 6 首 BGM 的循环接缝都有 2–8 dB 电平跳变，且 manifest 声称的"尾叠回首"在波形上无证据；   ③ 发现 <code>for-audio-ai.md</code> 内部两处自相矛盾（BPM 范围 vs 差异判据；交付 WAV vs 命名 .ogg）。</p><div class="pager"><a href="prompts-modeling-fix-01.html">← 🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#1-为什么重做-实测-不是感觉">1 · 为什么重做（实测，不是感觉）</a><a class="l2" href="#2-角色分配-a-不动">2 · 角色分配（a 不动）</a><a class="l2" href="#3-差异判据-硬要求">3 · 差异判据（硬要求）</a><a class="l3" href="#bpm-范围按本单放宽-for-audio-ai-md-的-70-84-在这里会失效">⚠ BPM 范围按本单放宽（for-audio-ai.md 的 70–84 在这里会失效</a><a class="l3" href="#必须附-差异矩阵-3-3-对比-缺了不收">必须附「差异矩阵」（3×3 对比，缺了不收）</a><a class="l2" href="#4-循环接缝-这一条是本次新增的硬要求-实测发现现在不合格">4 · ⭐ 循环接缝：这一条是本次新增的硬要求（实测发现现在不合格）</a><a class="l3" href="#重做的两首必须实测验证接缝-交付时附三个数字">重做的两首必须实测验证接缝，交付时附三个数字</a><a class="l3" href="#同时消除-manifest-的自相矛盾">同时消除 manifest 的自相矛盾</a><a class="l2" href="#5-技术规格-与-for-audio-ai-md-一致-冲突处以本单为准">5 · 技术规格（与 for-audio-ai.md 一致，冲突处以本单为准）</a><a class="l2" href="#6-交付物">6 · 交付物</a><a class="l2" href="#7-禁止事项">7 · 禁止事项</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#附-本次实测方法-给开发者留档">附：本次实测方法（给开发者留档）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

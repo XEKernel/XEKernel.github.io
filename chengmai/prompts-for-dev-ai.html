@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-for-dev-ai.html" class="on" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="交给另一个开发-agent-的提示词-tools-与-ui-迁-c">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</h1>
+<blockquote><strong>这份是给「另一个开发工具」的提示词</strong>（TRAE / opencode / 别的 Agent），不是给人读的说明。<br><strong>用法</strong>：把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 之间的<strong>全部文字</strong>粘进去，不要改。<br>⚠ 它<strong>只管两块</strong>：<code>tools/</code> 与 <code>ui/</code> 的 GDScript → C# 迁移。<br><strong>不要</strong>让它碰 <code>scripts/sim/</code>、<code>scripts/core/</code>、<code>config/sim/</code> —— 那是主会话在动的。</blockquote>
+<hr>
+<p>===== 开始 =====</p>
+<h1 id="任务-把-tools-与-ui-的-gdscript-迁成-c-r37-r42">任务：把 tools/ 与 ui/ 的 GDScript 迁成 C#（R37 / R42）</h1>
+<p>你是《城脉》（中国版城市天际线）v2 的开发 Agent。仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code> 引擎：Godot 4.7.1 mono；.NET 8（<code>Chengmai.csproj</code>）。</p>
+<h2 id="0-环境与命令-先跑一遍确认环境是好的">0. 环境与命令（先跑一遍确认环境是好的）</h2>
+<pre class="code" data-lang="bash"><code>cd &amp;lt;项目根&amp;gt;
+dotnet build Chengmai.csproj                                    # 期望 0 错误
+dotnet run --project bench/coretest                             # 期望 41 组 / 419 条 / 0 失败
+&amp;lt;项目根&amp;gt; --headless --path . --script tools/check_contract.gd
+python bench/lint_docs.py                                       # 期望 OK</code></pre>
+<p>任何一条不绿，<strong>先停下来报告</strong>，不要开始改。</p>
+<h2 id="1-先读这四份-按顺序-别跳">1. 先读这四份（按顺序，别跳）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>文件</th><th>为什么</th></tr></thead><tbody><tr><td>1</td><td><code>docs/decisions.md</code> 的 <strong>R37 / R42 / R44</strong></td><td>全 C# 的由来、<code>tools/</code> 也要迁、<strong>状态词纪律</strong></td></tr><tr><td>2</td><td><code>docs/design/00-constitution.md</code> §二·五 + §六</td><td>语言分工 + 九条契约检查（<code>check_contract</code> 就是查这九条）</td></tr><tr><td>3</td><td><code>docs/agents.md</code> §七（坑）</td><td>尤其第 18 条：<strong>Godot C# 类名必须等于文件名</strong></td></tr><tr><td>4</td><td><code>docs/NEXT.md</code> §四 N6 / N7</td><td>你这两个任务的原始定义</td></tr></tbody></table></div>
+<h2 id="2-你的边界-越界-冲突-返工">2. 你的边界（越界 = 冲突 + 返工）</h2>
+<p><strong>可以写：</strong></p>
+<ul><li><code>scripts/ui/**</code>（16 个 <code>.gd</code> → <code>.cs</code>）</li><li><code>tools/**</code>（<code>acceptance.gd</code> 与 3 个 probe 是 5 行空桩，直接用 C# 写；<code>check_contract.gd</code> 可选）</li><li><code>tools/gd_migration_allowlist.json</code>（<strong>只减不增</strong>：迁完一个删一条）</li><li><code>scenes/ui/*.tscn</code>（只改脚本引用路径，别动布局）</li></ul>
+<p><strong>绝对不许碰：</strong></p>
+<ul><li><code>docs/**</code>（文档由主会话维护；你要改状态就写进回报，不要自己改）</li><li><code>scripts/sim/<strong></code>、<code>scripts/core/</strong></code>、<code>config/<strong></code>、<code>bench/</strong></code>、<code>scenes/main.tscn</code></li></ul>
+<p><strong>提交纪律：</strong></p>
+<ul><li>只 <code>git add</code> 你改的文件，<strong>禁止 <code>git add -A</code> / <code>git add .</code></strong></li><li>提交信息前缀 <code>[dev]</code>，例如 <code>[dev] ui: ui_kit.gd → UiKit.cs</code></li><li><code>git status</code> 里看到别人的改动 → <strong>不要碰、不要提交、不要 stash</strong></li><li>推送失败（本机 GitHub 需要加速器）→ 只本地提交，回报里写"未推送"</li></ul>
+<h2 id="3-硬约束-违反会让契约直接变红">3. 硬约束（违反会让契约直接变红）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>约束</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td><strong>类名 = 文件名</strong>（区分大小写）</td><td><code>class UiKit</code> 必须在 <code>UiKit.cs</code>。节点脚本用 <strong>PascalCase</strong></td></tr><tr><td>2</td><td><strong>不许新增 <code>.gd</code></strong></td><td>C6B 检查；白名单只减不增</td></tr><tr><td>3</td><td><strong>不许改 <code>.gd</code> 的行为</strong></td><td>这是迁移，不是重构。视觉/交互必须逐像素一致</td></tr><tr><td>4</td><td><strong>不许把数值写死</strong></td><td>颜色/尺寸来自 <code>config/ui/theme.json</code>、<code>layout.json</code>，保持原来的读法</td></tr><tr><td>5</td><td><strong>不许改断言来让自己变绿</strong></td><td>断言红了说明你改坏了</td></tr><tr><td>6</td><td><strong>状态词</strong></td><td>交付只能写 <code>🧪 已实现 · 待验收</code>，<strong>不许写"完成/做好"</strong>（R44）</td></tr></tbody></table></div>
+<h2 id="4-任务-a-tools-迁-c-先做-2-3-小时">4. 任务 A：tools/ 迁 C#（先做，2–3 小时）</h2>
+<h3 id="a1-tools-acceptance-gd-5-行空桩-tools-acceptance-cs">A1 tools/acceptance.gd（5 行空桩）→ tools/Acceptance.cs</h3>
+<p><strong>已验证可行的入口方式</strong>（2026-12-04 实测）：C# 可以当 <code>--script</code> 入口，只要类继承 <code>SceneTree</code>：</p>
+<pre class="code" data-lang="csharp"><code>public partial class Acceptance : SceneTree
+{
+    public override void _Initialize()
+    {
+        // 跑断言
+        Quit(0);   // 有 FAIL 就 Quit(1)
+    }
+}</code></pre>
+<p>运行：<code>godot --headless --path . --script res://tools/Acceptance.cs</code> ⚠ <strong>跑之前必须 <code>dotnet build</code></strong>，否则加载的是旧程序集（最像"改了没生效"的坑）。</p>
+<p><strong>它要做什么</strong>（最小集，别贪）：</p>
+<ol><li>复用 <code>scripts/core/check.cs</code> 的 <code>CheckSuite</code>（<code>AreEqual / Approx / Greater / InRange / True</code>、<code>Report()</code> 返回 0 = 全绿）；</li><li>至少四条用例（这些都是"在引擎里跑才有意义"的）：</li><li><strong>CK1</strong> 时钟推进：<code>Clock.Advance</code> 后 <code>sim_day</code> 正确递增；</li><li><strong>CK2</strong> <code>sim/</code> 里没有 <code>visual_day_phase</code>（扫源码，缺文件就跳过并记 SKIP）；</li><li><strong>DG4</strong> 8 个系统目录存在且恰为 8 个；</li><li><strong>DG5</strong> 每个系统目录 <code>.cs</code> 文件数 ≤3（<code>road/</code> ≤8，R38）。</li><li>支持 <code>-- --case=ck1</code> 只跑一条；不带参数跑全部；</li><li>输出 <code>PASS/FAIL</code> 清单，<strong>有 FAIL 时退出码非 0</strong>。</li></ol>
+<h3 id="a2-三个探针-各-5-行空桩-cs">A2 三个探针（各 5 行空桩）→ .cs</h3>
+<div class="tw"><table><thead><tr><th>原文件</th><th>新文件</th><th>要打印什么</th></tr></thead><tbody><tr><td><code>tools/probe_tick.gd</code></td><td><code>ProbeTick.cs</code></td><td>连跑 10 个模拟日，打印每次 Tick 的系统顺序与耗时（ms），验证顺序 = <code>road → utility → zoning → population → employment → services → finance → traffic</code></td></tr><tr><td><code>tools/probe_structure.gd</code></td><td><code>ProbeStructure.cs</code></td><td>打印 <code>block_face</code> 的面数 / 平均边长分布 / 面积分布（用于 DG10 街区尺度 200–500 m）</td></tr><tr><td><code>tools/probe_i18n.gd</code></td><td><code>ProbeI18n.cs</code></td><td>扫 <code>config/i18n/*.json</code>（或现有 i18n 来源），打印每个语言的 key 覆盖率与缺失 key</td></tr></tbody></table></div>
+<p>⚠ 探针<strong>只读不写</strong>：不许改存档、不许改配置。</p>
+<h3 id="a3-可选-难-tools-check_contract-gd-549-行-c">A3（可选，难）tools/check_contract.gd（549 行）→ C#</h3>
+<p><strong>这一条我建议你最后做、甚至可以不做</strong>：它是守卫，迁错了等于没守卫。 如果你决定做：必须做到 <strong>九条全绿 + <code>-- --self-test</code> 10 项全过</strong>（自检会往临时工程注入 9 种违规）， 与 <code>.gd</code> 版输出<strong>逐条对齐</strong>后才切换；切换后从白名单里删掉它。</p>
+<h2 id="5-任务-b-ui-16-个-gd-cs-1-2-天">5. 任务 B：ui/ 16 个 .gd → .cs（1–2 天）</h2>
+<h3 id="b1-迁移顺序-地基先动-别按字母序">B1 迁移顺序（地基先动，别按字母序）</h3>
+<div class="tw"><table><thead><tr><th>批</th><th>文件</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td><code>ui_text.gd</code>(5) · <code>i18n.gd</code>(106) · <code>ui_style.gd</code>(180)</td><td>地基：文案、翻译、主题 token</td></tr><tr><td>2</td><td><code>ui_kit.gd</code>(265) · <code>page_base.gd</code>(111) · <code>menu_button.gd</code>(81)</td><td>控件库与页面基类</td></tr><tr><td>3</td><td><code>panel_info.gd</code>(31) · <code>toolbar.gd</code>(140) · <code>top_bar.gd</code>(128) · <code>hud.gd</code>(208)</td><td>HUD 四件</td></tr><tr><td>4</td><td><code>main_menu.gd</code>(124) · <code>settings_page.gd</code>(369) · <code>about_page.gd</code>(152)</td><td>三个页面</td></tr><tr><td>5</td><td><code>ui_layout.gd</code>(270) · <code>city_backdrop.gd</code>(254) · <code>hud_page.gd</code>(20)</td><td>布局、背景、HUD 预览页</td></tr></tbody></table></div>
+<p><strong>每迁完一批就 build + 跑一次场景截图</strong>，不要一口气迁 16 个再验。</p>
+<h3 id="b2-场景引用必须同步改">B2 场景引用必须同步改</h3>
+<p>四个场景按路径引用脚本，改文件名后<strong>必须一起改</strong>，否则打开就报错：</p>
+<pre class="code"><code>scenes/ui/about.tscn      → res://scripts/ui/AboutPage.cs
+scenes/ui/hud.tscn        → res://scripts/ui/HudPage.cs
+scenes/ui/main_menu.tscn  → res://scripts/ui/MainMenu.cs
+scenes/ui/settings.tscn   → res://scripts/ui/SettingsPage.cs</code></pre>
+<p>⚠ 还有 <code>.tscn</code> 里的 <code>node</code> 节点如果 <code>script = ExtResource(...)</code>，路径在文件头的 <code>[ext_resource]</code>， 改一处即可；改完 grep 一遍确认没有残留 <code>.gd</code>。 ⚠ <code>project.godot</code> 里如果有 autoload 指向 <code>.gd</code>，也要改（先 grep 再动）。</p>
+<h3 id="b3-验收-逐像素-不许-看起来差不多">B3 验收（逐像素，不许"看起来差不多"）</h3>
+<p>迁移前先截基准图（<strong>必须 <code>--hour</code> 固定</strong>，否则天光会变）：</p>
+<pre class="code" data-lang="bash"><code>godot --path . res://scenes/ui/main_menu.tscn -- --shot=build/shots/before_menu.png --shot-frame=24 --hour=21.5
+godot --path . res://scenes/ui/hud.tscn -- --shot=build/shots/before_hud.png --shot-frame=24 --hour=21.5 --locale=zh_CN</code></pre>
+<p>迁完后同样命令出 <code>after_*</code>，<strong>逐像素比较</strong>（可用 Python + Pillow 算差异像素数）。 除字体渲染的亚像素差外，<strong>差异像素应为 0</strong>。有差异就查，别放过。</p>
+<h2 id="6-每迁完一个文件-走这五步">6. 每迁完一个文件，走这五步</h2>
+<ol><li><code>dotnet build Chengmai.csproj</code> → <strong>0 错误</strong>（有错先修，不要继续下一个）</li><li>从 <code>tools/gd_migration_allowlist.json</code> 里<strong>删掉这一条</strong></li><li>跑 <code>check_contract.gd</code>（九条必须全绿；它会报白名单条数，<strong>必须比上次少</strong>）</li><li><code>git add &amp;lt;你改的那几个文件&amp;gt;</code> + <code>git commit -m "[dev] ..."</code></li><li>在回报里记一行（文件、行数、验证方式）</li></ol>
+<h2 id="7-全部做完的验收命令-缺一条都不算交">7. 全部做完的验收命令（缺一条都不算交）</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                     # 0 错误
+dotnet run --project bench/coretest                              # 41 组 419 条 0 失败（你没改它，它必须还绿）
+godot --headless --path . --script tools/check_contract.gd        # 9 条全绿
+godot --headless --path . --script tools/check_contract.gd -- --self-test   # 10 项全过
+godot --headless --path . --script res://tools/Acceptance.cs      # PASS，退出码 0
+python bench/lint_docs.py                                        # OK（你没改文档，它必须还 OK）</code></pre>
+<p>外加两条人工可复核的：</p>
+<ul><li><code>python -c "import json;print(len(json.load(open('tools/gd_migration_allowlist.json'))['files']))"</code></li></ul>
+<p>  → 数字必须<strong>比开始时小</strong>（开始是 23）；</p>
+<ul><li>四个 UI 场景截图与基准<strong>逐像素一致</strong>。</li></ul>
+<h2 id="8-回报格式-照这个写-别自由发挥">8. 回报格式（照这个写，别自由发挥）</h2>
+<pre class="code"><code>## 做了什么
+- tools/Acceptance.cs（新，N 行）：接 core/check.cs，四条用例，FAIL 退出码 1
+- ui/UiKit.cs（由 ui_kit.gd 迁移，265 → N 行）
+- 白名单 23 → 17
+
+## 产物在哪
+- &amp;lt;项目根&amp;gt;/tools/Acceptance.cs
+- ...
+
+## 需要开发者确认什么
+- &lt;只写必须由人判断的：例如"HUD 截图我认为一致，但请你开窗看一眼"&gt; 
+- 状态：🧪 已实现 · 待验收
+
+## 未做 / 卡住
+- check_contract 未迁（建议留给人做）</code></pre>
+<h2 id="9-禁止事项-每条都踩过">9. 禁止事项（每条都踩过）</h2>
+<ol><li>❌ <strong>改 <code>.gd</code> 的业务逻辑</strong>（迁移 ≠ 重构）；视觉/交互变了就是错</li><li>❌ <strong>两个 UI 文件同时改</strong>（一次一个，改完 build 再下一个）</li><li>❌ 用 <code>git add -A</code> / <code>git commit -a</code></li><li>❌ 改 <code>tools/gd_migration_allowlist.json</code> 让它"看起来少了"而没有真文件（清单少了但 <code>.gd</code> 还在 = 契约会红）</li><li>❌ 把 <code>scripts/sim/</code> 或 <code>config/sim/</code> 里的东西顺手"优化"一下</li><li>❌ 自己下"完成 / 做好"的结论（R44）；写 <code>🧪 已实现 · 待验收</code></li><li>❌ 推送失败后反复重试 —— 本机 GitHub 要加速器，留本地提交即可</li></ol>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="主会话备注-不粘给-ai">主会话备注（不粘给 AI）</h2>
+<ul><li><strong>为什么先给 <code>tools/</code></strong>：4 个空桩 + 1 个真实文件，风险低、当天能验；<code>ui/</code> 16 个文件是长活。</li><li><strong><code>check_contract</code> 我更倾向自己迁</strong>：它是守卫，必须九条 + 自检 10/10 完全对齐。</li></ul>
+<p>  外部工具迁它，最可能的失败是"报错变少"却没人发现（自检抓不到语义退化）。</p>
+<ul><li><strong>并行冲突唯一的例外</strong>是 <code>tools/gd_migration_allowlist.json</code> —— 如果 <code>tools/</code> 和 <code>ui/</code> 分给两个工具，</li></ul>
+<p>  这个文件会打架。<strong>所以建议一个工具串行做</strong>，或者约定：谁先做完谁改，另一个只读。</p><div class="pager"><a href="prompts-for-audio-ai.html">← 📋 开新会话用的提示词 · AI 音效 / BGM 制作</a><a href="prompts-dispatch-2026-12-05.html">今日派工单 · 2026-12-05（三条线并行） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-环境与命令-先跑一遍确认环境是好的">0. 环境与命令（先跑一遍确认环境是好的）</a><a class="l2" href="#1-先读这四份-按顺序-别跳">1. 先读这四份（按顺序，别跳）</a><a class="l2" href="#2-你的边界-越界-冲突-返工">2. 你的边界（越界 = 冲突 + 返工）</a><a class="l2" href="#3-硬约束-违反会让契约直接变红">3. 硬约束（违反会让契约直接变红）</a><a class="l2" href="#4-任务-a-tools-迁-c-先做-2-3-小时">4. 任务 A：tools/ 迁 C#（先做，2–3 小时）</a><a class="l3" href="#a1-tools-acceptance-gd-5-行空桩-tools-acceptance-cs">A1 tools/acceptance.gd（5 行空桩）→ tools/Accepta</a><a class="l3" href="#a2-三个探针-各-5-行空桩-cs">A2 三个探针（各 5 行空桩）→ .cs</a><a class="l3" href="#a3-可选-难-tools-check_contract-gd-549-行-c">A3（可选，难）tools/check_contract.gd（549 行）→ C#</a><a class="l2" href="#5-任务-b-ui-16-个-gd-cs-1-2-天">5. 任务 B：ui/ 16 个 .gd → .cs（1–2 天）</a><a class="l3" href="#b1-迁移顺序-地基先动-别按字母序">B1 迁移顺序（地基先动，别按字母序）</a><a class="l3" href="#b2-场景引用必须同步改">B2 场景引用必须同步改</a><a class="l3" href="#b3-验收-逐像素-不许-看起来差不多">B3 验收（逐像素，不许"看起来差不多"）</a><a class="l2" href="#6-每迁完一个文件-走这五步">6. 每迁完一个文件，走这五步</a><a class="l2" href="#7-全部做完的验收命令-缺一条都不算交">7. 全部做完的验收命令（缺一条都不算交）</a><a class="l2" href="#8-回报格式-照这个写-别自由发挥">8. 回报格式（照这个写，别自由发挥）</a><a class="l2" href="#9-禁止事项-每条都踩过">9. 禁止事项（每条都踩过）</a><a class="l2" href="#主会话备注-不粘给-ai">主会话备注（不粘给 AI）</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

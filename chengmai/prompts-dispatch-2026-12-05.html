@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日派工单 · 2026-12-05（三条线并行） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-dispatch-2026-12-05.html" class="on" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="今日派工单-2026-12-05-三条线并行">今日派工单 · 2026-12-05（三条线并行）</h1>
+<blockquote><strong>给开发者的操作说明</strong>（不是给 AI 的提示词）。三条线各粘一份文件给对应工具，互不阻塞。<br>目标：<strong>一天内把外部工具的额度用掉</strong>，产出可验收的实物 —— 建模（材质库 + 8 件返修）、<br>作曲（2 首重做）、开发（<code>tools/</code> 与 <code>ui/</code> 迁 C#）。</blockquote>
+<hr>
+<h2 id="一-三条线怎么派">一、三条线怎么派</h2>
+<div class="tw"><table><thead><tr><th>线</th><th>交给谁</th><th>粘哪份文件</th><th>今天的可交付</th></tr></thead><tbody><tr><td><strong>A 建模</strong></td><td>建模 AI（Blender 脚本 / 生成式）</td><td>⚠ <strong><code>prompts/modeling-fix-01.md</code></strong>（不是 <code>for-modeling-ai.md</code>）</td><td>第一批 <strong>23 件返修</strong>到"除图集外 0 FAIL"：槽名 46→0、缺降级图 56→0、缺写实图 14→0、偏移 WARN 6→0</td></tr><tr><td><strong>B 作曲</strong></td><td>音乐 AI</td><td>⚠ <strong><code>prompts/audio-redo-farview.md</code></strong>（<code>for-audio-ai.md</code> 为前置阅读）</td><td><strong>重做 <code>bgm_farview_b</code> / <code>bgm_farview_c</code></strong>（与 a 配器、动态轮廓都相同）+ 差异矩阵 + <strong>三项循环接缝实测数字</strong></td></tr><tr><td><strong>C 开发</strong></td><td>TRAE / opencode 等</td><td><code>prompts/for-dev-ai.md</code></td><td><code>tools/</code> 4 个空桩写 C#（<code>acceptance</code> 可跑）+ <code>ui/</code> 地基 3 个迁完</td></tr></tbody></table></div>
+<p>⚠ <strong>2026-12-05 复核后改过派工单</strong>（起因见 <code>docs/gaps.md</code> G8–G13）：</p>
+<ul><li><strong>A 线换文件</strong>：原 <code>for-modeling-ai.md</code> 的「现状 32 FAIL / 9 FAIL、目标两把尺子 0 FAIL」是错的</li></ul>
+<p>  （实测 <strong>148 / 31</strong>），且它要求改的两件事（玻璃 roughness、PBR 参数差异化）是<strong>检查器误报</strong>，   照做会把模型改坏；图集张数属未裁定冲突。<code>modeling-fix-01.md</code> 已逐条锁死。</p>
+<ul><li><strong>B 线换文件</strong>：<code>audio-redo-farview.md</code> 补上实测证据（接缝 2–8 dB 跳变、"尾叠回首"波形无证据），</li></ul>
+<p>  并解决 <code>for-audio-ai.md</code> 的两处自相矛盾（BPM 范围 / WAV vs .ogg）。</p>
+<p><strong>并行度</strong>：三条线<strong>可以同时跑</strong>，因为写的目录不重叠（见 §二）。 但 <strong>C 线内部不要两个工具同时改 <code>scripts/ui/</code></strong> —— 会互相覆盖。</p>
+<hr>
+<h2 id="二-文件所有权-最重要-避免-git-打架">二、文件所有权（最重要，避免 git 打架）</h2>
+<p>同一个工作区、多个 AI 同时写，最容易出的事故是<strong>互相覆盖</strong>和<strong>把别人的改动一起提交</strong>。 所以按目录划死，谁都不许越界：</p>
+<div class="tw"><table><thead><tr><th>线</th><th>可以写</th><th><strong>不许碰</strong></th></tr></thead><tbody><tr><td>A 建模</td><td><code>assets/models/<strong></code> · <code>assets/materials/</strong></code> · <code>tools/blender/<strong></code> · <code>config/art/</strong></code> · <code>assets/registry.json</code>（只追加登记）</td><td><code>docs/<strong></code> · <code>scripts/</strong></code> · <code>config/sim/**</code></td></tr><tr><td>B 作曲</td><td><code>assets/audio/**</code> · <code>assets/audio/audio_manifest.csv</code></td><td><code>docs/<strong></code> · <code>scripts/</strong></code> · <code>assets/models/**</code></td></tr><tr><td>C 开发</td><td><code>scripts/ui/<strong></code> 或 <code>tools/</strong></code> · <code>tools/gd_migration_allowlist.json</code>（只减不增）</td><td><code>docs/<strong></code> · <code>scripts/sim/</strong></code> · <code>scripts/core/<strong></code> · <code>config/sim/</strong></code> · <code>bench/**</code></td></tr><tr><td><strong>主会话（我）</strong></td><td><code>docs/<strong></code> · <code>scripts/core/</strong></code> · <code>scripts/sim/road/<strong></code> · <code>config/sim/</strong></code> · <code>bench/<strong></code> · <code>scenes/</strong></code></td><td>上面三条线的目录</td></tr></tbody></table></div>
+<p>⚠ <strong>提交纪律</strong>（每一条都要遵守）：</p>
+<ol><li><strong>只 <code>git add</code> 自己范围内的文件</strong>，绝不用 <code>git add -A</code> / <code>git add .</code>；</li><li>提交信息加前缀：<code>[modeling]</code> / <code>[audio]</code> / <code>[dev]</code>；</li><li><code>git status</code> 里看到别人的改动 —— <strong>不要碰、不要提交、不要 stash</strong>；</li><li>同一目录<strong>同一时刻只有一个工具在写</strong>；</li><li>推送失败（GitHub 要加速器）就<strong>只本地提交</strong>，在回报里写明"未推送"。</li></ol>
+<hr>
+<h2 id="三-统一收尾-三条线都适用">三、统一收尾（三条线都适用）</h2>
+<h3 id="3-1-状态词-r44-2026-12-05-起强制">3.1 状态词（R44，2026-12-05 起强制）</h3>
+<div class="tw"><table><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody><tr><td><code>✅ 已验收</code></td><td><strong>只有开发者实机确认过</strong>才能写</td></tr><tr><td><code>🧪 已实现 · 待验收</code></td><td>你做完了、自己验过，但开发者还没试</td></tr><tr><td><code>🟡 部分实现</code></td><td>必须紧跟"缺什么"</td></tr></tbody></table></div>
+<p><strong>AI 不许写"做好了 / 完成了 / 没问题"</strong>。交付时写 <code>🧪 已实现 · 待验收</code> 即可。</p>
+<h3 id="3-2-每条线交付时必须回答三件事">3.2 每条线交付时必须回答三件事</h3>
+<ol><li><strong>做了什么</strong>（文件清单 + 行数/数量）</li><li><strong>产物在哪</strong>（绝对路径或仓库相对路径）</li><li><strong>需要开发者确认什么</strong>（哪一条只能由人来判断）</li></ol>
+<h3 id="3-3-建模-作曲的额外一条">3.3 建模/作曲的额外一条</h3>
+<ul><li>建模：跑 <code>python bench/check_assets.py assets/models/{buildings,roads,vehicles,facilities}</code> 与</li></ul>
+<p>  <code>python bench/check_realism.py</code>；<strong>通过标准不是"0 FAIL"</strong>，而是 <code>modeling-fix-01.md</code> §4 那张表   （槽名 / 缺图 / 偏移归零；<strong>图集 46 条、R-5 的 13 条、R-4 的 4 条允许保留</strong>，因为它们分别是未裁定冲突与检查器误报）；</p>
+<ul><li>作曲：<code>audio_manifest.csv</code> 必须同步更新（<strong>没有清单的音频不入库</strong>），且重做的两首要交<strong>三项循环接缝实测数字</strong>。</li></ul>
+<hr>
+<h2 id="四-合流顺序-我这边">四、合流顺序（我这边）</h2>
+<p>外部工具交完之后，我按这个顺序并回来：</p>
+<ol><li><strong>A 建模</strong> → 跑两把尺子 → 更新 <code>assets/registry.json</code> → 记 <code>modeling-backlog</code> 进度；</li><li><strong>B 作曲</strong> → 校验 manifest 与响度 → 更新 <code>10-presentation</code> §7.3.1 的曲目表；</li><li><strong>C 开发</strong> → <code>dotnet build</code> + <code>coretest</code> + <code>check_contract</code>（9 条 + 自检 10/10）+ 白名单条数必须下降；</li><li><strong>全部并完</strong> → <code>python tools/publish_docs.py</code>（进度页与文档站一起更新）。</li></ol>
+<p>⚠ <strong>进度页只认文档</strong>：<code>acceptance-log.md</code> §一 为空，所以今天做完的所有东西， 在页面上都还是 <code>🧪 待验收</code> —— 这是对的，别去改数字。</p>
+<hr>
+<h2 id="五-今天我自己做什么">五、今天我自己做什么</h2>
+<p>开发线里<strong>风险最高、最容易和外部工具撞车</strong>的两块留给我：</p>
+<div class="tw"><table><thead><tr><th>我做的</th><th>为什么不分出去</th></tr></thead><tbody><tr><td><strong>N1 总装 + 存档</strong>（<code>GameRoot</code> + 存档接线）</td><td>要动 <code>core/</code> 与 <code>scenes/</code>，是全局地基，改错全盘皆输</td></tr><tr><td><strong>R41 / R39 / R40 落地</strong>（<code>config/sim/road.json</code> + <code>road/</code>）</td><td>与 C 线无关但会碰 <code>road/</code>，我自己持有最安全</td></tr></tbody></table></div>
+<p>外部开发工具只做 <code>tools/</code> 与 <code>ui/</code> —— <strong>目录不重叠</strong>，可以真并行。</p>
+<hr>
+<h2 id="六-一句话检查清单-派工前看一遍">六、一句话检查清单（派工前看一遍）</h2>
+<ul><li>[ ] 三份提示词都粘了<strong>对应的</strong>那份，不是"通用"那份（<strong>A 线是 <code>modeling-fix-01.md</code>，B 线是 <code>audio-redo-farview.md</code></strong>）</li><li>[ ] 每个工具都被告知<strong>只提交自己目录</strong></li><li>[ ] 建模的<strong>材质库已存在</strong>（<code>assets/materials/matlib.blend</code>，别再让它重建）</li><li>[ ] 建模 AI 被明确告知<strong>不许动图集、不许改玻璃 roughness、不许改 PBR factor</strong>（三条"不许动"）</li><li>[ ] 开发者知道：<strong>这些交付都还是 <code>🧪 待验收</code></strong>，要你亲手试过才算 <code>✅</code></li><li>[ ] ⚠ <strong>G8（资产路线：1 材质共享图集 vs 6 材质槽）仍待你拍板</strong> —— 不定这一条，A 线返修收不了尾</li></ul>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-05</strong>：首版。三条线（建模/作曲/开发）并行派工；按目录划所有权；统一 R44 状态词与收尾。</li></ul>
+<ul><li><strong>2026-12-05（复核后修订）</strong>：A 线改派 <code>modeling-fix-01.md</code>、B 线改派 <code>audio-redo-farview.md</code>；</li></ul>
+<p>  §3.3 的"两个都 0 FAIL"改为按返修单 §4 的分类目标；§六 补两条检查项。   起因：实测复核发现原派工单的现状数字错误（32/9 → <strong>148/31</strong>），   且原目标"两把尺子 0 FAIL"会<strong>迫使建模 AI 去改坏模型</strong>（玻璃 roughness、PBR 参数）、   去动<strong>未裁定的规范冲突</strong>（图集）。详见 <code>docs/gaps.md</code> G8–G13。</p><div class="pager"><a href="prompts-for-dev-ai.html">← 🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a><a href="prompts-modeling-fix-01.html">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-三条线怎么派">一、三条线怎么派</a><a class="l2" href="#二-文件所有权-最重要-避免-git-打架">二、文件所有权（最重要，避免 git 打架）</a><a class="l2" href="#三-统一收尾-三条线都适用">三、统一收尾（三条线都适用）</a><a class="l3" href="#3-1-状态词-r44-2026-12-05-起强制">3.1 状态词（R44，2026-12-05 起强制）</a><a class="l3" href="#3-2-每条线交付时必须回答三件事">3.2 每条线交付时必须回答三件事</a><a class="l3" href="#3-3-建模-作曲的额外一条">3.3 建模/作曲的额外一条</a><a class="l2" href="#四-合流顺序-我这边">四、合流顺序（我这边）</a><a class="l2" href="#五-今天我自己做什么">五、今天我自己做什么</a><a class="l2" href="#六-一句话检查清单-派工前看一遍">六、一句话检查清单（派工前看一遍）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>
