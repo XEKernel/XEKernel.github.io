@@ -113,7 +113,8 @@
 <a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
-<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 规模与特色</div><h1 id="11-规模架构-megacity-scale">11 · 规模架构（Megacity Scale）</h1>
 <blockquote><strong>本篇不是"一个系统"，是横切全部 8 个系统的架构约束。</strong>（8 系统见 <code>system-boundaries.md</code>，<code>decisions.md</code> R15）<br>它回答一个问题：<strong>2500 km² / 1000 万人口的城，凭什么能在单机上 30 fps 跑起来。</strong><br>定位依据（用户 2026-11-15 明确）：<br>- 地图 <strong>50 km × 50 km = 2500 km²</strong><br>- 可玩版目标 <strong>人口 ≥ 100 万</strong>；打磨年挑战 <strong>1000 万</strong><br>- 车辆 / 行人 agent <strong>必须突破 CS1 的 65,536 上限</strong><br>⚠ 本篇一旦定稿，<code>02</code>–<code>10</code> 全部受其约束。<strong>先读本篇，再读系统篇。</strong><br>⭐ <strong>有效性（R33，2026-11-22）</strong>：曾评估把渲染层换成 WebUI / Three.js，<strong>已否决，继续 Godot</strong>。<br>⇒ <strong>本篇所有实测数字继续有效，不需要重测。</strong> 换栈才会让它们作废。<br>与宪法冲突时以宪法为准；本篇只细化宪法 §三（Tick）、§四（模拟层不认识引擎）。</blockquote>
 <hr>

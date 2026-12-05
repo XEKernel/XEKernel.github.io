@@ -113,7 +113,8 @@
 <a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
-<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 资产与建模</div><h1 id="建模组工作总纲-2026-11-24-重写">建模组工作总纲（2026-11-24 重写）</h1>
 <blockquote>🅰 <strong>本文是「规则总纲」</strong>（提示词模板、负向词库、翻车清单）——给建模组<strong>边做边查</strong>。<br>🅱 <strong>要「一次性粘给建模 AI」的总指令，在 <code>docs/prompts/for-modeling-ai.md</code></strong>。<br>🅲 <strong>要「现在做什么、什么顺序」看 <code>modeling-backlog.md</code></strong>；逐件规格 <code>batch-01</code> / <code>batch-02</code> / <strong><code>batch-03</code>（2026-12-01 新增）</strong>。<br>⚠ 不要拿本文整篇去当 prompt：它太长，且含大量"为什么"，粘过去会稀释重点。</blockquote>
 <blockquote><strong>为什么重写</strong>：第一批 8 个模型技术项全过（槽名/单体/降级都对），但开发者一看就说<br>「像动画片里面的一样」，要求「几乎要跟现实的一样」。<br>旧版提示词有三个病，<strong>只改文案治不好</strong>：<br>① 写着<code>【相机】等轴测视角，浅灰底，无环境</code> —— 这条本身就在要求<strong>无光照出图</strong>；<br>② <code>【材质】白瓷砖+水泥抹灰</code> —— 只给材料名，<strong>没给 PBR 数值、没要求法线</strong>；<br>③ <code>【细节】女儿墙压顶、门口台阶</code> —— 只列构件，<strong>不说"多脏、哪里不齐"</strong>。<br>所以这次重写的是<strong>三件事一起</strong>：提示词结构 + 技术要求 + 验收标准。<br>只改其中一件，结果不会变。</blockquote>

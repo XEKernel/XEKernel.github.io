@@ -113,13 +113,15 @@
 <a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
-<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 资产与建模</div><h1 id="第二批模型清单与提示词-道路-车辆-标识">第二批模型清单与提示词（道路 / 车辆 / 标识）</h1>
 <blockquote>🅰 <strong>本文是「第二批 16 件的逐件规格 + 提示词」</strong>。<br>🅱 <strong>要粘给建模 AI 的总指令在 <code>docs/prompts/for-modeling-ai.md</code></strong>（SA-3 会照本文做）。</blockquote>
 <blockquote><strong>用途</strong>：直接复制规格去生产。<strong>16 个资产</strong>，目标是让 B2 的路网能真跑起来。<br><strong>前置</strong>：规范见 <code>14-model-prompts.md</code> §九，<strong>写实要求见 <code>realism-spec.md</code>（最高优先级）</strong>。<br><strong>与第一批最大的不同</strong>：这批大多是<strong>模块件</strong>（沿曲线拼）和<strong>会动的物件</strong>（要合批），不是独立建筑。</blockquote>
 <blockquote>🔴 <strong>本批必须达到"写实档"，不是第一批的"动画片档"</strong>（2026-11-24 开发者裁定）<br>第一批的问题已定位：<strong>0 张 normal/roughness/AO、8 个模型 PBR 参数完全相同、玻璃无反射、预览图无方向光与 AO</strong>。<br>⇒ 本批开工前，<strong>必须先有 <code>assets/materials/matlib.blend</code></strong>（由 SA-1 建，见 <code>agent-plan.md</code>），<br><strong>所有材质引用它，不许自己现造</strong>。硬指标见 <code>realism-spec.md</code> §四 / §八。<br>三条最容易漏的：<br>① <strong>每个材质必须有 normal + ORM</strong>（否则表面在光下是平的，就是塑料）<br>② <strong>颜色要去饱和 + 有脏污层</strong>（明度标准差 ≥ 0.04，不许平涂）<br>③ <strong>车辆必须有脏</strong>（下裙边泥点、轮拱溅泥）——干净车漆在 4.7 m 尺度下就是玩具车</blockquote>
 <blockquote>⚠ <strong>第一批返修与本批并行</strong>（返修单：<code>batch-01-fix.md</code>），两者都依赖 <code>matlib</code>。<br>第一批的 4 条技术修正仍要做：<code>construction</code> 轴心改 footprint 中心、<code>gas_station</code> 注明靠贴图降级、<br>面数余量花在轮廓、命名统一 <code>lod0/lod1</code>（截图仍用 <code>t1/t3</code>）。</blockquote>
 <hr>
+<blockquote>🔴 <strong>2026-12-05 裁定 R47（干净基准）—— 本条优先于本文后面所有【脏污等级】。</strong><br>建筑默认按 <strong>D1「维护良好」</strong> 生产；<strong>D2/D3 一律不进几何、不进顶点色、不烘进基准 albedo</strong>，<br>改为<strong>同一套 UV 下的 albedo 变体</strong>（换贴图即变旧）。<br>文中若仍写「脏污等级 D2 / D3」，请当作 <strong><code>aged</code> 变体的目标</strong>，不是基准模型的目标。<br>详见 <code>docs/decisions.md</code> <strong>R47</strong> 与 <code>docs/assets/realism-spec.md</code> §5.4。</blockquote>
 <h2 id="〇-本批三条额外铁律-比第一批更严">〇、本批三条额外铁律（比第一批更严）</h2>
 <h3 id="〇-一-桥梁-道路是模块-不是一整条">〇·一 桥梁/道路是<strong>模块</strong>，不是一整条</h3>
 <blockquote>❌ 别给一条 500 m 长的桥。要给<strong>一段 30 m 标准跨</strong>，引擎沿曲线拼。</blockquote>

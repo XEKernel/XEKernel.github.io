@@ -113,7 +113,8 @@
 <a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
-<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 审查与报告</div><h1 id="渲染层选型-要不要把渲染换成-webui-three-js">渲染层选型：要不要把渲染换成 WebUI（Three.js）</h1>
 <blockquote>## ⛔ 结论：已否决（R33，2026-11-22）<br>开发者拍板：「<strong>干脆还是继续 Godot 吧</strong>」。<br>本报告<strong>保留原样留档</strong>，理由与"重议触发条件（W-1/W-2/W-3）"见 <code>decisions.md</code> 的 <strong>R33</strong>。<br>留档价值：里面的工具链实测（MSVC 有 / SDK 缺 / MSYS2 遮蔽 <code>link.exe</code>）与 Three.js 实例化边界<br>（1–10 万、每帧写矩阵是瓶颈）<strong>以后仍有参考价值</strong>，不要删。</blockquote>
 <blockquote>2026-11-22，开发者提出：「模拟等逻辑计算用 C#，渲染等用 WebUI，这样动画也好做，Three.js 也不错。」<br>本文是<strong>提案 + 可判定的实测计划</strong>。裁定已出：<strong>R33 否决，继续 Godot</strong>（见篇首横幅）。</blockquote>
