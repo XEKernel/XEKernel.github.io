@@ -102,14 +102,15 @@
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
 <a href="reference-road-style-cn.html" class="on" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
 <div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
-<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
-<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
 <a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
-<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a></nav>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 参考资料</div><h1 id="中国道路样式-与欧美的差别-只读参考">中国道路样式 · 与欧美的差别（只读参考）</h1>
 <blockquote><strong>触发</strong>：开发者 2026-11-29「中国道路与欧洲美国还是有差别的，可以看看国标」。<br><strong>本文件回答两件事</strong>：① 我们的文档<strong>已经写了什么、缺什么</strong>（实测，不是估的）<br>② 缺的怎么补 —— <strong>哪些进 <code>road_data</code>、哪些只是渲染</strong>，别把表现需求做成数据字段。<br>⚠ 本文件所有数值都带置信度。<strong>未核对不得写进 <code>config/</code></strong>（宪法 L5 + <code>gb-standards</code> 约定）。</blockquote>
 <hr>
@@ -157,7 +158,7 @@
 <ul><li><strong>2026-11-29</strong>：首版。开发者指出中国道路样式与欧美有别、应看国标。</li></ul>
 <p>  实测盘点 <code>02</code> 的关键词覆盖（渠化 0、盲道 0、缘石 1），   给出 14 条中美欧对照、三层归属判据、五部规范清单与七项待核数值；   同步在 <code>12</code> 登记 F124–F128（盲道 / 右转渠化 / 中央护栏 / 公交专用道与港湾 / 待转区）。</p>
 <ul><li><strong>2026-12-01</strong>：<strong>核对国标</strong>（CJJ 37 §5.3.2 / GB 5768.3 §4.7–4.9 / GB 50763 §3.2 全部取到条文），</li></ul>
-<p>  把 §五 的"待核"换成核对结果（11 项【确认】、2 项【实践】、1 项仍缺）；   新增 <strong>§六 适用范围分档</strong>（村/镇/县/市）——开发者指出村庄道路不该套城市规范，   并给出村道"&lt;6 m 不设中心线"的实践依据；由此提出 <strong>Q17</strong>（<code>local</code> 6 m 还是新增 <code>village</code> 档）。</p><div class="pager"><a href="reference-gb-standards.html">← 中国规范参考 · 建筑形态相关（只读）</a><a href="prompts-for-new-session.html">📋 开新会话用的提示词（通用入口） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-现状盘点-2026-11-29-实测-02-road-md-关键词计数">一、现状盘点（2026-11-29 实测：02-road.md 关键词计数）</a><a class="l2" href="#二-先分清层级-关键-别把表现做成数据">二、先分清层级（关键：别把表现做成数据）</a><a class="l2" href="#三-中美欧对照-定性差异-按-对玩法-观感的影响-排序">三、中美欧对照（定性差异，按"对玩法/观感的影响"排序）</a><a class="l2" href="#四-我国规范清单-名称-确认-条文与数值一律-待核">四、我国规范清单（名称【确认】，条文与数值一律【待核】）</a><a class="l2" href="#五-国标核对结果-2026-12-01-核">五、国标核对结果（2026-12-01 核）</a><a class="l2" href="#六-适用范围-不是所有路都按城市规范">六、适用范围：不是所有路都按城市规范</a><a class="l3" href="#对我们-config-的影响-需要裁定">对我们 config 的影响（⚠ 需要裁定）</a><a class="l2" href="#七-与现有文档的关系">七、与现有文档的关系</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  把 §五 的"待核"换成核对结果（11 项【确认】、2 项【实践】、1 项仍缺）；   新增 <strong>§六 适用范围分档</strong>（村/镇/县/市）——开发者指出村庄道路不该套城市规范，   并给出村道"&lt;6 m 不设中心线"的实践依据；由此提出 <strong>Q17</strong>（<code>local</code> 6 m 还是新增 <code>village</code> 档）。</p><div class="pager"><a href="reference-gb-standards.html">← 中国规范参考 · 建筑形态相关（只读）</a><a href="prompts-roster.html">📌 提示词派工对照表（哪份给哪个 AI） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-现状盘点-2026-11-29-实测-02-road-md-关键词计数">一、现状盘点（2026-11-29 实测：02-road.md 关键词计数）</a><a class="l2" href="#二-先分清层级-关键-别把表现做成数据">二、先分清层级（关键：别把表现做成数据）</a><a class="l2" href="#三-中美欧对照-定性差异-按-对玩法-观感的影响-排序">三、中美欧对照（定性差异，按"对玩法/观感的影响"排序）</a><a class="l2" href="#四-我国规范清单-名称-确认-条文与数值一律-待核">四、我国规范清单（名称【确认】，条文与数值一律【待核】）</a><a class="l2" href="#五-国标核对结果-2026-12-01-核">五、国标核对结果（2026-12-01 核）</a><a class="l2" href="#六-适用范围-不是所有路都按城市规范">六、适用范围：不是所有路都按城市规范</a><a class="l3" href="#对我们-config-的影响-需要裁定">对我们 config 的影响（⚠ 需要裁定）</a><a class="l2" href="#七-与现有文档的关系">七、与现有文档的关系</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

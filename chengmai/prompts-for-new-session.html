@@ -102,14 +102,15 @@
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
 <a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
 <div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
 <a href="prompts-for-new-session.html" class="on" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
-<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
-<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
 <a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
-<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a></nav>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="开新会话用的提示词-通用入口">📋 开新会话用的提示词（通用入口）</h1>
 <blockquote><strong>这份是给「新会话的 Agent」的</strong>，不是给人读的说明文档。<br><strong>用法</strong>：新建会话 → 把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 之间的<strong>全部文字</strong>粘进去 → 不要改。<br>⚠ <strong>先看你是哪类任务，别一律用本文件</strong>：<br>- <strong>道路系统</strong> → <code>for-road-system.md</code>（有 v7，含 R39/R40 落地）<br>- <strong>音效 / BGM</strong> → <code>for-audio-ai.md</code>（v2，含"四个角色 + 差异矩阵"）<br>- <strong>建模（建筑/道路件/车辆）</strong> → <code>for-modeling-ai.md</code>（含 P0 顺序 + 国标尺寸）<br>- <strong>其余（模拟/UI/存档/其他系统）</strong> → 用本文件<br>⚠ <strong>2026-12-04 更新</strong>：<code>NEXT.md</code> 已同步重写（不再是过时的 T1–T10 表），两份内容一致；<br>若仍出现冲突，以本文件的「实测状态」表为准。</blockquote>
 <hr>
@@ -132,7 +133,7 @@ dotnet run --project bench/coretest
 python bench/lint_docs.py</code></pre>
 <h2 id="禁止">禁止</h2>
 <ol><li>❌ 重做已写过的代码（尤其 <strong>B2 路网</strong>：<code>road/</code> 8 个文件都有实现，别从零再来一遍；但<strong>它有大量未完成项</strong>，见 <code>NEXT</code> §四）。</li><li>❌ 新增 <code>scripts/sim/</code> 目录；<code>road/</code> 加第 9 个文件（先提裁定）。</li><li>❌ 在 <code>sim/</code> 用 Godot 类型；❌ 数值写死。</li><li>❌ 改已有断言来让新代码变绿；新行为加新编号。</li><li>❌ <strong>自己给功能下「完成 / 做好」的结论</strong>（R44，2026-12-05）：断言全绿也只能写 <code>🧪 已实现 · 待验收</code>；<code>✅ 已验收</code> 只能由开发者实机确认后写进 <code>docs/acceptance-log.md</code>。</li><li>❌ 自己拍板设计取舍（宪法 §五：AI 只能提方案，写进 <code>decisions.md</code> 待拍板）。</li></ol>
-<p>===== 结束 =====</p><div class="pager"><a href="reference-road-style-cn.html">← 中国道路样式 · 与欧美的差别（只读参考）</a><a href="prompts-for-road-system.html">📋 开新会话用的提示词 · 道路修建系统（第七阶段） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#第一件事-读这四份-按顺序">第一件事：读这四份（按顺序）</a><a class="l2" href="#实测状态-2026-12-04-覆盖-next-md">⭐ 实测状态（2026-12-04，覆盖 NEXT.md）</a><a class="l2" href="#还能做的-按优先级-别自己发明">还能做的（按优先级，别自己发明）</a><a class="l2" href="#通用纪律-违反-契约红">通用纪律（违反 = 契约红）</a><a class="l2" href="#命令">命令</a><a class="l2" href="#禁止">禁止</a></div></div></main>
+<p>===== 结束 =====</p><div class="pager"><a href="prompts-dispatch-2026-12-05.html">← 今日派工单 · 2026-12-05（三条线并行）</a><a href="prompts-for-road-system.html">📋 开新会话用的提示词 · 道路修建系统（第七阶段） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#第一件事-读这四份-按顺序">第一件事：读这四份（按顺序）</a><a class="l2" href="#实测状态-2026-12-04-覆盖-next-md">⭐ 实测状态（2026-12-04，覆盖 NEXT.md）</a><a class="l2" href="#还能做的-按优先级-别自己发明">还能做的（按优先级，别自己发明）</a><a class="l2" href="#通用纪律-违反-契约红">通用纪律（违反 = 契约红）</a><a class="l2" href="#命令">命令</a><a class="l2" href="#禁止">禁止</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

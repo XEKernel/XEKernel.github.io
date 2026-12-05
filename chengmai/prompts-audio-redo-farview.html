@@ -102,14 +102,15 @@
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
 <a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
 <div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
 <a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
 <a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
 <a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
-<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
-<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
-<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
 <a href="prompts-modeling-fix-01.html" title="🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）">🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a>
-<a href="prompts-audio-redo-farview.html" class="on" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a></nav>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" class="on" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="远观档-bgm-重做单-bgm_farview_b-bgm_farview_c">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</h1>
 <blockquote><strong>这份是给「作曲 AI」的</strong>，是 <code>docs/prompts/for-audio-ai.md</code> 的<strong>补充与覆盖</strong>。<br><strong>用法</strong>：把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 之间全部文字粘给对方。<br><strong>建立于</strong>：2026-12-05，<strong>基于对现有 6 首 BGM 的波形实测</strong>。<br>⚠ <strong>本单覆盖 <code>for-audio-ai.md</code> 的两处</strong>：<br>① 它的「BPM 70–84」与「任意两首 BPM 差 ≥10」在 3 首以上时<strong>数学上冲突</strong>，远观档按本单放宽；<br>② 它「交付格式 WAV 48k/24bit」与「命名 <code>bgm_farview_b.ogg</code>」自相矛盾，本单统一为 <strong><code>.wav</code></strong>。<br>⚠ <strong>状态词（R44）</strong>：交付只能写 <code>🧪 已实现 · 待验收</code>，<strong>不许写"完成"</strong>。</blockquote>
 <hr>
@@ -145,10 +146,16 @@
 <h3 id="同时消除-manifest-的自相矛盾">同时消除 manifest 的自相矛盾</h3>
 <p>现状：<code>loop_start_samples</code> 写 <code>0</code>，备注却写「39 / 40 小节循环（<strong>第 2 小节起</strong>）」—— 两句话不可能同时成立。</p>
 <ul><li><code>loop_start_samples</code> 必须是<strong>真实的循环点采样序号</strong>（48 kHz 下，第 2 小节起不是 0）。</li><li>如果循环点确实在 0，就<strong>改备注</strong>，不要留两套说法。</li></ul>
+<h2 id="4-5-工具链现状与管线重建-实测-2026-12-05">4.5 · 工具链现状与管线重建（实测，2026-12-05）</h2>
+<p>现有 6 首 BGM 的 manifest 声明来源是「<strong>music21 编曲 + MuseScore 4 渲染 + Python 合成打击与混音</strong>」。 实测工具链<strong>都在</strong>，但<strong>生成脚本不在仓库里</strong>：</p>
+<div class="tw"><table><thead><tr><th>工具</th><th>状态</th><th>路径</th></tr></thead><tbody><tr><td>Python</td><td>✅</td><td><code>F:\Python\python.exe</code></td></tr><tr><td><strong>music21</strong></td><td>✅ <strong>10.5.2</strong></td><td>同上（<code>import music21</code> 可用）</td></tr><tr><td><strong>MuseScore 4</strong></td><td>✅</td><td><code>C:\Program Files\MuseScore 4\bin\MuseScore4.exe</code>（命令行渲染）</td></tr><tr><td><strong>生成脚本</strong></td><td>⛔ <strong>不在仓库</strong></td><td><code>git log --all</code> 里只有 <code>assets/audio/</code> 的 README、manifest 与 wav —— <strong>脚本从未入库</strong></td></tr></tbody></table></div>
+<p>⇒ <strong>你必须重建这条管线</strong>（编曲 → 渲染 → 混音 → 循环接缝处理），不能只交两个 wav。</p>
+<p><strong>要求</strong>：</p>
+<ol><li>脚本放 <strong><code>tools/audio/</code></strong>（这个目录本次划给 B 线，C 线不会碰）。</li><li><strong>可复现</strong>：交付时给一条命令能重跑出这两首（例：<code>python tools/audio/make_farview.py --only b,c</code>）。</li><li><strong>循环接缝处理必须在脚本里实现</strong>（§4 的三项指标是脚本算出来的，不是手调的）。</li><li>脚本里<strong>不许硬编码本机绝对路径</strong>到产物里（路径用参数或相对路径）。</li></ol>
 <h2 id="5-技术规格-与-for-audio-ai-md-一致-冲突处以本单为准">5 · 技术规格（与 for-audio-ai.md 一致，冲突处以本单为准）</h2>
 <div class="tw"><table><thead><tr><th>项</th><th>要求</th></tr></thead><tbody><tr><td><strong>交付格式</strong></td><td><strong>WAV 48 kHz / 24-bit 立体声</strong>（游戏内再转 OGG Vorbis）</td></tr><tr><td><strong>文件命名</strong></td><td><strong><code>bgm_farview_b.wav</code> / <code>bgm_farview_c.wav</code></strong> —— ⚠ <code>for-audio-ai.md</code> 的「命名 <code>.ogg</code>」与它自己的「交付 WAV」矛盾，<strong>以 <code>.wav</code> 为准</strong>（现有 6 首也都是 <code>.wav</code>）</td></tr><tr><td>目录</td><td><code>assets/audio/music/</code>（<strong>直接覆盖</strong>同名旧文件）</td></tr><tr><td>响度</td><td><strong>−20 LUFS</strong>；<strong>峰值 ≤ −1 dBTP</strong>（现有一首实测峰值与 manifest 声明吻合，如 <code>farview_a</code> 声明 −7.06 / 实测 −7.08 dBFS —— 这个精度要保持）</td></tr><tr><td>循环</td><td>必须无缝，见 §4</td></tr><tr><td>编制</td><td>弦乐 / 钢琴 / 大提琴；<strong>不要</strong>铜管齐奏、大鼓、人声、歌词</td></tr><tr><td>调性</td><td>温和不悲不亢；远观档可用关系小调（<code>a</code> 是 D 大调，<code>b</code> 原为 B 小调）</td></tr></tbody></table></div>
 <h2 id="6-交付物">6 · 交付物</h2>
-<ol><li><code>assets/audio/music/bgm_farview_b.wav</code>（覆盖）</li><li><code>assets/audio/music/bgm_farview_c.wav</code>（覆盖）</li><li><code>assets/audio/audio_manifest.csv</code> —— <strong>只改这两行</strong>，<code>a</code> 与市景 / UI 的行<strong>一个字都不许动</strong></li><li>汇报里附：<strong>差异矩阵（3×3）</strong> + <strong>§4 的三个接缝实测数字</strong> + 每首「在游戏里什么时候响」</li></ol>
+<ol><li><code>assets/audio/music/bgm_farview_b.wav</code>（覆盖）</li><li><code>assets/audio/music/bgm_farview_c.wav</code>（覆盖）</li><li><code>assets/audio/audio_manifest.csv</code> —— <strong>只改这两行</strong>，<code>a</code> 与市景 / UI 的行<strong>一个字都不许动</strong></li><li><strong><code>tools/audio/</strong></code> 生成脚本**（可复现，含循环接缝处理；见 §4.5）</li><li>汇报里附：<strong>差异矩阵（3×3）</strong> + <strong>§4 的三个接缝实测数字</strong> + 每首「在游戏里什么时候响」</li></ol>
 <h2 id="7-禁止事项">7 · 禁止事项</h2>
 <ol><li>❌ <strong>不许改 <code>bgm_farview_a</code></strong>（它是"清晨"角色的基准，也是差异对比的参照）</li><li>❌ <strong>不许动市景三首与 6 个 UI 音效</strong></li><li>❌ <strong>不许把市景曲降音量 / 加混响当远观曲</strong> —— 必须真的重做</li><li>❌ <strong>不许为了"差异"加史诗管弦 / 战鼓 / 人声</strong>（那是 4X 游戏）</li><li>❌ <strong>不许滥用"五声音阶 + 古筝笛子"</strong> —— 要当代中国的日常，不要旅游宣传片</li><li>❌ <strong>不许只声明"无缝"而不给实测数字</strong></li><li>❌ <strong>不许改 <code>bench/</code> 下的任何脚本</strong></li></ol>
 <h2 id="8-汇报格式">8 · 汇报格式</h2>
@@ -160,7 +167,9 @@
 # 指标：peak / RMS / 5 s 分段 RMS / 首尾 50 ms 峰值 / 尾 12 s 与头 12 s 的归一化互相关（含 ±2 s 滞后搜索）</code></pre>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-12-05</strong>：新建。起因：① 实测确认远观三首的配器与动态轮廓都相同（不只是配器）；</li></ul>
-<p>  ② 实测发现 6 首 BGM 的循环接缝都有 2–8 dB 电平跳变，且 manifest 声称的"尾叠回首"在波形上无证据；   ③ 发现 <code>for-audio-ai.md</code> 内部两处自相矛盾（BPM 范围 vs 差异判据；交付 WAV vs 命名 .ogg）。</p><div class="pager"><a href="prompts-modeling-fix-01.html">← 🔧 建模返修单 · 第一批 23 件（覆盖 for-modeling-ai.md 的过时数字）</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#1-为什么重做-实测-不是感觉">1 · 为什么重做（实测，不是感觉）</a><a class="l2" href="#2-角色分配-a-不动">2 · 角色分配（a 不动）</a><a class="l2" href="#3-差异判据-硬要求">3 · 差异判据（硬要求）</a><a class="l3" href="#bpm-范围按本单放宽-for-audio-ai-md-的-70-84-在这里会失效">⚠ BPM 范围按本单放宽（for-audio-ai.md 的 70–84 在这里会失效</a><a class="l3" href="#必须附-差异矩阵-3-3-对比-缺了不收">必须附「差异矩阵」（3×3 对比，缺了不收）</a><a class="l2" href="#4-循环接缝-这一条是本次新增的硬要求-实测发现现在不合格">4 · ⭐ 循环接缝：这一条是本次新增的硬要求（实测发现现在不合格）</a><a class="l3" href="#重做的两首必须实测验证接缝-交付时附三个数字">重做的两首必须实测验证接缝，交付时附三个数字</a><a class="l3" href="#同时消除-manifest-的自相矛盾">同时消除 manifest 的自相矛盾</a><a class="l2" href="#5-技术规格-与-for-audio-ai-md-一致-冲突处以本单为准">5 · 技术规格（与 for-audio-ai.md 一致，冲突处以本单为准）</a><a class="l2" href="#6-交付物">6 · 交付物</a><a class="l2" href="#7-禁止事项">7 · 禁止事项</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#附-本次实测方法-给开发者留档">附：本次实测方法（给开发者留档）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  ② 实测发现 6 首 BGM 的循环接缝都有 2–8 dB 电平跳变，且 manifest 声称的"尾叠回首"在波形上无证据；   ③ 发现 <code>for-audio-ai.md</code> 内部两处自相矛盾（BPM 范围 vs 差异判据；交付 WAV vs 命名 .ogg）。</p>
+<ul><li><strong>2026-12-05（同日，补 §4.5）</strong>：实测确认 music21 10.5.2 与 MuseScore 4 都在，但<strong>音频生成脚本从未入库</strong></li></ul>
+<p>  ⇒ 补「管线重建 + 脚本入 <code>tools/audio/</code> + 可复现」要求。目录划分见 <code>docs/prompts/roster.md</code> §四。</p><div class="pager"><a href="prompts-for-audio-ai.html">← 📋 开新会话用的提示词 · AI 音效 / BGM 制作</a><a href="prompts-for-dev-ai.html">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#1-为什么重做-实测-不是感觉">1 · 为什么重做（实测，不是感觉）</a><a class="l2" href="#2-角色分配-a-不动">2 · 角色分配（a 不动）</a><a class="l2" href="#3-差异判据-硬要求">3 · 差异判据（硬要求）</a><a class="l3" href="#bpm-范围按本单放宽-for-audio-ai-md-的-70-84-在这里会失效">⚠ BPM 范围按本单放宽（for-audio-ai.md 的 70–84 在这里会失效</a><a class="l3" href="#必须附-差异矩阵-3-3-对比-缺了不收">必须附「差异矩阵」（3×3 对比，缺了不收）</a><a class="l2" href="#4-循环接缝-这一条是本次新增的硬要求-实测发现现在不合格">4 · ⭐ 循环接缝：这一条是本次新增的硬要求（实测发现现在不合格）</a><a class="l3" href="#重做的两首必须实测验证接缝-交付时附三个数字">重做的两首必须实测验证接缝，交付时附三个数字</a><a class="l3" href="#同时消除-manifest-的自相矛盾">同时消除 manifest 的自相矛盾</a><a class="l2" href="#4-5-工具链现状与管线重建-实测-2026-12-05">4.5 · 工具链现状与管线重建（实测，2026-12-05）</a><a class="l2" href="#5-技术规格-与-for-audio-ai-md-一致-冲突处以本单为准">5 · 技术规格（与 for-audio-ai.md 一致，冲突处以本单为准）</a><a class="l2" href="#6-交付物">6 · 交付物</a><a class="l2" href="#7-禁止事项">7 · 禁止事项</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#附-本次实测方法-给开发者留档">附：本次实测方法（给开发者留档）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>
