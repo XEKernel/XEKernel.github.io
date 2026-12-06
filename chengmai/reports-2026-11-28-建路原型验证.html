@@ -114,7 +114,9 @@
 <a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
 <a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
 <a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
-<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a></nav>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 审查与报告</div><h1 id="建路原型验证-直线-曲线-高架-隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</h1>
 <blockquote>⚠ <strong>本篇是"能画出来"的阶段成果，已被后续的 <code>2026-11-28-道路系统B2.md</code> 覆盖</strong>：<br>那份做完了 SoA 三表 / 车道 / 路口几何 / 围合面 / 拆分删除 / 造价存档 / 标线渲染（T1–T8）。<br>本篇保留作留痕——尤其是 §七/§八 那两个拐弯缺陷的根因分析，仍然有效。<br>⚠ <strong>§五·5「view 还没真正接 C#、需要定 C#→GDScript 的桥」这条已作废</strong>（2026-11-28 晚 <strong>R37</strong> 定为全 C#，<br>不需要桥：<code>RoadEdit.cs</code> 直接调 <code>RoadBuilder</code>）。同样的，§六 里"GDScript 版曲线副本靠 canary 对表"的做法也已删除。</blockquote>
 <blockquote><strong>一句话结论</strong>：四类道路都能按 CS1 的几何规则画出来并渲染正确；<br><strong>21 组 headless 断言全绿、契约九条全绿</strong>。缺的是路口与车道连接，不是"能不能画"。<br>日期：2026-11-28　触发：开发者"先验证直线、曲线、高架能不能画出来，然后是否正常"</blockquote>
