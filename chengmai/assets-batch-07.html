@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第七批 · 施工机械（P0 八台） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" class="on" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 资产与建模</div><h1 id="第七批-施工机械-p0-八台">第七批 · 施工机械（P0 八台）</h1>
+<blockquote><strong>建立于</strong>：2026-12-06。<strong>依据</strong>：<code>15-model-inventory</code> <strong>§3.18 施工机械与设备（25 类，已有分级与规则）</strong>·<br><strong>R55</strong>（工程机械进本体，按层数选设备）· <code>23-construction</code> §6.2.1（施工阶段）。<br>⚠ <strong>本批不新造分类</strong> —— 25 类早在 <code>3.18</code> 定好了（含开发者 2026-11-27 的原话与塔吊覆盖算法）。<br>本批只补<strong>建模必需的量化</strong>：尺寸、面数、关键构件、涂装，并挑出 <strong>P0 八台</strong>先做。</blockquote>
+<hr>
+<h2 id="〇-为什么现在做">〇、为什么现在做</h2>
+<p><code>construction</code> 是唯一的施工资产，而它只是"<strong>一栋在建楼 + 一台塔吊</strong>"。 真实工地是<strong>一组机械在不同阶段轮换</strong>（<code>23-construction</code> §6.2.1）：</p>
+<div class="tw"><table><thead><tr><th>层数</th><th>起重</th><th>混凝土</th><th>土方</th><th>运输</th></tr></thead><tbody><tr><td><strong>1–3 层（村庄）</strong></td><td>⭐ <strong>无机械</strong>（人工 + 三脚架）</td><td>现场小型搅拌机</td><td>小挖机（可选）</td><td>农用车</td></tr><tr><td>4–6 层（镇）</td><td>汽车吊</td><td>搅拌车 + 溜槽</td><td>挖机</td><td>渣土车</td></tr><tr><td><strong>7–30 层（县/市）</strong></td><td><strong>平臂塔吊</strong> + 施工电梯</td><td>搅拌车 + <strong>泵车</strong></td><td>挖机 + 渣土车</td><td>平板车</td></tr><tr><td>30 层+（超高层）</td><td><strong>动臂塔吊 2–4 台</strong>（随高度递减至 1）</td><td>拖泵 + 布料机</td><td>桩基 + 深基坑</td><td>大量渣土车</td></tr></tbody></table></div>
+<p>⚠ <strong>村庄期没有塔吊</strong> —— 这条是开发者明确点名的，也是"城市长大了"最直观的信号。</p>
+<hr>
+<h2 id="一-p0-八台-先做这批">一、P0 八台（先做这批）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>id</th><th>名称</th><th>外形尺寸（长×宽×高 m）</th><th>L0 面数</th><th>关键构件（缺一就不像）</th></tr></thead><tbody><tr><td>1</td><td><code>eq_excavator</code></td><td><strong>挖掘机</strong>（20 t 级反铲）</td><td>9.5 × 2.8 × 3.0</td><td>≤2500</td><td>履带 + <strong>动臂/斗杆/铲斗三段</strong> + 4 根油缸（可见）+ 驾驶室 + 配重</td></tr><tr><td>2</td><td><code>eq_dump</code></td><td><strong>渣土车</strong>（自卸）</td><td>8.5 × 2.5 × 3.4</td><td>≤2200</td><td>高栏货厢 + ⭐ <strong>密闭篷布盖</strong>（中国强制）+ 液压顶升（举起时可见）</td></tr><tr><td>3</td><td><code>eq_mixer</code></td><td><strong>混凝土搅拌车</strong></td><td>8.0 × 2.5 × 3.9</td><td>≤2200</td><td>⭐ <strong>倾斜旋转罐体</strong>（后端锥 + 螺旋叶片外露）+ 进料斗 + 出料槽</td></tr><tr><td>4</td><td><code>eq_pump_truck</code></td><td><strong>泵车（臂架泵）</strong></td><td>12.0 × 2.5 × 4.0</td><td>≤3000</td><td>⭐ <strong>折叠臂 3–5 节</strong>（展开 37–56 m）+ 支腿 4 根 + 料斗 + 输送管</td></tr><tr><td>5</td><td><code>lift_truck</code></td><td><strong>汽车吊</strong>（伸缩臂）</td><td>12.0 × 2.5 × 3.6</td><td>≤2500</td><td>卡车底盘 + <strong>伸缩臂 3–4 节</strong> + <strong>支腿</strong> + 卷扬 + 吊钩</td></tr><tr><td>6</td><td><code>lift_crawler</code></td><td><strong>履带吊</strong>（桁架臂）</td><td>15.0 × 4.0 × 3.5</td><td>≤3000</td><td>履带底盘 + <strong>桁架臂（格构杆件）</strong> + 主副钩 + 配重块</td></tr><tr><td>7</td><td><code>lift_tower_flat</code></td><td><strong>平臂塔吊</strong></td><td>臂长 <strong>50–60</strong>，塔身高按层数</td><td>≤3500</td><td>标准节格构 + <strong>水平臂 + 小车变幅</strong> + 平衡臂 + 配重 + 司机室</td></tr><tr><td>8</td><td><code>rd_paver_asphalt</code></td><td><strong>沥青摊铺机</strong></td><td>6.5 × 2.5 × 3.0</td><td>≤2500</td><td>料斗 + 刮板 + <strong>熨平板（横向全宽）</strong> + 履带 + 操作台</td></tr></tbody></table></div>
+<p><strong>P1 备用</strong>（这批不做）：<code>eq_loader</code> 装载机 · <code>eq_roller</code> 压路机 · <code>eq_pile_rig</code> 打桩机 · <code>lift_tower_luff</code> 动臂塔吊 · <code>eq_hoist</code> 施工电梯 · <code>eq_flatbed</code> 平板车 · <code>rd_paver_slipform</code> / <code>rd_paver_roller</code> / <code>rd_joint_cutter</code> / <code>rd_bitumen_sprayer</code> / <code>rd_grader</code>。</p>
+<hr>
+<h2 id="二-涂装-用中国工地的真实配色-这一条最省力也最有效">二、涂装：用中国工地的真实配色（这一条最省力也最有效）</h2>
+<div class="tw"><table><thead><tr><th>品牌/类型</th><th>主色</th><th>用在哪</th></tr></thead><tbody><tr><td><strong>徐工</strong></td><td><strong>黄</strong>（#F2A900 附近）+ 黑</td><td>汽车吊 / 泵车 / 压路机</td></tr><tr><td><strong>三一</strong></td><td><strong>红</strong>（#C8102E）+ 白</td><td>泵车 / 挖掘机 / 搅拌车</td></tr><tr><td><strong>中联重科</strong></td><td>绿白（#007A3D + 白）</td><td>泵车 / 汽车吊</td></tr><tr><td><strong>柳工 / 临工</strong></td><td>黄</td><td>装载机 / 挖掘机</td></tr><tr><td><strong>塔吊</strong></td><td><strong>黄</strong>（标准节）+ 白/红（臂端警示）</td><td>平臂 / 动臂</td></tr><tr><td><strong>渣土车</strong></td><td>白/绿（各地强制色不同）+ <strong>篷布盖</strong></td><td><code>eq_dump</code></td></tr></tbody></table></div>
+<p>⚠ <strong>不许全用"工程黄"</strong>：一片工地全是同一种黄，看起来像玩具套装。 每台给 <strong>2–3 个涂装变体</strong>（黄/红/绿白），按城市随机。</p>
+<hr>
+<h2 id="三-技术要点">三、技术要点</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>要求</th></tr></thead><tbody><tr><td><strong>坐标系</strong></td><td>米制，+Y 上，<strong>车头朝 −Z</strong>，轴心在<strong>底面中心</strong>（与车辆一致）</td></tr><tr><td><strong>LOD</strong></td><td>L0 ≤3000（近景）· L1 ≤800（中景，去掉油缸/螺栓）· L2 ≤100（远景 billboard）</td></tr><tr><td><strong>可动部件</strong></td><td><strong>建模时保持分离</strong>（臂、斗、罐体、支腿各是独立对象），引擎侧做动画；<strong>不要焊死</strong></td></tr><tr><td><strong>贴图</strong></td><td>六槽（<code>body</code> 主色 / <code>metal</code> 结构 / <code>glass</code> 驾驶室 / <code>sign</code> 品牌字 / <code>base</code> 底盘）；<strong>D1 干净基准</strong></td></tr><tr><td><strong>吨位标识</strong></td><td>臂上/车身的吨位数字与品牌字<strong>不烘进贴图</strong>（<code>18-signage</code> 动态渲染）；模型只留牌面</td></tr><tr><td><strong>脏污</strong></td><td>工地机械<strong>允许比建筑脏一档</strong>（D1 偏上）：轮/履带带泥、斗口磨损；<strong>但不许锈穿</strong></td></tr></tbody></table></div>
+<hr>
+<h2 id="四-验收">四、验收</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>判据</th><th>门槛</th></tr></thead><tbody><tr><td>E1</td><td>3 m 外看一台</td><td>能认出<strong>是哪种机械</strong>（挖机/搅拌车/泵车/塔吊…），不是"一台黄色的车"</td></tr><tr><td>E2</td><td>挖掘机</td><td>动臂、斗杆、铲斗<strong>三段可辨</strong>，油缸可见</td></tr><tr><td>E3</td><td>泵车</td><td><strong>折叠臂能看出 3–5 节</strong>，支腿放下</td></tr><tr><td>E4</td><td>渣土车</td><td><strong>有篷布盖</strong>（无盖 = 不合格，中国强制）</td></tr><tr><td>E5</td><td>塔吊</td><td>水平臂 + <strong>小车</strong> + 平衡臂 + 配重，格构杆件不是实心方管</td></tr><tr><td>E6</td><td>涂装</td><td>同场景 3 台<strong>不是同一种黄</strong></td></tr><tr><td>E7</td><td>可动件</td><td>臂/斗/罐体/支腿是<strong>独立对象</strong>（能被引擎单独旋转）</td></tr><tr><td>E8</td><td>面数</td><td>L0 ≤3000，L1 ≤800，L2 ≤100</td></tr></tbody></table></div>
+<hr>
+<h2 id="五-与既有资产的关系-不要重复做">五、与既有资产的关系（不要重复做）</h2>
+<div class="tw"><table><thead><tr><th>已有</th><th>关系</th></tr></thead><tbody><tr><td><code>construction</code>（塔吊 + 在建体）</td><td><strong>它的塔吊可复用为本批 <code>lift_tower_flat</code></strong>，但两者要解耦（在建体单独，塔吊可独立摆放）</td></tr><tr><td><code>veh_truck</code>（重型卡车，含自卸/罐车三型）</td><td>⚠ 若 <code>veh_truck</code> 已含自卸/罐车变体，则 <code>eq_dump</code> / <code>eq_mixer</code> <strong>只做"工程版"差异件</strong>（高栏/罐体），不要重复整车</td></tr><tr><td><code>stk_gantry</code> 龙门吊</td><td>不在此列（工业组），<strong>不重复计</strong></td></tr></tbody></table></div>
+<hr>
+<h2 id="六-来源">六、来源</h2>
+<div class="tw"><table><thead><tr><th>数据</th><th>来源</th></tr></thead><tbody><tr><td>25 类清单 / P 级 / 塔吊覆盖算法 / 按层数选设备</td><td><code>15-model-inventory</code> §3.18（含开发者 2026-11-26 / 11-27 原话）</td></tr><tr><td>施工阶段与机械对应</td><td><code>23-construction</code> §6.2.1</td></tr><tr><td>渣土车必须密闭</td><td>各地渣土运输管理规定（强制篷布/密闭盖）</td></tr><tr><td>沥青 vs 水泥设备组合不同</td><td>§3.18 道路施工组（2026-11-26 开发者指出）</td></tr></tbody></table></div>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-06 12:10</strong>：新建。开发者问"工程机械有没有在现有建模列表里" ——</li></ul>
+<p>  查证：<strong>清单里有（3.18，25 类，规格齐全），但一台都没建模</strong>。本批补 P0 八台的量化规格   （尺寸/面数/关键构件/中国涂装）与 E1–E8 验收。</p><div class="pager"><a href="assets-batch-06.html">← 第六批 · 自然植被与树木生长（规格正本）</a><a href="assets-modeling-backlog.html">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#〇-为什么现在做">〇、为什么现在做</a><a class="l2" href="#一-p0-八台-先做这批">一、P0 八台（先做这批）</a><a class="l2" href="#二-涂装-用中国工地的真实配色-这一条最省力也最有效">二、涂装：用中国工地的真实配色（这一条最省力也最有效）</a><a class="l2" href="#三-技术要点">三、技术要点</a><a class="l2" href="#四-验收">四、验收</a><a class="l2" href="#五-与既有资产的关系-不要重复做">五、与既有资产的关系（不要重复做）</a><a class="l2" href="#六-来源">六、来源</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

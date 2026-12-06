@@ -61,6 +61,10 @@
 <a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
 <a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
 <a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
 <a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
 <a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
 <div class="grp">计划与纪律</div>
@@ -118,7 +122,14 @@
 <a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
 <a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
 <a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
-<a href="prompts-modeling-redo-01.html" class="on" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a></nav>
+<a href="prompts-modeling-redo-01.html" class="on" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="建模重做单-标杆件-vlg_court-r48">🔁 建模重做单 · 标杆件 vlg_court（R48）</h1>
 <blockquote><strong>这份是给「建模 AI」的</strong>，不是给人读的说明。<strong>用法</strong>：把 <code>===== 开始 =====</code> 到 <code>===== 结束 =====</code> 全部粘过去。<br><strong>建立于</strong>：2026-12-06 08:35。<strong>依据</strong>：<code>decisions.md</code> <strong>R48</strong>（重做）· <strong>R47</strong>（干净基准）·<br>诊断报告 <code>docs/reports/2026-12-06-建模重做诊断.md</code>。<br>🔴 <strong>只做一件。</strong> 做完等开发者肉眼确认，<strong>不许自行批量</strong>。</blockquote>
 <hr>
@@ -171,7 +182,7 @@ python bench/check_realism.py</code></pre>
 <p>⚠ 只有第 1 条过了，才谈批量（R48）。</p>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-12-06 08:35</strong>：新建。v1 全部重做（R48），先做 <code>vlg_court</code> 一件标杆。</li></ul>
-<p>  核心是把"面数下限 / 几何细节清单 / 预览管线 / 材质反射"四件事写死 ——   上一版只写了上限和"要有时间痕迹"，所以既做少了面数，又做旧了。</p><div class="pager"><a href="prompts-dispatch-2026-12-06.html">← 今日派工单 · 2026-12-06（三条线）</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-为什么重做-先看懂-否则会做出同样的东西">0 · 为什么重做（先看懂，否则会做出同样的东西）</a><a class="l2" href="#1-唯一交付物">1 · 唯一交付物</a><a class="l2" href="#2-尺寸与形态-按-batch-01-一-不许改">2 · 尺寸与形态（按 batch-01 §一，不许改）</a><a class="l2" href="#3-面数-这是下限-不是上限">3 · ⭐ 面数：这是下限，不是上限</a><a class="l2" href="#4-必须有的几何细节-缺一件就是没做完">4 · ⭐ 必须有的几何细节（缺一件就是没做完）</a><a class="l2" href="#5-材质-六槽-干净基准-d1">5 · 材质（六槽 + 干净基准 D1）</a><a class="l2" href="#6-预览管线-这条不改-重做白做">6 · ⭐ 预览管线（这条不改，重做白做）</a><a class="l2" href="#7-交付清单-缺一不算交">7 · 交付清单（缺一不算交）</a><a class="l2" href="#8-交付前自检三问-自己先过">8 · 交付前自检三问（自己先过）</a><a class="l2" href="#9-验收命令-还是要跑-它只防硬伤-不判好看">9 · 验收命令（还是要跑，它只防硬伤，不判好看）</a><a class="l2" href="#10-禁止事项">10 · 禁止事项</a><a class="l2" href="#11-汇报">11 · 汇报</a><a class="l2" href="#附-给开发者的验收建议-不是给-ai-的">附：给开发者的验收建议（不是给 AI 的）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  核心是把"面数下限 / 几何细节清单 / 预览管线 / 材质反射"四件事写死 ——   上一版只写了上限和"要有时间痕迹"，所以既做少了面数，又做旧了。</p><div class="pager"><a href="prompts-dispatch-2026-12-06.html">← 今日派工单 · 2026-12-06（三条线）</a><a href="prompts-modeling-redo-02.html">🔁 建模修复单 02 · vlg_court 纹理重复（R49） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-为什么重做-先看懂-否则会做出同样的东西">0 · 为什么重做（先看懂，否则会做出同样的东西）</a><a class="l2" href="#1-唯一交付物">1 · 唯一交付物</a><a class="l2" href="#2-尺寸与形态-按-batch-01-一-不许改">2 · 尺寸与形态（按 batch-01 §一，不许改）</a><a class="l2" href="#3-面数-这是下限-不是上限">3 · ⭐ 面数：这是下限，不是上限</a><a class="l2" href="#4-必须有的几何细节-缺一件就是没做完">4 · ⭐ 必须有的几何细节（缺一件就是没做完）</a><a class="l2" href="#5-材质-六槽-干净基准-d1">5 · 材质（六槽 + 干净基准 D1）</a><a class="l2" href="#6-预览管线-这条不改-重做白做">6 · ⭐ 预览管线（这条不改，重做白做）</a><a class="l2" href="#7-交付清单-缺一不算交">7 · 交付清单（缺一不算交）</a><a class="l2" href="#8-交付前自检三问-自己先过">8 · 交付前自检三问（自己先过）</a><a class="l2" href="#9-验收命令-还是要跑-它只防硬伤-不判好看">9 · 验收命令（还是要跑，它只防硬伤，不判好看）</a><a class="l2" href="#10-禁止事项">10 · 禁止事项</a><a class="l2" href="#11-汇报">11 · 汇报</a><a class="l2" href="#附-给开发者的验收建议-不是给-ai-的">附：给开发者的验收建议（不是给 AI 的）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

@@ -61,6 +61,10 @@
 <a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
 <a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
 <a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
 <a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
 <a href="assets-agent-plan.html" class="on" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
 <div class="grp">计划与纪律</div>
@@ -118,7 +122,14 @@
 <a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
 <a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
 <a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
-<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a></nav>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 资产与建模</div><h1 id="资产任务分包方案-可直接交给另一个-ai-开子代理">资产任务分包方案（可直接交给另一个 AI 开子代理）</h1>
 <blockquote>🅰 <strong>本文是「分包方案」</strong>（依赖图、任务边界、独立性要求、汇总表）。<br>🅱 <strong>可直接粘贴的总提示词已单独抽到 <code>docs/prompts/for-modeling-ai.md</code></strong>（本文 §七 是它的早期版本，仍保留作参考）。<br>⚠ 交给建模 AI 时用那一份，不要用本文整篇。</blockquote>
 <blockquote>建立于 2026-11-24。目的：把"<strong>修第一批</strong> + <strong>做第二批</strong> + <strong>建立写实基线</strong>"拆成可并行的子任务，<br>每个子任务都有独立边界、输入依赖、交付物和验收命令，<strong>互不阻塞、能并行</strong>。<br>三份规范是唯一依据，子代理不必读其它文档：<br>- <code>realism-spec.md</code> —— <strong>写实基线</strong>（必须最先读，所有子任务都受它约束）<br>- <code>batch-01-fix.md</code> —— 第一批返修单<br>- <code>batch-02.md</code> —— 第二批规格<br>- <code>config/art/batch-02.json</code> —— 第二批机器可读清单<br>- <strong><code>batch-03.md</code>（2026-12-01 新增）</strong> —— 第三批 10 件：路面材质 / 路缘人行道盲道 / 护栏 / 渠化岛 / 大跨桥 / 公交港湾 / 标线贴花<br>- <strong><code>modeling-backlog.md</code></strong> —— 施工顺序（P0/P1/P2，按"卡住谁"排）</blockquote>

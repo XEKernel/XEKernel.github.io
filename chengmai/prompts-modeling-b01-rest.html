@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" class="on" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="批量单-batch-01-剩余-7-栋-按标杆件标准">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</h1>
+<blockquote><strong>给「建模 AI」的</strong>。<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘过去。<br><strong>建立于</strong>：2026-12-06 09:30。<strong>依据</strong>：<strong>R48</strong>（重做 + 标杆先行）· <strong>R49</strong>（纹理不许可见重复）· <strong>R47</strong>（干净基准 D1）。<br><strong>标杆件 <code>vlg_court</code> 已由开发者验收</strong>（「这回建模不错」，见 <code>acceptance-log.md</code> M1）—— <strong>它就是标准</strong>。</blockquote>
+<hr>
+<p>===== 开始 =====</p>
+<h1 id="任务-按-vlg_court-的标准-重做-batch-01-剩余-7-栋建筑">任务：按 vlg_court 的标准，重做 batch-01 剩余 7 栋建筑</h1>
+<p>项目根目录：<code>&amp;lt;项目路径&amp;gt;</code></p>
+<h2 id="0-标准就是-vlg_court-先看它-再动手">0 · 标准就是 vlg_court（先看它，再动手）</h2>
+<p>去读 <code>assets/models/buildings/vlg_court/</code>：</p>
+<ul><li><code>SOURCE.md</code>（做法说明）· <code>tex/vlg_court_macro_noise.png</code>（宏观噪声，<strong>可以直接复用同一张</strong>）</li><li><code>checks/vlg_court_real.png</code>（观感基准）· <code>slots.json</code>（六槽 + tris）</li></ul>
+<p><strong>照它做，但不要照抄它的 UV 与贴图</strong>（每栋的砖纹/色差必须自己生成）。</p>
+<h2 id="1-七栋清单-尺寸-层数不许改">1 · 七栋清单（尺寸/层数<strong>不许改</strong>）</h2>
+<div class="tw"><table><thead><tr><th>顺序</th><th>id</th><th>占地 / 形态</th><th>L0 面数</th><th>最关键的特征</th></tr></thead><tbody><tr><td>1</td><td><code>shop_street</code></td><td>36 × 12 m · <strong>2–3 层</strong>（7.5 / 10.5 m 参差）· <strong>6 间店面</strong></td><td><strong>15000–20000</strong></td><td>⭐ <strong>6 间必须互不相同</strong>（招牌、卷帘门开合、雨棚新旧、地砖）—— 这是"参差"的全部</td></tr><tr><td>2</td><td><code>city_slab</code></td><td>46 × 14 m · <strong>11 层</strong> · 总高 33 m · 3 个单元</td><td><strong>20000–25000</strong></td><td>⭐ <strong>11 层 × 3 单元 = 33 组窗户</strong>，重复最致命：每单元阳台形态不同、封窗比例不同、空调机位不规则</td></tr><tr><td>3</td><td><code>adm_fire</code></td><td>45 × 32 m · <strong>3 层</strong> · 高 12 m · <strong>4 个车库门</strong></td><td>12000–15000</td><td>红色车库门（硬特征）、训练塔、旗杆、水带架、场坪标线</td></tr><tr><td>4</td><td><code>factory</code></td><td>96 × 60 m · 单层 · 檐 9 m / 脊 11 m</td><td>12000–15000</td><td>彩钢肋条（几何）、屋脊通风器、天窗、女儿墙、装卸平台、雨棚</td></tr><tr><td>5</td><td><code>gas_station</code></td><td>40 × 25 m · 罩棚高 6 m</td><td>8000–12000</td><td>罩棚柱（圆）、4 台加油机、便利店、价格牌、油罐区护栏</td></tr><tr><td>6</td><td><code>construction</code></td><td>在建楼 30 × 20 m · <strong>8 层</strong>（24 m）· 塔吊臂 50 m</td><td>12000–15000</td><td><strong>塔吊是桁架几何</strong>（不是贴图/方管）、脚手架、安全网、施工电梯、材料堆</td></tr><tr><td>7</td><td><code>bus_stop</code></td><td>长 12 m · 深 1.8 m · 高 2.8 m</td><td><strong>4000–6000</strong></td><td>候车亭玻璃（有反射）、长凳、线路牌、垃圾桶、站台铺装</td></tr></tbody></table></div>
+<p>⚠ <strong>一件一件交，交一件就停</strong>（等我确认再下一件）。<strong>不要 7 件一起交</strong> —— 一起错就要一起返工。</p>
+<h2 id="2-每件必须达到的四条-标杆件的四条">2 · 每件必须达到的四条（标杆件的四条）</h2>
+<h3 id="2-1-面数-下限">2.1 面数 = 下限</h3>
+<div class="tw"><table><thead><tr><th>类型</th><th>下限</th></tr></thead><tbody><tr><td>高层 / 大面宽（<code>city_slab</code> / <code>shop_street</code>）</td><td><strong>≥ 15000</strong>（<code>city_slab</code> 建议 ≥ 20000）</td></tr><tr><td>一般建筑（<code>adm_fire</code> / <code>factory</code> / <code>construction</code>）</td><td><strong>≥ 12000</strong></td></tr><tr><td>小屋（<code>gas_station</code>）</td><td>≥ 8000</td></tr><tr><td>小构件（<code>bus_stop</code>）</td><td>≥ 4000</td></tr></tbody></table></div>
+<p>⚠ 面数从<strong>细节</strong>来：檐口退台、窗框厚度、窗台、勒脚散水、雨水管、阳台栏板、空调机位、螺栓、倒角。 <strong>不是靠加细分。</strong></p>
+<h3 id="2-2-纹理-三层随机-r49-硬门槛">2.2 纹理：三层随机（R49，硬门槛）</h3>
+<ol><li><strong>单块色差</strong>：砖/瓦/彩钢板明度 <strong>±4–6%</strong></li><li><strong>UV 打散</strong>：每个墙面/每个单元/每层 <strong>随机偏移 + 90° 旋转或镜像</strong>（相邻面砖缝不许对齐）</li><li><strong>宏观明暗</strong>：低频噪声（可直接用 <code>vlg_court_macro_noise.png</code>，换 scale）按<strong>物体坐标</strong>调制</li></ol>
+<p>   albedo <strong>±8%</strong> / rough <strong>±0.10</strong></p>
+<p>⭐ <strong>每件的"重复陷阱"不一样，按下面处理</strong>：</p>
+<div class="tw"><table><thead><tr><th>件</th><th>最容易露馅的地方</th><th>额外做法</th></tr></thead><tbody><tr><td><code>shop_street</code></td><td>6 间店面一样</td><td>每间<strong>独立</strong>的招牌尺寸/位置、卷帘门开合角度、雨棚颜色、门头高度</td></tr><tr><td><code>city_slab</code></td><td>33 组窗户/阳台排成矩阵</td><td>每单元阳台<strong>封/不封</strong>不同、空调机位随机 2–3 处错位、晾衣杆位置随机</td></tr><tr><td><code>factory</code></td><td>96 m 屋面一条条肋</td><td>肋条间距有 <strong>±2 cm</strong> 变化、屋面每 12 m 一道<strong>采光带</strong>打断节奏</td></tr><tr><td><code>construction</code></td><td>脚手架网格</td><td>网格<strong>不必对齐</strong>、安全网有破口、材料堆随机</td></tr><tr><td><code>adm_fire</code></td><td>4 个车库门</td><td>门缝/门楣一致，但<strong>门牌号、墙面色差</strong>不同</td></tr><tr><td><code>gas_station</code></td><td>罩棚柱</td><td>柱子可以一致（工业件本来就一致），靠<strong>地面油渍与轮胎痕</strong>打散</td></tr><tr><td><code>bus_stop</code></td><td>玻璃</td><td>玻璃要有<strong>反射</strong>（<code>rough 0.03–0.08</code>），不是蓝纸片</td></tr></tbody></table></div>
+<h3 id="2-3-材质-六槽-d1-干净基准">2.3 材质（六槽 + D1 干净基准）</h3>
+<ul><li>六槽名恰好 <code>body / roof / base / glass / metal / sign</code>；变体写 <code>slots.json</code> 的 <code>materials</code></li><li><strong>金属</strong>：<code>metallic 0.85–0.95</code> / <code>rough 0.35–0.5</code>，要有环境反射</li><li><strong>玻璃</strong>：<code>rough 0.03–0.08</code>，必须有反射</li><li><strong>脏污基准 D1</strong>：只允许窗下雨痕、墙根 0.5 m 溅泥、轻微褪色。❌ 不许 D2/D3、不许锈穿、不许苔藓</li><li>顶点色<strong>只做 AO</strong>，墙根不低于 <strong>0.90</strong></li></ul>
+<h3 id="2-4-预览-同一套管线-不许换">2.4 预览（同一套管线，不许换）</h3>
+<p>HDRI/渐变天空 · 三点光 · 50 mm · 1.6 m 视高 · 中性灰地面 + AO（❌ 棋盘格）· <strong>1.8 m 标尺柱</strong>（❌ 方块人）· 开 AO/GI · ≥1024² · <strong>3 张</strong>（正面 3/4 · 背面 · 俯视 45°）</p>
+<h2 id="2-5-每件都要有的-中国街道构件-r51-shop_street-已因此被退回">2.5 ⭐ 每件都要有的"中国街道构件"（R51，shop_street 已因此被退回）</h2>
+<blockquote>市容规范描述的是<strong>改造后</strong>；我们做的是<strong>改造前</strong>。以下构件<strong>不是"脏"</strong>，干净基准同样要有。</blockquote>
+<div class="tw"><table><thead><tr><th>构件</th><th>尺寸 / 做法</th><th>用在哪些件</th></tr></thead><tbody><tr><td><strong>防盗网</strong> F130</td><td>凸出 0.2–0.3 m，方格 12 cm，方钢 8 mm；同楼新旧不统一</td><td><code>city_slab</code>（33 组窗全要）、<code>shop_street</code>、<code>adm_fire</code> 宿舍</td></tr><tr><td><strong>空中飞线</strong> F131</td><td>成捆、有弧垂、2–3 m 高、至少 3 处搭接（杆→招牌→树）</td><td>沿街的 <code>shop_street</code> / <code>adm_fire</code> / <code>gas_station</code> / <code>bus_stop</code></td></tr><tr><td><strong>空调外机 + 支架 + 冷凝水管</strong> F134</td><td>0.8×0.3×0.55 m，底距地 ≥2.5 m，三角支架 + 水管下垂 + 空调罩</td><td>除 <code>factory</code> / <code>construction</code> 外全要</td></tr><tr><td><strong>屋顶太阳能 / 水箱</strong> F132</td><td>集热板 1.5×2 m 斜 30° + 卧式水箱 Ø0.6×1.6 m；或不锈钢水箱</td><td><code>city_slab</code> / <code>shop_street</code> / <code>adm_fire</code></td></tr><tr><td><strong>店面前台阶</strong> F133</td><td>高出人行道 0.15–0.45 m，1–3 级，前缘防滑条</td><td><code>shop_street</code> / <code>adm_fire</code> / <code>gas_station</code></td></tr><tr><td><strong>落地立牌</strong> F135</td><td>0.4×0.6 m A 字架</td><td><code>shop_street</code></td></tr><tr><td><strong>货物外摆</strong> F136</td><td>冰柜/纸箱/货架，<strong>只 2–3 处</strong>，不是每家都有</td><td><code>shop_street</code> / <code>gas_station</code></td></tr><tr><td><strong>墙面小广告</strong> F137</td><td>「办证/开锁/通下水道」，1 m 以下、门框边、电箱上</td><td><code>shop_street</code> / <code>city_slab</code></td></tr></tbody></table></div>
+<p>⚠ 面数因此上调：沿街建筑 <strong>20000–28000</strong>（<code>city_slab</code> 可到 30000），花在构件上，不许加细分。</p>
+<p>⚠ <code>factory</code> 与 <code>construction</code> 例外：厂区做<strong>围墙 + 门卫 + 货运雨棚 + 监控杆</strong>， 工地做<strong>围挡（≥2 m）+ 安全网 + 洗车槽 + 材料堆</strong>，不要硬塞防盗网。</p>
+<h2 id="3-每件的交付清单">3 · 每件的交付清单</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>文件</th></tr></thead><tbody><tr><td>1</td><td><code>&amp;lt;id&amp;gt;_v01_lod0.glb</code> / <code>_lod1.glb</code>（六槽名；L0 达下限）</td></tr><tr><td>2</td><td><code>&amp;lt;id&amp;gt;_v01.slots.json</code>（slots 六色 + materials + <strong>真实 tris</strong>）</td></tr><tr><td>3</td><td><code>checks/&amp;lt;id&amp;gt;_t1.png</code> <code>_t2</code> <code>_t3</code> <code>_t5.png</code></td></tr><tr><td>4</td><td><code>checks/&amp;lt;id&amp;gt;_real.png</code> <code>_real_back.png</code> <code>_real_top.png</code></td></tr><tr><td>5</td><td><code>SOURCE.md</code>（面数 / 轴心 / normal-ORM 打包 / <strong>D1</strong> / macro 噪声用法 / 变体图集布局）</td></tr></tbody></table></div>
+<p><code>registry.json</code> <strong>不用你改</strong>（主会话统一登记）。</p>
+<h2 id="4-交付前自检-每件都跑">4 · 交付前自检（每件都跑）</h2>
+<pre class="code" data-lang="bash"><code>python bench/check_assets.py  assets/models/buildings
+python bench/check_realism.py</code></pre>
+<div class="tw"><table><thead><tr><th>判据</th><th>门槛</th></tr></thead><tbody><tr><td><strong>缩到 50% 取 3 处放大</strong></td><td>看不出同一块图案（R49，<strong>硬门槛</strong>）</td></tr><tr><td>关掉贴图只看白模</td><td>还认得出是什么建筑</td></tr><tr><td>标尺柱旁</td><td>门高 / 层高 / 檐高对得上</td></tr><tr><td>槽名 / 缺 t1–t5 / 缺 real</td><td><strong>0</strong></td></tr><tr><td>图集张数</td><td>允许 &gt;2（R45），<strong>不许合并、不许重烘</strong></td></tr><tr><td>R-4 / R-5</td><td>永远是红的（检查器误报），<strong>别动</strong></td></tr></tbody></table></div>
+<h2 id="5-禁止">5 · 禁止</h2>
+<ol><li>❌ <strong>不许改尺寸、层数、占地、单元数</strong>（<code>batch-01</code> 定死了）</li><li>❌ 不许做旧（D1）；不许用加脏掩盖重复</li><li>❌ 不许用贴图表现窗、门、砖缝、瓦垄、肋条（结构必须几何）</li><li>❌ 不许一次交 7 件 —— <strong>交一件停一次</strong></li><li>❌ 不许动 <code>vlg_court</code>（已验收）与 <code>_archive/</code> 里的 v1</li><li>❌ 不许动 <code>batch-02</code> 的桥隧/车辆/设施（那是下一轮）</li></ol>
+<h2 id="6-汇报-每件一次">6 · 汇报（每件一次）</h2>
+<ol><li>L0 / L1 真实面数</li><li>这件<strong>最容易重复的地方</strong>，你用什么办法打散的（具体到 UV / 噪声 / 几何）</li><li>自检三条的结论</li><li>两把尺子结果</li><li>状态词 <strong><code>🧪 已实现 · 待验收</code></strong></li></ol>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="附-给开发者的验收顺序-每件">附：给开发者的验收顺序（每件）</h2>
+<ol><li><strong>先看 <code>_real.png</code></strong>：像不像照片？不像直接退</li><li><strong>缩到 50%</strong>：还有没有"贴图格子"</li><li><strong>看易露馅处</strong>：<code>shop_street</code> 看 6 间店面、<code>city_slab</code> 看 33 组窗、<code>factory</code> 看屋面</li><li>最后看 <code>_t3.png</code>（纯色档）能不能认出是什么</li></ol>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-06 09:30</strong>：新建。<code>vlg_court</code> 经开发者验收（<code>acceptance-log</code> M1），按 R48 放行批量；</li></ul>
+<p>  七栋按"最能露馅 → 最不容易"排序，仍要求<strong>一件一件交</strong>。</p><div class="pager"><a href="prompts-modeling-redo-02.html">← 🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a><a href="prompts-modeling-facade-cn-01.html">🏪 修复单 · shop_street 不像中国街道（R51） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-标准就是-vlg_court-先看它-再动手">0 · 标准就是 vlg_court（先看它，再动手）</a><a class="l2" href="#1-七栋清单-尺寸-层数不许改">1 · 七栋清单（尺寸/层数不许改）</a><a class="l2" href="#2-每件必须达到的四条-标杆件的四条">2 · 每件必须达到的四条（标杆件的四条）</a><a class="l3" href="#2-1-面数-下限">2.1 面数 = 下限</a><a class="l3" href="#2-2-纹理-三层随机-r49-硬门槛">2.2 纹理：三层随机（R49，硬门槛）</a><a class="l3" href="#2-3-材质-六槽-d1-干净基准">2.3 材质（六槽 + D1 干净基准）</a><a class="l3" href="#2-4-预览-同一套管线-不许换">2.4 预览（同一套管线，不许换）</a><a class="l2" href="#2-5-每件都要有的-中国街道构件-r51-shop_street-已因此被退回">2.5 ⭐ 每件都要有的"中国街道构件"（R51，shop_street 已因此被退回）</a><a class="l2" href="#3-每件的交付清单">3 · 每件的交付清单</a><a class="l2" href="#4-交付前自检-每件都跑">4 · 交付前自检（每件都跑）</a><a class="l2" href="#5-禁止">5 · 禁止</a><a class="l2" href="#6-汇报-每件一次">6 · 汇报（每件一次）</a><a class="l2" href="#附-给开发者的验收顺序-每件">附：给开发者的验收顺序（每件）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

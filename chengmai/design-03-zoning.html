@@ -61,6 +61,10 @@
 <a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
 <a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
 <a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
 <a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
 <a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
 <div class="grp">计划与纪律</div>
@@ -118,7 +122,14 @@
 <a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
 <a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
 <a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
-<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a></nav>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 系统设计</div><h1 id="03-分区与生长-用地分类-小区-容积率-生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</h1>
 <blockquote>依据：<code>decisions.md</code> <strong>R4</strong>（按国标、分年代）/ <strong>R6</strong>（地块由道路围合）/ <strong>R7</strong>（R1R2R3 全立）/<br><strong>R9</strong>（7 系统）/<strong>R12</strong>（DLC 走子模块）。<br>本篇是「城市长什么样」的真源，也是 <code>02-road</code> 的下游（它给 block face，本篇产 parcel）。</blockquote>
 <hr>
@@ -139,7 +150,7 @@
 <h3 id="2-3-子类-工业四门类-商业四形态">2.3 子类：工业四门类、商业四形态</h3>
 <blockquote>用户 2026-11-15：「工业也分很多类……而像中国这种全产业链国家工业门类就更多了」<br>「商业也分很多种，比如菜市场、农贸市场，还有娱乐性的商场、小吃街等」。</blockquote>
 <p><strong><code>M</code> 工业：按产业链功能分 4 类</strong>（不按国标 41 个大类，也不按 CS 的"农林油矿"）</p>
-<div class="tw"><table><thead><tr><th>子类</th><th>名称</th><th>服务谁</th><th>特征</th></tr></thead><tbody><tr><td><strong><code>M0</code></strong></td><td><strong>资源开采</strong>（煤矿 / 铁矿 / 油气井 / 稀土矿 / 砂石场）</td><td><strong>原料供给全链</strong></td><td><strong>只能建在资源点上</strong>；有储量与年产量；采完枯竭；采煤有<strong>沉陷区</strong>后果（F71–F73）</td></tr><tr><td><code>M1</code></td><td><strong>建材工业</strong></td><td><strong>建造</strong>（水泥/钢材/混凝土）</td><td>占地大、需货运、<strong>决定全城建设速度</strong></td></tr><tr><td><code>M1b</code></td><td><strong>化学工业</strong>（石化 + 煤化工 + 化肥）</td><td>塑料/化纤/化肥/焦炭</td><td><strong>可技改"减燃料增化工"</strong>（F90）；高耗水、高碳</td></tr><tr><td><code>M2</code></td><td>消费品工业</td><td>商业供给（食品/轻工）</td><td>中等占地，就业密集</td></tr><tr><td><code>M3</code></td><td>装备与电子</td><td>高薪岗位</td><td>需技能人口，土地产出高</td></tr><tr><td><code>M3h</code></td><td><strong>高新技术产业</strong>（推打磨年）</td><td>高附加值、高税收</td><td><strong>需通信覆盖 + 高技能人口 + 快速路</strong>；高新区形态见 <code>12-china-features</code> §11.3</td></tr><tr><td><code>M4</code></td><td>物流仓储</td><td>进口与末端配送</td><td>需贴近快速路/枢纽</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>子类</th><th>名称</th><th>服务谁</th><th>特征</th></tr></thead><tbody><tr><td><strong><code>M0</code></strong></td><td><strong>资源开采</strong>（煤矿 / 铁矿 / 油气井 / 稀土矿 / 砂石场 / <strong>用材林场</strong>※）</td><td><strong>原料供给全链</strong></td><td><strong>只能建在资源点上</strong>；有储量与年产量；采完枯竭；采煤有<strong>沉陷区</strong>后果（F71–F73）。※<strong>用材林场</strong>是可再生子类：采完是"迹地"，10–20 年可恢复（<strong>R54 选 B</strong>）</td></tr><tr><td><code>M1</code></td><td><strong>建材工业</strong></td><td><strong>建造</strong>（水泥/钢材/混凝土）</td><td>占地大、需货运、<strong>决定全城建设速度</strong></td></tr><tr><td><code>M1b</code></td><td><strong>化学工业</strong>（石化 + 煤化工 + 化肥）</td><td>塑料/化纤/化肥/焦炭</td><td><strong>可技改"减燃料增化工"</strong>（F90）；高耗水、高碳</td></tr><tr><td><code>M2</code></td><td>消费品工业</td><td>商业供给（食品/轻工）</td><td>中等占地，就业密集</td></tr><tr><td><code>M3</code></td><td>装备与电子</td><td>高薪岗位</td><td>需技能人口，土地产出高</td></tr><tr><td><code>M3h</code></td><td><strong>高新技术产业</strong>（推打磨年）</td><td>高附加值、高税收</td><td><strong>需通信覆盖 + 高技能人口 + 快速路</strong>；高新区形态见 <code>12-china-features</code> §11.3</td></tr><tr><td><code>M4</code></td><td>物流仓储</td><td>进口与末端配送</td><td>需贴近快速路/枢纽</td></tr></tbody></table></div>
 <p>⚠ <strong><code>M1</code> 是唯一会反向影响 <code>zoning</code> 自己的子类</strong>：建材产能不足 → 工地停工（见 <code>12-china-features</code> F60）。 这是全场唯一"工业制约城市生长"的闭环。</p>
 <p><strong><code>B</code> 商业：按形态分 4 类</strong></p>
 <div class="tw"><table><thead><tr><th>子类</th><th>形态</th><th>服务半径</th><th>峰值时段</th></tr></thead><tbody><tr><td><code>B1</code></td><td><strong>沿街底商</strong></td><td>300–500 m</td><td>全天平稳，晚饭后略高</td></tr><tr><td><code>B2</code></td><td><strong>菜市场 / 农贸市场</strong></td><td>500–800 m</td><td><strong>早高峰（6–9 点）——第三段峰形</strong></td></tr><tr><td><code>B3</code></td><td><strong>商场 / 综合体</strong></td><td>2–3 km</td><td>周末与节假日</td></tr><tr><td><code>B4</code></td><td><strong>小吃街 / 夜市</strong></td><td>800 m</td><td><strong>夜间</strong>（<code>time_slot=3</code>，推打磨年）</td></tr></tbody></table></div>

@@ -61,6 +61,10 @@
 <a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
 <a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
 <a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
 <a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
 <a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
 <div class="grp">计划与纪律</div>
@@ -118,7 +122,14 @@
 <a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
 <a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
 <a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
-<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a></nav>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 入门</div><h1 id="next-当前进度与下一批任务">NEXT · 当前进度与下一批任务</h1>
 <blockquote>🅰 <strong>本文是「任务规划文档」</strong>（给人和 agent 读：具体做什么、改哪些文件、验收是什么）。<br>🅱 <strong>要「粘给新会话 Agent」的那段指令，在 <code>docs/prompts/for-new-session.md</code></strong>。<br>两者分工：<strong>提示词管"怎么开工"，本文管"做什么、验收是什么"</strong>。<br>📊 <strong>想看一页图 → <code>docs/progress.html</code></strong>（进度条 / 批次 / RD 逐条 / 任务清单；改数字只改 <code>tools/build_progress.py</code> 的 DATA 区）。</blockquote>
 <blockquote>⚠ <strong>本文 2026-12-04 全文重写</strong>。上一版（11-24～11-26）说"<code>sim/</code> 24 个空桩、<code>view/</code> 5 个 <code>.gd</code>、<br>契约七条、下一步 T2/T3/B2"，<strong>四条全部与现实相反</strong>，会诱导新会话重做已完成的工作。<br>现状以 §三 实测表为准。</blockquote>
@@ -136,8 +147,8 @@
 <h3 id="3-2-三条闸门-每批必跑">3.2 三条闸门（每批必跑）</h3>
 <pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                   # 0 错
 dotnet run --project bench/coretest                            # 45 组 491 条 0 失败
-godot --headless --path . --script tools/check_contract.gd
-godot --headless --path . --script tools/check_contract.gd -- --self-test
+godot --headless --path . --script res://tools/ContractCheck.cs
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
 python bench/lint_docs.py</code></pre>
 <h3 id="3-2b-导出可执行文件-开发者要直接打开游戏时">3.2b 导出可执行文件（开发者要直接打开游戏时）</h3>
 <blockquote>⚠ <code>build/</code> 与 <code>export_presets.cfg</code> 都被 <code>.gitignore</code> 忽略 ⇒ 导出产物<strong>不入库</strong>，预设是本地配置。</blockquote>
@@ -147,7 +158,7 @@ godot --headless --path . --export-release "Windows Desktop" build/win64/Chengma
 <p>  窗口已加「<strong>进程首次启动居中一次</strong>」（<code>PageBase.CenterWindowOnce</code>）—— 导出程序在 1920×1080 单屏上曾被摆到 x ≈ -80（左边被裁）。</p>
 <ul><li>⚠ <strong>目前没有可玩的游戏循环</strong>：<code>新游戏</code> 进的是 <strong>HUD 骨架</strong>（面板自己写着「数据未接 sim（81 骨架）」），<code>读取存档</code> 灰显，<code>模组</code> 未实现。</li></ul>
 <h3 id="3-3-资产与音频">3.3 资产与音频</h3>
-<div class="tw"><table><thead><tr><th>项</th><th>状态</th></tr></thead><tbody><tr><td>建模</td><td>🔴 <strong>v1 全部重做（R48，2026-12-06）</strong>：24 件技术合格但<strong>观感不合格</strong>（23 件 L0 &lt; 8000、均值 1880，<code>vlg_court</code> 只做到预算 12%；预览是"纯灰背景 + 棋盘格 + 方块人"）⇒ 归档到 <code>_archive/models-v1_2026-12-06/</code>，<strong>只先做 <code>vlg_court</code> 一件标杆</strong>（<code>prompts/modeling-redo-01.md</code>）。v1 记录：<strong>23 个 GLB</strong>（<code>batch-01</code> 8 + <code>batch-02</code> 15）🧪 <strong>返修已完成（2026-12-05）</strong>：<code>check_assets</code> 148 → <strong>46</strong>（剩的<strong>全是图集张数</strong>，按 <strong>R45</strong> 过渡期保留）· <code>check_realism</code> 31 → <strong>17</strong>（剩的<strong>全是 R-4 / R-5 误报</strong>）；六槽命名 / <code>slots.json</code> 变体 / <code>t1·t2·t3·t5</code> / <code>_real</code> 均 <strong>23/23 齐备</strong></td></tr><tr><td>材质库</td><td>✅ <code>assets/materials/matlib.blend</code> <strong>存在</strong>（56 材质 / 6 槽）—— 原文"不存在（阻塞一切）"是旧错误，已删</td></tr><tr><td>下一批</td><td><strong><code>batch-03</code>：8 件模型 + 4 套路面材质 + 1 套 2D 标线贴花</strong>；先交 <code>rd_median_rail</code> 一件验风格（见 <code>prompts/modeling-fix-01.md</code> v2）</td></tr><tr><td>图集重烘</td><td>⬜ <strong>B3 之前一次做完</strong>（R45）：过渡期六槽与图集一张不动，<strong>不许零散重烘</strong></td></tr><tr><td>登记表</td><td><code>assets/registry.json</code> 26 个 archetype，<strong>全是建筑</strong>，道路/车辆/设施一条没登记（<code>batch-03</code> 起每件补一条）</td></tr><tr><td>音频</td><td>UI 6 个 + BGM 6 首；<strong>远观 b/c 已重做</strong>（G major 60 / E minor 50）；实测接缝电平差 <strong>0.8 / 0.4 dB</strong>（要求 ≤1.0）、样点跳变 0.46% / 0.22%、峰值与 manifest 声明<strong>一致</strong>（−6.06 / −5.91 dBFS）；生成脚本已入库 <code>tools/audio/</code></td></tr><tr><td>环境音</td><td>开发者自己实地采集，AI 不做</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>项</th><th>状态</th></tr></thead><tbody><tr><td>建模</td><td>✅ <strong>标杆件 <code>vlg_court</code> 已验收</strong>（<code>acceptance-log</code> <strong>M1</strong>，2026-12-06，L0 13728 tris + 纹理三层随机）；<strong>batch-01 其余 7 栋逐件重做中</strong>（<code>prompts/modeling-b01-rest.md</code>）。以下为过程记录：🔴 <strong>v1 全部重做（R48，2026-12-06）</strong>：24 件技术合格但<strong>观感不合格</strong>（23 件 L0 &lt; 8000、均值 1880，<code>vlg_court</code> 只做到预算 12%；预览是"纯灰背景 + 棋盘格 + 方块人"）⇒ 归档到 <code>_archive/models-v1_2026-12-06/</code>，<strong>只先做 <code>vlg_court</code> 一件标杆</strong>（<code>prompts/modeling-redo-01.md</code>）。v1 记录：<strong>23 个 GLB</strong>（<code>batch-01</code> 8 + <code>batch-02</code> 15）🧪 <strong>返修已完成（2026-12-05）</strong>：<code>check_assets</code> 148 → <strong>46</strong>（剩的<strong>全是图集张数</strong>，按 <strong>R45</strong> 过渡期保留）· <code>check_realism</code> 31 → <strong>17</strong>（剩的<strong>全是 R-4 / R-5 误报</strong>）；六槽命名 / <code>slots.json</code> 变体 / <code>t1·t2·t3·t5</code> / <code>_real</code> 均 <strong>23/23 齐备</strong></td></tr><tr><td>材质库</td><td>✅ <code>assets/materials/matlib.blend</code> <strong>存在</strong>（56 材质 / 6 槽）—— 原文"不存在（阻塞一切）"是旧错误，已删</td></tr><tr><td>下一批</td><td><strong><code>batch-03</code>：8 件模型 + 4 套路面材质 + 1 套 2D 标线贴花</strong>；先交 <code>rd_median_rail</code> 一件验风格（见 <code>prompts/modeling-fix-01.md</code> v2）</td></tr><tr><td>图集重烘</td><td>⬜ <strong>B3 之前一次做完</strong>（R45）：过渡期六槽与图集一张不动，<strong>不许零散重烘</strong></td></tr><tr><td>登记表</td><td><code>assets/registry.json</code> 26 个 archetype，<strong>全是建筑</strong>，道路/车辆/设施一条没登记（<code>batch-03</code> 起每件补一条）</td></tr><tr><td>音频</td><td>UI 6 个 + BGM 6 首；<strong>远观 b/c 已重做</strong>（G major 60 / E minor 50）；实测接缝电平差 <strong>0.8 / 0.4 dB</strong>（要求 ≤1.0）、样点跳变 0.46% / 0.22%、峰值与 manifest 声明<strong>一致</strong>（−6.06 / −5.91 dBFS）；生成脚本已入库 <code>tools/audio/</code></td></tr><tr><td>环境音</td><td>开发者自己实地采集，AI 不做</td></tr></tbody></table></div>
 <hr>
 <h2 id="四-下一批任务-按序-别跳">四、下一批任务（按序，别跳）</h2>
 <blockquote>⚠ <strong>2026-12-05 晚重排（R46）</strong>：开发者原话「到现在连地图都没有呢，明天开始做地图，不然道路，建筑等不好测试」<br>⇒ <strong>N2（地形 + 相机）提到第一</strong>，12-06 开工；N1（总装 + 存档）已落地（🧪 待验收），降到"等复验"。<br>任务单见 <code>docs/prompts/map-01.md</code>（含地形格式方案、最小地图、M1–M5 验收）。<br>2026-12-04 的原判断仍然成立：<strong>游戏启动不起来时，别的都测不了</strong> —— 只是这一条现在已被 N1 解决。</blockquote>
