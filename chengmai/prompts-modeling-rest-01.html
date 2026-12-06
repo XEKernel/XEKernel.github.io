@@ -129,7 +129,9 @@
 <a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
 <a href="prompts-modeling-rest-01.html" class="on" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
 <a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
-<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a></nav>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="派工单-剩下的建模-住宅-3-栋-植被-配套-工程机械">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</h1>
 <blockquote><strong>给「建模 AI」的</strong>。<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘过去。<br><strong>建立于</strong>：2026-12-06 11:50（12:15 补工程机械）。<strong>规格正本</strong>：<br><code>docs/assets/batch-04.md</code>（住宅 + 配套组）· <code>batch-05.md</code>（城市植被）· <strong><code>batch-07.md</code>（施工机械）</strong>。<br><strong>依据</strong>：<strong>R52</strong>（分层做）· <strong>R53</strong>（植被按气候带）· <strong>R55</strong>（工程机械）· R47 干净基准 · R49 纹理不许重复 · R51 街道构件。</blockquote>
 <hr>
@@ -137,7 +139,8 @@
 <h1 id="任务-做完剩下的建模-3-栋-6-树种-配套组-8-台工程机械">任务：做完剩下的建模（3 栋 + 6 树种 + 配套组 + 8 台工程机械）</h1>
 <p>项目根目录：<code>&amp;lt;项目路径&amp;gt;</code></p>
 <h2 id="0-已交付-一个顶点都不要再动">0 · 已交付（一个顶点都不要再动）</h2>
-<p><code>vlg_court</code>（已验收）· <code>shop_street</code>（L0 26870）· <code>county_walkup</code>（L0 20648）。</p>
+<p><code>vlg_court</code>（已验收）· <code>shop_street</code>（L0 26870）· <code>county_walkup</code>（L0 20648）· <code>county_danwei</code>（12-06 12:49 交付）。</p>
+<blockquote>🔴 <strong>2026-12-06 晚：本单已拆分，B 段不要在本单里做。</strong><br><strong>植被（B 段）单独拆到 <code>prompts/modeling-veg-01.md</code></strong>，只做 <code>tree_guohuai</code> 一棵先验风格 ——<br>理由：树要复制几百上千次，错了是全城返工；而现在<strong>整个世界一棵树都没有</strong>，是画面里最明显的空缺。<br>⇒ 本单现在只剩 <strong>A2 / A3 / C 段 / D 段</strong>。B 段等 <code>modeling-veg-01.md</code> 通过后按 <code>batch-05</code> 继续。</blockquote>
 <h2 id="1-本轮清单-顺序固定-一件一件交">1 · 本轮清单（顺序固定，<strong>一件一件交</strong>）</h2>
 <h3 id="a-段-住宅-3-栋">A 段 · 住宅 3 栋</h3>
 <div class="tw"><table><thead><tr><th>序</th><th>内容</th><th>规格</th><th>L0 面数</th></tr></thead><tbody><tr><td>A1</td><td><strong><code>county_danwei</code></strong> 5 层红砖单位楼</td><td><code>batch-04</code> §二</td><td>≥16000</td></tr><tr><td>A2</td><td><strong><code>city_slab</code> 重做</strong> 11 层板楼</td><td><code>batch-04</code> §三</td><td>≥26000</td></tr><tr><td>A3</td><td><strong><code>city_tower</code></strong> 18–33 层点式塔楼</td><td><code>batch-04</code> §四</td><td>≥28000</td></tr></tbody></table></div>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" class="on" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="任务-让世界里有路-roadmeshbuilder-测试路网-建筑沿路">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</h1>
+<blockquote><strong>这份是给「开发 AI」的派工单</strong>（C 线，TRAE SOLO / opencode 一类）。<br><strong>用法</strong>：<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘给工具，其余部分是给人看的。<br><strong>依据</strong>：<code>02-road.md</code> §3.6.7 · <code>11-scale.md</code> §10.2 · <code>decisions.md</code> <strong>R6</strong>（地块由道路围合面生成）·<br><strong>R2</strong>（相机只决定看得见什么）· <code>docs/agents.md</code> 坑 #13 / L7。<br><strong>关联</strong>：<code>gaps.md</code> <strong>G31</strong>（资产接入，已完成）· <code>road_graph.cs:62</code> 的 <code>TODO(B2 收尾)</code>。</blockquote>
+<hr>
+<h2 id="0-为什么这件排第一">0 · 为什么这件排第一</h2>
+<p>现在游戏世界（<code>scenes/world.tscn</code>）里只有三样东西：</p>
+<pre class="code"><code>World
+ ├─ TerrainView    ← 地形（顶点色，没有贴图）
+ ├─ CameraRig      ← 相机
+ └─ BuildingView   ← 建筑（已接真模型）</code></pre>
+<p><strong>没有道路渲染。</strong> 截图里那两条交叉的浅色线是 <strong>HUD 画的网格</strong>，不是路。</p>
+<p>而 <code>R6</code> 定的是「<strong>地块由道路围合生成</strong>」—— <strong>没有路就没有街区，没有街区就只能随机撒楼</strong>。 现在 <code>BuildingView</code> 的摆放就是 <code>Random(20261206)</code> 随机选 archetype + <code>Jitter</code> 随机偏移， 所以出来的是"草地上零散一堆楼"（<code>bench/shots/models_only_city.png</code>）。</p>
+<p>⇒ 这一步是「从随机撒楼 → 城市」的唯一入口。<strong>先有路，才谈得上街区、parcel、B3。</strong></p>
+<hr>
+<h2 id="1-开工前置">1 · 开工前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 45 组 491 条 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test</code></pre>
+<p>⚠ <strong>先把 <code>road_edit.tscn</code> 跑一遍并存两张截图</strong>（<code>bench/shots/road_edit_before_*.png</code>，近景 + 远景各一）。 第二步要重构它的建路代码，<strong>行为必须一模一样</strong> —— 没有 before 图就没法比对。</p>
+<hr>
+<h2 id="2-第一步-抽出-roadmeshbuilder-不改行为">2 · 第一步：抽出 RoadMeshBuilder（不改行为）</h2>
+<h3 id="2-1-现状">2.1 现状</h3>
+<p><code>scripts/view/RoadEdit.cs</code> 的 <code>Rebuild()</code>（<strong>第 376 行起</strong>）是<strong>唯一</strong>把 <code>RoadStore → RoadView</code> 的桥， 而且它是 <code>void Rebuild()</code> 私有方法，里面揉了三件事：</p>
+<pre class="code" data-lang="csharp"><code>void Rebuild()
+{
+    foreach (var c in _roadRoot.GetChildren()) c.QueueFree();
+    var st = _b.Store;
+    _view = new RoadView(); _view.Setup(_prm); RoadViewDashMesh.Ensure(DashLen, LineWidth);
+    _roadRoot.AddChild(_view);
+    if (_acc == null) _acc = Accessibility.FromConfig(_prm);  _acc.Rebuild(st);   // ← 可达性，不是渲染
+    for (int n = 0; n &lt; st.NodeIdHighWater; n++) { ... AddJunctionFace(...) }     // ← ① 路口面
+    for (int seg = 0; seg &lt; st.SegIdHighWater; seg++) { ... BuildChain / AddChain } // ← ② 段扫掠
+    _view.Flush();                                                                // ← ③ 合批落地
+    RebuildHeat();                                                                // ← 可达性热力图，不是渲染
+}</code></pre>
+<h3 id="2-2-交付-新建-scripts-view-roadmeshbuilder-cs">2.2 交付：新建 scripts/view/RoadMeshBuilder.cs</h3>
+<p>只搬 <strong>① 路口面 + ② 段扫掠 + ③ Flush</strong>，<strong>不搬</strong>可达性与热力图（那两件是 <code>RoadEdit</code> 的调试功能）。</p>
+<pre class="code" data-lang="csharp"><code>public static class RoadMeshBuilder
+{
+    /// 把 Store 里所有活着的段与路口，合批成 Node3D 子树挂到 parent 下。
+    /// 返回 (drawCalls, surfaceVerts, dashCount) 便于日志与验收。
+    public static (int drawCalls, int surfaceVerts, int dashCount) Build(
+        Node3D parent, RoadStore store, RoadGeomParams prm, bool clearChildrenFirst = true);
+}</code></pre>
+<p>要求：</p>
+<ol><li><strong>纯函数式</strong>：不持有状态，不依赖场景树其它节点，可以被反复调用（每次先清空 parent 的子节点）。</li><li><strong><code>RoadEdit.Rebuild()</code> 改为调用它</strong>，自己只保留 <code>Accessibility</code> 与 <code>RebuildHeat()</code>。</li><li><strong><code>AddJunctionFace</code> / <code>BuildChain</code> / <code>AddChain</code> / <code>NextAtNode</code> 这些私有方法一并搬进去</strong>（<code>RoadEdit</code> 里删掉）。</li><li>⚠ <strong>搬完 <code>road_edit</code> 的画面必须和 before 截图一致</strong> —— 这是本步唯一的验收方式。</li></ol>
+<hr>
+<h2 id="3-第二步-世界里挂道路-测试路网">3 · 第二步：世界里挂道路 + 测试路网</h2>
+<h3 id="3-1-交付-scripts-view-roadviewhost-cs-新文件">3.1 交付：scripts/view/RoadViewHost.cs（新文件）</h3>
+<p>挂在 <code>scenes/world.tscn</code> 里，负责"世界模式下的道路显示"，<strong>不含任何建路交互</strong>。</p>
+<pre class="code" data-lang="csharp"><code>public partial class RoadViewHost : Node3D
+{
+    // _Ready: GameBoot.Ensure() → 若 Store 为空且有 --gen-roads 参数 → 生成测试路网
+    //         → RoadMeshBuilder.Build(this, GameBoot.Road, RoadGeomParams.Default)
+    // 提供 public void RebuildFromStore() 供外部（存档读档后）刷新
+}</code></pre>
+<h3 id="3-2-测试路网生成器">3.2 测试路网生成器</h3>
+<p><strong>目的</strong>：现在 <code>RoadStore</code> 是空的（<code>test_flat</code> 地图上没有路），没有路就没法验收渲染。 所以需要一个<strong>只用于开发期</strong>的生成器，跑一次就有路可看。</p>
+<pre class="code" data-lang="csharp"><code>// scripts/view/TestRoadNet.cs（或 tools/ 下，你定；但必须不是 .gd）
+public static class TestRoadNet
+{
+    /// 在地图范围内铺方格网。参数取地图尺寸，不许写死 50 km。
+    public static int Generate(RoadStore store, RoadGeomParams prm,
+                               float x0, float z0, float x1, float z1,
+                               float spacingM);      // 建议 600 m
+}</code></pre>
+<p>规则（都写死，别自由发挥）：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th><th>为什么</th></tr></thead><tbody><tr><td>间距</td><td><strong>600 m</strong></td><td>中国县城/城市主干道典型街区尺度（400–800 m）</td></tr><tr><td>等级 <code>cls</code></td><td><strong>主干道</strong>（查 <code>RoadGeomParams</code> 的 class 表取对应下标）</td><td>一级干道才有中间线，最能验证标线</td></tr><tr><td>结构</td><td>全部 <code>Ground</code></td><td>测试图是平地，不测桥隧</td></tr><tr><td>方向</td><td>直线（<code>startDir</code> / <code>endDir</code> 与段平行）</td><td>网格，不要斜线</td></tr><tr><td>边界</td><td>距地图边 <strong>≥ 100 m</strong></td><td>别把路铺到图外</td></tr><tr><td>节点复用</td><td>路口处<strong>复用同一个 node</strong>（<code>FindNodeNear</code> 半径 2 m）</td><td>不复用就形不成路口，也就没有路口面</td></tr><tr><td>幂等</td><td>Store 非空时<strong>直接返回 0</strong>，不重复铺</td><td>防止每次启动都翻倍</td></tr></tbody></table></div>
+<p>⚠ 生成后<strong>不要写进存档</strong>（关掉就没了）。这是开发期脚手架，不是玩法。</p>
+<h3 id="3-3-怎么触发">3.3 怎么触发</h3>
+<p>用命令行参数，别做 UI：</p>
+<pre class="code" data-lang="bash"><code>godot --path . -- --gen-roads          # 生成网格路网后进世界
+godot --path .                          # 正常启动（Store 空 = 没路，这是对的）</code></pre>
+<p>⚠ 参数要用 <code>OS.GetCmdlineUserArgs()</code>（<code>GameBoot</code> 里已有先例的写法），<strong>不要</strong>用 <code>OS.GetCmdlineArgs()</code>（那个含引擎参数）。</p>
+<hr>
+<h2 id="4-第三步-建筑沿路摆-替代随机撒点">4 · 第三步：建筑沿路摆（<strong>替代随机撒点</strong>）</h2>
+<p>这一步是"城市感"的关键。做之前先看一件事：<strong>现在 <code>BuildingView</code> 完全是随机的</strong>。</p>
+<pre class="code" data-lang="csharp"><code>// scripts/view/BuildingView.cs:163 附近
+Archetype = archetypes[assetRng.Next(archetypes.Count)],   // 随机挑一个</code></pre>
+<h3 id="4-1-交付-scripts-view-streetlayout-cs-新文件">4.1 交付：scripts/view/StreetLayout.cs（新文件）</h3>
+<pre class="code" data-lang="csharp"><code>public static class StreetLayout
+{
+    /// 沿每条"可建段"的两侧，按间距生成候选建筑位（含朝向）。
+    /// 返回的候选点交给 BuildingView 排。Store 为空时返回空列表（调用方退回原来的随机撒点）。
+    public static List&lt;LotSpot&gt; AlongStreets(RoadStore store, RoadGeomParams prm,
+                                            float setbackM,      // 退线：距路缘 ≥12 m
+                                            float spacingM);     // 沿街间距：8–20 m 随机
+}</code></pre>
+<p><code>LotSpot { float X, Z; float Yaw; float FrontageM; byte Cls; }</code></p>
+<p>规则：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>退线</td><td>距<strong>路缘外侧</strong> ≥ <strong>12 m</strong>（给停车、绿化、人行道留位）</td></tr><tr><td>间距</td><td>沿路 <strong>8–20 m</strong> 随机（用 <code>RandomSeed = 20261206</code>，可复现）</td></tr><tr><td>朝向</td><td>楼正面<strong>朝路</strong>（<code>10-presentation</code> §3：模型正面朝 −Z ⇒ yaw = 段方向 ± 90°）</td></tr><tr><td>只建<strong>一侧</strong></td><td>同一条段的两侧都建，但<strong>每种 archetype 不要连续 &gt;4 栋</strong>（避免"复制粘贴感"）</td></tr><tr><td>空地</td><td>沿街长度不足 <strong>15 m</strong> 的段端不摆（会让楼压到路口）</td></tr><tr><td>密度</td><td>全长铺满 <strong>55–75%</strong>，留缺口当院子/停车场</td></tr></tbody></table></div>
+<p>⚠ <strong>这一步是临时方案</strong>，一定要在文件头写：</p>
+<pre class="code"><code>// TODO(B3): parcel 来了之后，本文件作废 —— 建筑位置应来自 zoning.ParcelSubdiv 的 parcel 多边形。
+//           现在按"沿路段两侧"近似，只为让世界看起来像街区；**不许**把这里的退线/间距写进
+//           config/sim/ 当玩法参数（那是 parcel 的事）。</code></pre>
+<h3 id="4-2-与现有随机撒点的关系">4.2 与现有随机撒点的关系</h3>
+<ul><li><strong>Store 有路</strong> → 走 <code>StreetLayout</code>（沿路）</li><li><strong>Store 空</strong> → 退回原来的随机撒点（<strong>保留</strong>那段代码，别删）</li><li>两种都只走 <code>AssetLibrary.TryGet</code>，缺件<strong>不显示</strong>（⚠ <code>038d28d</code> 已删掉方块替身，<strong>不要再加回来</strong>）</li></ul>
+<hr>
+<h2 id="5-不许做">5 · 不许做</h2>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>改 <code>scripts/sim/<strong></code>（含 <code>road/</strong></code>）</td><td>表现层只读 Store，不许写；数据形状有 R6/R21 裁定</td></tr><tr><td>改 <code>BuildingView</code> 的 <code>UpdateLod()</code></td><td>已工作，只换数据来源</td></tr><tr><td>把测试路网写进存档</td><td>开发期脚手架，不是玩法</td></tr><tr><td>把退线/间距写进 <code>config/sim/</code></td><td>那是 parcel 的活（B3），现在写会误导</td></tr><tr><td>加回方块替身</td><td>开发者 2026-12-06 明确删掉了（<code>038d28d</code>）</td></tr><tr><td>改 <code>bench/check_*.py</code></td><td>AI 不许改尺子</td></tr><tr><td>新增 <code>.gd</code></td><td>R37 棘轮，白名单已空</td></tr></tbody></table></div>
+<p>⚠ 只 <code>git add</code> 你自己写的文件。<code>tools/blender/</code> 与 <code>assets/</code> 下正在被建模线写，<strong>别 <code>git add -A</code></strong>。 ⚠ 状态词按 <strong>R44</strong>：交付写 <code>🧪 已实现 · 待验收</code>。</p>
+<hr>
+<h2 id="6-验收-w1-w8">6 · 验收（W1–W8）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td><strong>W1</strong></td><td><code>dotnet build</code></td><td>0 错</td></tr><tr><td><strong>W2</strong></td><td><strong><code>road_edit</code> 行为不变</strong></td><td>重构后截图与 §1 的 before <strong>肉眼一致</strong>（路面、标线、路口面都对得上）→ 存 <code>bench/shots/road_edit_after_*.png</code></td></tr><tr><td><strong>W3</strong></td><td><strong>世界里能看到路</strong></td><td><code>--gen-roads</code> 启动后截图：能看到<strong>带中心虚线的路面</strong>网格，<strong>不是</strong> HUD 的细线 → <code>bench/shots/world_roads.png</code></td></tr><tr><td><strong>W4</strong></td><td>路网按地图尺寸自适应</td><td>2 km 图上生成 2 km 量级的网，50 km 图上生成 50 km 的网（不许出现"50 km 图只有中间一小块路"）</td></tr><tr><td><strong>W5</strong></td><td>幂等</td><td>连按两次生成（或重启带同一参数）<strong>路的段数不翻倍</strong></td></tr><tr><td><strong>W6</strong></td><td><strong>建筑沿路</strong></td><td>截图里楼是<strong>沿路排</strong>的，不是散在草地上 → <code>bench/shots/world_streets.png</code>；同一种 archetype 不连续超过 4 栋</td></tr><tr><td><strong>W7</strong></td><td>契约/断言不退化</td><td>ContractCheck 九条 + 自检 9/9；coretest 45 组 491 条 0 失败</td></tr><tr><td><strong>W8</strong></td><td>没偷改 sim</td><td><code>git diff --stat</code> 不出现 <code>scripts/sim/</code> 与 <code>bench/check_*</code></td></tr></tbody></table></div>
+<p>⚠ <strong>W2 与 W3、W6 是"看起来对不对"</strong>，其余是硬数字。 ⚠ <strong>W6 如果做不完，可以先交 W1–W5</strong>（道路先能看），但<strong>要在汇报里明确说 W6 没做</strong>，不许含糊。</p>
+<hr>
+<h2 id="7-边界">7 · 边界</h2>
+<div class="tw"><table><thead><tr><th>可以写</th><th>不许碰</th></tr></thead><tbody><tr><td><code>scripts/view/RoadMeshBuilder.cs</code>（新）· <code>RoadViewHost.cs</code>（新）· <code>TestRoadNet.cs</code>（新）· <code>StreetLayout.cs</code>（新）· <code>RoadEdit.cs</code>（只搬代码，不改行为）· <code>BuildingView.cs</code>（只换位置来源）· <code>scenes/world.tscn</code> · <code>bench/shots/*.png</code></td><td><code>scripts/sim/<strong></code> · <code>scripts/core/</strong></code> · <code>scripts/ui/<strong></code> · <code>assets/</strong></code> · <code>bench/check_*.py</code> · <code>docs/<strong></code> · <code>config/sim/</strong></code></td></tr></tbody></table></div>
+<hr>
+<h2 id="8-汇报格式">8 · 汇报格式</h2>
+<pre class="code"><code>做了什么：
+  - RoadMeshBuilder 抽出来的行号范围；RoadEdit 现在剩多少行（原来多少）
+  - RoadViewHost：_Ready 做了什么；--gen-roads 参数名
+  - TestRoadNet：段数 / 节点数 / 间距 / 地图尺寸
+  - StreetLayout：候选位数 / 实际摆放数 / 铺满率
+
+产物在哪：文件列表 + 4 张截图路径
+
+验收：W1…W8 逐条给数字或结论（W2 说明"哪几处像素/几何一致"）
+
+需要确认：
+  - 600 m 间距、12 m 退线是否合适（截图里看着如何）
+  - 沿街铺满率 55–75% 是否太密/太疏</code></pre>
+<p>===== 开始 =====</p>
+<h1 id="任务-城脉-让世界里有路-roadmeshbuilder-测试路网-建筑沿路">任务：《城脉》让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　引擎：Godot 4.7.1 mono / .NET 8</p>
+<h2 id="0-现状-先读">0 现状（先读）</h2>
+<p><code>scenes/world.tscn</code> 只有三个节点：<code>TerrainView</code> / <code>CameraRig</code> / <code>BuildingView</code>。<strong>没有道路渲染。</strong> 截图里那两条交叉线是 HUD 网格，不是路。</p>
+<p>R6 定的是「地块由道路围合生成」⇒ <strong>没路就没街区</strong>，所以现在 <code>BuildingView</code> 只能 <code>Random(20261206)</code> 随机撒楼， 出来的是"草地上零散一堆楼"（<code>bench/shots/models_only_city.png</code>）。</p>
+<p><code>scripts/view/RoadEdit.cs</code> 的 <code>Rebuild()</code>（第 376 行）是<strong>唯一</strong>的 <code>RoadStore → RoadView</code> 桥，但它是私有方法， 且揉进了可达性热力图。<code>scenes/road_edit.tscn</code> 能画路，但那是编辑器，不是世界。</p>
+<h2 id="1-前置">1 前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 45 组 491 条 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test</code></pre>
+<p>⚠ <strong>先跑 <code>road_edit.tscn</code> 存两张 before 截图</strong>（近景 + 远景）到 <code>bench/shots/road_edit_before_*.png</code>。 第一步要重构它的建路代码，<strong>行为必须一模一样</strong>，没 before 图就没法比对。</p>
+<h2 id="2-第一步-抽-scripts-view-roadmeshbuilder-cs">2 第一步：抽 scripts/view/RoadMeshBuilder.cs</h2>
+<p>把 <code>RoadEdit.Rebuild()</code> 里的 <strong>① 路口面 + ② 段扫掠 + ③ <code>_view.Flush()</code></strong> 搬出来 （<code>AddJunctionFace</code> / <code>BuildChain</code> / <code>AddChain</code> / <code>NextAtNode</code> 一并搬）。 <strong>不搬</strong> <code>Accessibility</code> 与 <code>RebuildHeat()</code>（那是编辑器的调试功能）。</p>
+<pre class="code" data-lang="csharp"><code>public static class RoadMeshBuilder
+{
+    public static (int drawCalls, int surfaceVerts, int dashCount) Build(
+        Node3D parent, RoadStore store, RoadGeomParams prm, bool clearChildrenFirst = true);
+}</code></pre>
+<p>要求：纯函数式、可反复调用（先清空 parent 子节点）、<code>RoadEdit.Rebuild()</code> 改为调用它。</p>
+<p>⚠ 搬完 <code>road_edit</code> 的画面必须和 before 截图一致 —— 这是本步唯一验收方式。</p>
+<h2 id="3-第二步-scripts-view-roadviewhost-cs-测试路网">3 第二步：scripts/view/RoadViewHost.cs + 测试路网</h2>
+<p><code>RoadViewHost : Node3D</code> 挂在 <code>scenes/world.tscn</code>：<code>_Ready</code> 里 <code>GameBoot.Ensure()</code>（<code>GameBoot.Road</code> 是全局 <code>RoadStore</code>）→ 若 Store 空且带 <code>--gen-roads</code> → 生成测试路网 → <code>RoadMeshBuilder.Build(this, GameBoot.Road, RoadGeomParams.Default)</code>。 另提供 <code>public void RebuildFromStore()</code>。</p>
+<p><code>scripts/view/TestRoadNet.cs</code>：</p>
+<pre class="code" data-lang="csharp"><code>public static int Generate(RoadStore store, RoadGeomParams prm,
+                           float x0, float z0, float x1, float z1, float spacingM);</code></pre>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>间距</td><td><strong>600 m</strong></td></tr><tr><td>等级</td><td><strong>主干道</strong>（查 <code>RoadGeomParams</code> 的 class 表取下标）</td></tr><tr><td>结构</td><td>全 <code>Ground</code></td></tr><tr><td>方向</td><td>直线，<code>startDir</code>/<code>endDir</code> 与段平行</td></tr><tr><td>边界</td><td>距地图边 ≥100 m</td></tr><tr><td><strong>节点复用</strong></td><td>路口用 <code>FindNodeNear</code>（半径 2 m）复用同一 node，否则形不成路口</td></tr><tr><td><strong>幂等</strong></td><td>Store 非空直接返回 0</td></tr></tbody></table></div>
+<p>建段用 <code>store.BuildSegment(nodeA, nodeB, startDir, endDir, StructureMode.Ground, cls, lengthM, out segId)</code>。 ⚠ 生成后<strong>不写存档</strong>。⚠ 地图尺寸从 <code>MapData</code> 取，<strong>不许写死 50 km</strong>。</p>
+<p>触发：<code>godot --path . -- --gen-roads</code>（用 <code>OS.GetCmdlineUserArgs()</code>，<code>GameBoot</code> 里有先例）。</p>
+<h2 id="4-第三步-scripts-view-streetlayout-cs-建筑沿路">4 第三步：scripts/view/StreetLayout.cs（建筑沿路）</h2>
+<p>现在 <code>BuildingView.cs:163</code> 是 <code>archetypes[assetRng.Next(count)]</code> 随机挑。</p>
+<pre class="code" data-lang="csharp"><code>public static List&lt;LotSpot&gt; AlongStreets(RoadStore store, RoadGeomParams prm,
+                                        float setbackM, float spacingM);
+// LotSpot { float X, Z; float Yaw; float FrontageM; byte Cls; }</code></pre>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>退线</td><td>距路缘外侧 ≥ <strong>12 m</strong></td></tr><tr><td>间距</td><td>沿路 <strong>8–20 m</strong> 随机（<code>RandomSeed = 20261206</code>，可复现）</td></tr><tr><td>朝向</td><td>楼正面朝路（模型正面朝 −Z ⇒ yaw = 段方向 ± 90°）</td></tr><tr><td>同质</td><td>同一 archetype <strong>不连续 &gt;4 栋</strong></td></tr><tr><td>段端</td><td>沿街长度不足 15 m 不摆（别压到路口）</td></tr><tr><td>密度</td><td>全长铺满 <strong>55–75%</strong>，留缺口当院子</td></tr></tbody></table></div>
+<p>文件头必须写：</p>
+<pre class="code"><code>// TODO(B3): parcel 来了之后本文件作废 —— 建筑位置应来自 zoning.ParcelSubdiv 的 parcel 多边形。
+//           现在按"沿路段两侧"近似；不许把退线/间距写进 config/sim/ 当玩法参数。</code></pre>
+<p>关系：Store 有路 → 走 <code>StreetLayout</code>；Store 空 → 退回原来的随机撒点（<strong>保留</strong>那段代码）。 缺件<strong>不显示</strong>（<code>038d28d</code> 已删方块替身，<strong>不要再加回来</strong>）。</p>
+<h2 id="5-不许做-1">5 不许做</h2>
+<ul><li>改 <code>scripts/sim/<strong></code>（含 <code>road/</strong></code>）、<code>scripts/core/<strong></code>、<code>scripts/ui/</strong></code>、<code>config/sim/**</code></li><li>改 <code>BuildingView.UpdateLod()</code></li><li>把测试路网写进存档；把退线/间距写进 <code>config/sim/</code></li><li>加回方块替身</li><li>改 <code>bench/check_*.py</code></li><li>新增 <code>.gd</code></li></ul>
+<p>⚠ 只 <code>git add</code> 自己写的文件（<code>tools/blender/</code>、<code>assets/</code> 正被建模线写，别 <code>git add -A</code>）。 ⚠ 状态词按 R44：<code>🧪 已实现 · 待验收</code>。</p>
+<h2 id="6-验收-w1-w8-1">6 验收 W1–W8</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td>W1</td><td>build</td><td>0 错</td></tr><tr><td>W2</td><td><code>road_edit</code> 行为不变</td><td>与 before 截图一致 → <code>bench/shots/road_edit_after_*.png</code></td></tr><tr><td>W3</td><td><strong>世界里有路</strong></td><td><code>--gen-roads</code> 后截图能看到<strong>带中心虚线的路面</strong>网格（不是 HUD 细线）→ <code>bench/shots/world_roads.png</code></td></tr><tr><td>W4</td><td>尺寸自适应</td><td>2 km 图与 50 km 图各自合适，不出现"只有中间一小块路"</td></tr><tr><td>W5</td><td>幂等</td><td>重复生成段数不翻倍</td></tr><tr><td>W6</td><td><strong>建筑沿路</strong></td><td>楼沿路排，不是散在草地 → <code>bench/shots/world_streets.png</code>；同种不连续 &gt;4 栋</td></tr><tr><td>W7</td><td>契约/断言</td><td>九条 + 自检 9/9；coretest 491 条 0 失败</td></tr><tr><td>W8</td><td>没偷改 sim</td><td><code>git diff --stat</code> 无 <code>scripts/sim/</code>、无 <code>bench/check_*</code></td></tr></tbody></table></div>
+<p>⚠ W6 做不完可以先交 W1–W5，但汇报里<strong>必须明确说 W6 没做</strong>。</p>
+<h2 id="7-汇报格式">7 汇报格式</h2>
+<pre class="code"><code>做了什么：RoadMeshBuilder 抽了哪些行（原 1125 行 → 现 N 行）；RoadViewHost 的 _Ready；
+          TestRoadNet 段数/节点数/间距/地图尺寸；StreetLayout 候选数/实摆数/铺满率
+产物在哪：文件列表 + 4 张截图
+验收：W1…W8 逐条给数字
+需要确认：600 m 间距、12 m 退线、55–75% 密度，看截图是否合适</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-06（晚）</strong>：新建。起因：<code>scenes/world.tscn</code> <strong>没有道路渲染</strong>（RoadView 只挂在</li></ul>
+<p>  <code>road_edit.tscn</code>），<code>RoadStore → RoadView</code> 的桥是 <code>RoadEdit.Rebuild()</code> 这个私有方法；   而 <code>BuildingView</code> 的摆位是 <code>Random()</code> 随机撒点 ⇒ 世界是"草地上零散一堆楼"   （<code>bench/shots/models_only_city.png</code>）。按 <strong>R6</strong>「地块由道路围合生成」，没路就没街区，   ⇒ 本单：抽 <code>RoadMeshBuilder</code> → world 挂道路 → 测试路网 → 建筑沿路（临时方案，标 <code>TODO(B3)</code>）。</p><div class="pager"><a href="prompts-asset-hookup-01.html">← 任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a><a href="prompts-modeling-veg-01.html">任务：先做两棵树（国槐 + 香樟） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-为什么这件排第一">0 · 为什么这件排第一</a><a class="l2" href="#1-开工前置">1 · 开工前置</a><a class="l2" href="#2-第一步-抽出-roadmeshbuilder-不改行为">2 · 第一步：抽出 RoadMeshBuilder（不改行为）</a><a class="l3" href="#2-1-现状">2.1 现状</a><a class="l3" href="#2-2-交付-新建-scripts-view-roadmeshbuilder-cs">2.2 交付：新建 scripts/view/RoadMeshBuilder.cs</a><a class="l2" href="#3-第二步-世界里挂道路-测试路网">3 · 第二步：世界里挂道路 + 测试路网</a><a class="l3" href="#3-1-交付-scripts-view-roadviewhost-cs-新文件">3.1 交付：scripts/view/RoadViewHost.cs（新文件）</a><a class="l3" href="#3-2-测试路网生成器">3.2 测试路网生成器</a><a class="l3" href="#3-3-怎么触发">3.3 怎么触发</a><a class="l2" href="#4-第三步-建筑沿路摆-替代随机撒点">4 · 第三步：建筑沿路摆（替代随机撒点）</a><a class="l3" href="#4-1-交付-scripts-view-streetlayout-cs-新文件">4.1 交付：scripts/view/StreetLayout.cs（新文件）</a><a class="l3" href="#4-2-与现有随机撒点的关系">4.2 与现有随机撒点的关系</a><a class="l2" href="#5-不许做">5 · 不许做</a><a class="l2" href="#6-验收-w1-w8">6 · 验收（W1–W8）</a><a class="l2" href="#7-边界">7 · 边界</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#0-现状-先读">0 现状（先读）</a><a class="l2" href="#1-前置">1 前置</a><a class="l2" href="#2-第一步-抽-scripts-view-roadmeshbuilder-cs">2 第一步：抽 scripts/view/RoadMeshBuilder.cs</a><a class="l2" href="#3-第二步-scripts-view-roadviewhost-cs-测试路网">3 第二步：scripts/view/RoadViewHost.cs + 测试路网</a><a class="l2" href="#4-第三步-scripts-view-streetlayout-cs-建筑沿路">4 第三步：scripts/view/StreetLayout.cs（建筑沿路）</a><a class="l2" href="#5-不许做-1">5 不许做</a><a class="l2" href="#6-验收-w1-w8-1">6 验收 W1–W8</a><a class="l2" href="#7-汇报格式">7 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>
