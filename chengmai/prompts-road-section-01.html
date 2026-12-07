@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务：断面自定义（选等级 + 调参数，属性表数据驱动） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a>
+<a href="prompts-street-detail-01.html" title="任务：让街区像街区（人行道 + 街区内部 + 地面材质）">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a>
+<a href="prompts-modeling-tree-fix-01.html" title="任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a>
+<a href="prompts-glass-light-01.html" title="任务：玻璃要反光（天空反射 + 材质覆盖）">任务：玻璃要反光（天空反射 + 材质覆盖）</a>
+<a href="prompts-modeling-rebuild-01.html" title="任务：全部建筑重做（15 栋，从零建，不返修）">任务：全部建筑重做（15 栋，从零建，不返修）</a>
+<a href="prompts-road-build-01.html" title="任务：道路修建系统（纵断面 + 吸附 + 造价/合法性 + 拆除级联）">任务：道路修建系统（纵断面 + 吸附 + 造价/合法性 + 拆除级联）</a>
+<a href="prompts-road-section-01.html" class="on" title="任务：断面自定义（选等级 + 调参数，属性表数据驱动）">任务：断面自定义（选等级 + 调参数，属性表数据驱动）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="任务-断面自定义-选等级-调参数-属性表数据驱动">任务：断面自定义（选等级 + 调参数，属性表数据驱动）</h1>
+<blockquote><strong>这份是给「开发 AI」的派工单</strong>（C 线）。<br><strong>用法</strong>：<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘给工具，其余部分是给人看的。<br><strong>需求正本</strong>：<code>docs/design/02-road.md</code> <strong>§3.10.11</strong>（断面属性七组）· <strong>§3.10.12</strong>（三档自由度）·<br><strong>§3.10.13</strong>（part 数据表达）· <strong>§3.10.14</strong>（标线自动推导）<br><strong>裁定</strong>：<code>R59</code>（选等级 + 调参数 / 路面与等级正交 / 存档只存模板 id + 覆盖值 / <strong>属性数据驱动</strong>）<br><strong>前置</strong>：<code>road-build-01.md</code>（纵断面 + 吸附 + 造价 + 级联）。<strong>若那份还没做完，先做完它</strong> ——<br>两份都动 <code>RoadEdit.cs</code> 与 <code>RoadView</code> 的扫掠，同时开必冲突。</blockquote>
+<hr>
+<h2 id="0-现状-不是-ui-没做-是数据结构里没有位置">0 · 现状：不是 UI 没做，是数据结构里没有位置</h2>
+<p>开发者 2026-12-07 原话：</p>
+<blockquote>「按照我国对道路的分级，从最低级土路，砂石路（临时道路），再到水泥路，柏油路，市区道路，高速公路等，<br>至于车道数以及路边行道树以及人行道或者标线以及特种车道，可以在修路系统中自定义，而不是预设几种道路，<br>假设我们要修建一条<strong>双向八车道高速</strong>，就在修路系统中<strong>选择高速公路</strong>，然后<strong>设置成 8 车道</strong>，<br>然后就是<strong>绘制出曲线</strong>，然后八车道高速就出来了，还可以自定义是否有<strong>隔音板</strong>、<strong>道路标线虚实</strong>等属性」</blockquote>
+<p>补充（23:41）：「<strong>我只说了部分，实际道路属性还有很多</strong>」</p>
+<p>这三句话在文档里<strong>早有对应</strong>（§3.10.11 开头引的就是同一段话），但实现没跟上：</p>
+<div class="tw"><table><thead><tr><th>文档说</th><th>代码实际</th></tr></thead><tbody><tr><td>§3.10.13 <code>band { parts: [sidewalk, bike, lane_group, median, …] }</code></td><td><code>cross_section.&amp;lt;档&amp;gt;</code> 仍是 <strong>6 个标量</strong>：<code>lanes</code> / <code>total_m</code> / <code>sidewalk_m</code> / <code>median_m</code> / <code>curb_m</code> / <code>markings</code></td></tr><tr><td>§3.10.11 A 组 7 项可调</td><td><strong>非机动车道 / 绿化带 / 停车带 / 车道类型</strong> 全无字段</td></tr><tr><td>§3.10.11 B 组标线（虚实/线宽/间隔）</td><td>只有 <code>markings: bool</code> 一个开关</td></tr><tr><td>§3.10.11 F 组附属设施</td><td>无字段（隔音屏资产 <code>rd_barrier</code> 有，位置没有）</td></tr><tr><td>§3.10.11 里的"路面类型"</td><td>藏在 <code>cost.surface_factor</code> + <code>class_default_surface</code> 里，<strong>选了村道就只能修土路</strong></td></tr></tbody></table></div>
+<p>⇒ <strong>"自定义"装不下</strong>。本单就是把它装进去。</p>
+<hr>
+<h2 id="1-开工前置">1 · 开工前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test</code></pre>
+<p>⚠ 先存 <code>bench/shots/roadedit_before_section.png</code>（现在的断面长什么样）。</p>
+<hr>
+<h2 id="2-a-段-parts-数据结构-config-sim-road_section-json-新文件">2 · A 段：parts[] 数据结构（config/sim/road_section.json，新文件）</h2>
+<h3 id="2-1-part-种类-kind">2.1 part 种类（kind）</h3>
+<pre class="code" data-lang="json"><code>{ "kind": "sidewalk",   "width_dm": 30 }
+{ "kind": "bike",       "width_dm": 25, "isolation": "marking|rail|green" }
+{ "kind": "lane_group", "count": 4, "lane_w_dm": 35, "lane_type": "normal|bus|brt|variable|reversible|platform" }
+{ "kind": "median",     "width_dm": 30, "green": true }
+{ "kind": "parking",    "width_dm": 50, "mode": "parallel|angled" }
+{ "kind": "barrier",    "width_dm": 3,  "side": "left|right|both", "h_m": 3.0, "mat": "metal|transparent|masonry" }
+{ "kind": "green",      "width_dm": 15, "trees": true, "spacing_m": 8 }</code></pre>
+<p>⚠ <strong><code>parts</code> 从左到右有序，只存宽度序列</strong>（不存 x 坐标 —— 推导位置，避免不一致）。 ⚠ <strong>总宽 = Σ <code>width_dm</code></strong>；不合法时<strong>吸附</strong>到最近合法值（不报错，§3.10.11 已定）。 ⚠ <strong>只有 <code>lane_group</code> 参与通行能力计算</strong>，其余 part 不算车道。 ⚠ ⭐ <strong><code>platform</code>（平台）</strong>：CS1 的"中间那条不通车"用这个表达（<code>§3.10.11</code> 车道级四属性）， 它<strong>计入宽度但不计入车道数</strong>。</p>
+<h3 id="2-2-五档默认断面-顺序-highway-arterial-collector-local-village">2.2 五档默认断面（顺序 highway / arterial / collector / local / village）</h3>
+<div class="tw"><table><thead><tr><th>档</th><th>默认 parts（从左到右，dm）</th></tr></thead><tbody><tr><td><strong><code>highway</code></strong></td><td>barrier(3) · <strong>lane_group×3(35)</strong> · median(30,green) · <strong>lane_group×3(35)</strong> · barrier(3)</td></tr><tr><td><strong><code>arterial</code></strong></td><td>sidewalk(35) · bike(25) · <strong>lane_group×3(35)</strong> · median(30,green) · <strong>lane_group×3(35)</strong> · bike(25) · sidewalk(35)</td></tr><tr><td><strong><code>collector</code></strong></td><td>sidewalk(25) · <strong>lane_group×2(35)</strong> · median(0,marking) · <strong>lane_group×2(35)</strong> · sidewalk(25)</td></tr><tr><td><strong><code>local</code></strong></td><td>sidewalk(20) · <strong>lane_group×1(35)</strong> · median(0,marking) · <strong>lane_group×1(35)</strong> · sidewalk(20) · parking(20)</td></tr><tr><td><strong><code>village</code></strong></td><td><strong>lane_group×1(35)</strong> · <strong>lane_group×1(35)</strong> ← 3.5 m 整车宽，<strong>无人行道、无路缘、不画中心线</strong></td></tr></tbody></table></div>
+<p>⚠ <code>village</code> 那条<strong>必须仍是 3.5 m 整车宽</strong>（<code>R41</code>），别被 4 车道模板带跑。</p>
+<h3 id="2-3-与现有-cross_section-的关系-不许破坏现有断言">2.3 与现有 cross_section 的关系（<strong>不许破坏现有断言</strong>）</h3>
+<ul><li><code>config/sim/road.json</code> 的 <code>cross_section.&amp;lt;档&amp;gt;</code> <strong>保留</strong>（<code>R36</code> 的 26 条断言在用它）</li><li>但<strong>实际宽度从 parts 算</strong>：<code>total_m = Σ width_dm / 10</code>，再用它去校验 <code>cross_section.total_m</code></li></ul>
+<p>  ⚠ 若两者不一致，<strong>以 parts 为准</strong>并打印一次警告（别静默）</p>
+<ul><li><code>RoadGeomParams</code> 加 <code>SectionDefs[5]</code>（每档一份 <code>parts[]</code>），从 <code>road_section.json</code> 读</li></ul>
+<hr>
+<h2 id="3-b-段-第②档面板-从-schema-生成-不许手写控件">3 · B 段：第②档面板（<strong>从 schema 生成，不许手写控件</strong>）</h2>
+<h3 id="3-1-schema-就是-3-10-11-的机器可读版">3.1 schema 就是 §3.10.11 的机器可读版</h3>
+<p><code>config/sim/road_section.json</code> 的 <code>groups[]</code> → 每组 <code>items[]</code> → 每项 <code>key</code> / <code>type</code> / <code>range</code> / <code>default_by_class</code> / <code>auto</code>。 <strong>格式与 <code>02-road.md</code> §3.10.12 里给的那段 JSON 完全一致</strong>，照抄。</p>
+<h3 id="3-2-ui-生成规则-这是本单的架构核心">3.2 UI 生成规则（这是本单的架构核心）</h3>
+<pre class="code" data-lang="csharp"><code>// scripts/view/RoadSectionPanel.cs（新）
+public partial class RoadSectionPanel : PanelContainer
+{
+    public void BuildFromSchema(Json schema, byte cls, RoadSectionOverride ov);
+    public RoadSectionOverride ReadOverrides();     // 玩家改过的值
+}</code></pre>
+<div class="tw"><table><thead><tr><th><code>type</code></th><th>控件</th></tr></thead><tbody><tr><td><code>bool</code></td><td><code>CheckBox</code></td></tr><tr><td><code>int</code></td><td><code>HSlider</code>（整数）+ <code>SpinBox</code></td></tr><tr><td><code>float</code></td><td><code>HSlider</code> + 数值标签（带单位）</td></tr><tr><td><code>enum</code></td><td><code>OptionButton</code></td></tr></tbody></table></div>
+<p>⚠ ⛔ <strong>代码里不许出现 <code>"lanes"</code> / <code>"sidewalk"</code> / <code>"barrier"</code> 这样的字面量 switch</strong>。 所有 key 一律从 schema 读。<strong>这就是"实际属性还有很多"能加得进去的唯一办法。</strong></p>
+<h3 id="3-3-面板形态-别做成-csur">3.3 面板形态（别做成 CSUR）</h3>
+<pre class="code"><code>┌─ 断面 ────────────────────────┐
+│ 等级  [高速公路 ▾]             │
+│ 车道  ————●———— 8（每向 4）    │
+│ 路面  [沥青 ▾]      ¥1.00 倍   │
+│ 中央  [绿化 ▾]  宽 —●—— 3.0 m  │
+│ ☑ 隔音屏  ☐ 行道树  ☑ 画标线   │
+│ 预估 ¥24.8 万 / km             │
+└───────────────────────────────┘</code></pre>
+<hr>
+<h2 id="4-c-段-路面类型独立-r59-核心修正">4 · C 段：路面类型独立（R59 核心修正）</h2>
+<p>现在 <code>class_default_surface = [0,0,0,0,3]</code> ⇒ <strong>选了村道就只能修土路</strong>。 改为：<strong>等级只给默认值，四种路面任选</strong>。</p>
+<div class="tw"><table><thead><tr><th>下标</th><th>路面</th><th><code>surface_factor</code></th><th>视觉</th></tr></thead><tbody><tr><td>0</td><td>沥青</td><td>×1.0</td><td>深灰、粗糙度 0.95</td></tr><tr><td>1</td><td>水泥混凝土</td><td>×0.7</td><td>浅灰、<strong>板缝</strong>（每 4–5 m 一道，真实水泥路特征）</td></tr><tr><td>2</td><td>砂石</td><td>×0.2</td><td>黄褐、碎石颗粒、<strong>边缘不整齐</strong></td></tr><tr><td>3</td><td>土路</td><td>×0.1</td><td>土黄、<strong>车辙两道</strong>、边缘碎裂</td></tr></tbody></table></div>
+<p>⚠ <strong>切路面要同时改三样</strong>：表面颜色/材质、<code>SegSurface</code> 值、造价（<code>surface_factor</code> 让 <code>EstimateCostYuan</code> 重算）。 ⚠ 水泥路的<strong>板缝</strong>与土路的<strong>车辙</strong>是识别特征，只改颜色是不够的。</p>
+<hr>
+<h2 id="5-d-段-隔音屏-行道树-标线虚实">5 · D 段：隔音屏 / 行道树 / 标线虚实</h2>
+<h3 id="5-1-隔音屏">5.1 隔音屏</h3>
+<ul><li><code>part.kind = barrier</code>，<code>h_m</code> 2.0–5.0，材质 <code>metal / transparent / masonry</code></li><li><strong>快速路与高架默认双侧开</strong>（<code>default_by_class</code> 第 0 项 = <code>both</code>）</li><li>几何：立柱间隔 4 m + 屏体 + 顶部微弯（中国高架常见）</li><li>资产：<code>rd_barrier</code>（<code>batch-02</code> §1.4）<strong>还没有 glb</strong> ⇒ 本轮先用<strong>盒体 + 材质</strong>表示，</li></ul>
+<p>  文件头写 <code>TODO(assets): rd_barrier 交付后换成 AssetLibrary</code> </p>
+<h3 id="5-2-行道树">5.2 行道树</h3>
+<ul><li><code>part.kind = green</code> + <code>trees: true</code> + <code>spacing_m</code>（默认 8）</li><li>⚠ <strong>树还没批量做</strong>（只有 <code>tree_guohuai</code> 一棵）⇒ 本轮<strong>先把位置与间距算出来、打印数量</strong>，</li></ul>
+<p>  渲染留 <code>TODO(assets)</code>。不许临时捏球（那是被退回过的问题）。</p>
+<h3 id="5-3-标线虚实">5.3 标线虚实</h3>
+<p><code>marking_style</code> 从 <code>bool</code> 升级为可选项，<strong>默认由 §3.10.14 自动推导</strong>：</p>
+<div class="tw"><table><thead><tr><th>属性</th><th>取值</th><th>自动规则</th></tr></thead><tbody><tr><td>中心线</td><td>无 / 单黄实线 / 双黄实线 / 黄虚线</td><td>双向 + 中央为标线 ⇒ 主干双黄、支路单黄；<strong>路宽 &amp;lt;6 m 不画</strong>（<code>R41</code>）</td></tr><tr><td>车道分界</td><td>白虚线 / 白实线</td><td>同向相邻；<strong>临近路口 30 m 内自动变实</strong></td></tr><tr><td>边缘线</td><td>无 / 白实线</td><td>最外侧车道</td></tr><tr><td>导向箭头</td><td>自动 / 不画</td><td>按 <code>turn_mask</code>（§3.10.14）</td></tr></tbody></table></div>
+<p>⚠ <strong>覆盖值进存档，推导值不进</strong>（推导值由规则重算，改规则自动生效）。 ⚠ 线宽固定 <strong>15 cm</strong>、双黄间距 <strong>20 cm</strong>（GB 5768.3），<strong>不许自定</strong>。</p>
+<hr>
+<h2 id="6-存档策略-r59-第-6-条">6 · 存档策略（R59 第 6 条）</h2>
+<p><strong>只存「模板 id + 覆盖值」，不存 parts 序列。</strong></p>
+<pre class="code"><code>段存档新增两列：
+  section_template   // 5 档之一，或自定义模板名
+  section_override   // 只存玩家改过的项（稀疏），如 { "lanes_per_dir": 4, "barrier": "both" }</code></pre>
+<ul><li>理由：15 万段 × 7 part 会让存档爆炸；且改模板后旧路应该跟着更新（真实道路改断面也是这样）</li><li>代价：<strong>模板改了，旧路会变</strong> —— 可接受，但要<strong>在汇报里写明</strong></li></ul>
+<p>⚠ 这会 <strong><code>FORMAT_VERSION +1</code></strong>（红线 6：改存档必须升版本）。升完要跑一次旧档迁移测试。</p>
+<hr>
+<h2 id="7-不许做">7 · 不许做</h2>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>把属性硬编码成 <code>switch</code> 字面量</td><td>⛔ <strong>这是本单最核心的禁令</strong>（"实际属性还有很多"）</td></tr><tr><td>改动 <code>cross_section</code> 让现有断言变红</td><td><code>R36</code> 26 条在盯；parts 与 cross_section 不一致时<strong>以 parts 为准 + 警告</strong>，不删旧键</td></tr><tr><td>把 <code>village</code> 的 3.5 m 整车宽改掉</td><td><code>R41</code></td></tr><tr><td>把 parts 序列存进存档</td><td><code>R59</code> 第 6 条（爆炸 + 旧档不跟随）</td></tr><tr><td>临时捏一棵球树占位</td><td>被退回过两次</td></tr><tr><td>改 <code>zoning</code> 与其他 sim 系统、改 <code>bench/check_*</code></td><td>边界</td></tr><tr><td>新增 <code>.gd</code></td><td><code>R37</code></td></tr></tbody></table></div>
+<p>⚠ 只 <code>git add</code> 自己写的文件。<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 <code>R44</code>：<code>🧪 已实现 · 待验收</code>。</p>
+<hr>
+<h2 id="8-验收-s1-s10">8 · 验收（S1–S10）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td><strong>S1</strong></td><td><code>dotnet build</code> / 断言 / 契约</td><td>0 错；coretest <strong>50 组 0 失败</strong>；契约 9 + 自检 9/9</td></tr><tr><td><strong>S2</strong></td><td>⭐ <strong>用户原话的场景</strong></td><td>选「高速公路」→ 车道数拉到 <strong>8</strong> → 画一条曲线 → <strong>断面确实是双向 8 车道</strong>（打印每向车道数 = 4）。截图 <code>bench/shots/roadedit_8lane.png</code></td></tr><tr><td><strong>S3</strong></td><td><strong>路面独立可选</strong></td><td>同一条路从沥青切到砂石：<strong>表面颜色 / 板缝或车辙 / 造价</strong>同时变（打印 <code>surface_factor</code> 从 1.0 → 0.2 后的造价）</td></tr><tr><td><strong>S4</strong></td><td>隔音屏</td><td>高速公路默认双侧有隔音屏；关掉后消失（各一张截图）</td></tr><tr><td><strong>S5</strong></td><td>标线虚实</td><td>中心线可在 单黄/双黄/虚线/无 之间切；<strong>路宽 &amp;lt;6 m 的村道不画中心线</strong>（R41）</td></tr><tr><td><strong>S6</strong></td><td>⭐ <strong>schema 驱动（本单的架构证明）</strong></td><td>在 <code>road_section.json</code> <strong>只加一条</strong> <code>item</code>（如 <code>{ "key": "bus_lane", "type": "bool" }</code>）→ <strong>不改任何 <code>.cs</code></strong> → 重启后<strong>面板上出现这个勾选框</strong>。截图 + <code>git diff --stat</code> 证明只改了 config</td></tr><tr><td><strong>S7</strong></td><td>宽度校验</td><td>把 parts 宽度改成非法值 → <strong>吸附</strong>到最近合法值（不报错、不崩），打印"吸附 26.4 → 26.0"</td></tr><tr><td><strong>S8</strong></td><td>存档</td><td>存读一次：8 车道高速仍是 8 车道，隔音屏与路面类型都还在；<code>FORMAT_VERSION</code> 已 +1 且旧档能迁</td></tr><tr><td><strong>S9</strong></td><td>village 没被带跑</td><td>村道仍是 <strong>3.5 m 整车宽、无人行道、无路缘、无中心线</strong>（打印宽度与 parts）</td></tr><tr><td><strong>S10</strong></td><td>没碰边界</td><td><code>git diff --stat</code> 里 <code>scripts/sim/</code> 只有 <code>road/</code> 下、<code>bench/check_*</code> 无改动</td></tr></tbody></table></div>
+<p>⚠ <strong>S2 与 S6 是本单的目的</strong>：S2 证明"用户要的流程能走通"，S6 证明"以后还能加属性"。 <strong>这两条任一不过，整单不算交付。</strong></p>
+<hr>
+<h2 id="9-汇报格式">9 · 汇报格式</h2>
+<pre class="code"><code>做了什么：
+  A parts：kind 有哪几种；五档默认 parts 的具体宽度；platform 怎么处理；与 cross_section 不一致时的策略
+  B 面板：schema 的结构；四种 type 各映射到什么控件；代码里有没有 key 字面量（要能证明没有）
+  C 路面：四种路面的视觉差异做法；造价重算链路
+  D 附属：隔音屏几何/材质；行道树位置算法的输出（数量 + 间距）；标线自动推导规则
+  存档：新增哪两列；FORMAT_VERSION 从 5 → 6；旧档迁移结果
+
+产物：文件列表 + 8 张截图（8 车道 / 四种路面 / 隔音屏开与关 / schema 新增项 / village）
+
+验收：S1…S10 逐条给数字（S3 给造价前后，S7 给吸附前后，S9 给 village 的实测宽度）
+
+需要确认：
+  - 五档默认 parts 的宽度是否合理（尤其 highway 的 3+3 车道与 30 dm 中分带）
+  - 行道树间距 8 m 是否太密（CJJ 75 最小 4 m）
+  - 覆盖值存稀疏 JSON 还是扁平字段（前者灵活、后者好调试）</code></pre>
+<p>===== 开始 =====</p>
+<h1 id="任务-城脉-断面自定义-选等级-调参数-属性表数据驱动">任务：《城脉》断面自定义（选等级 + 调参数，属性表数据驱动）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　引擎：Godot 4.7.1 mono / .NET 8</p>
+<p><strong>必读</strong>：<code>02-road.md</code> <strong>§3.10.11 / §3.10.12 / §3.10.13 / §3.10.14</strong>（需求正本），以及裁定 <strong>R59</strong>。 <strong>前置</strong>：<code>road-build-01.md</code> 那份（纵断面 + 吸附 + 造价 + 级联）<strong>先做完</strong> —— 两份都要动 <code>RoadEdit.cs</code> 与 <code>RoadView</code> 的扫掠，同时开会冲突。</p>
+<h2 id="0-现状-不是-ui-没做-是数据结构里没位置">0 现状：不是 UI 没做，是数据结构里没位置</h2>
+<p>开发者：「假设我们要修建一条<strong>双向八车道高速</strong>，就在修路系统中<strong>选择高速公路</strong>，然后<strong>设置成 8 车道</strong>， 然后<strong>绘制出曲线</strong>，八车道高速就出来了，还可以自定义是否有<strong>隔音板</strong>、<strong>道路标线虚实</strong>等属性」 补充：「<strong>我只说了部分，实际道路属性还有很多</strong>」</p>
+<div class="tw"><table><thead><tr><th>文档说（§3.10.13）</th><th>代码实际</th></tr></thead><tbody><tr><td><code>band { parts: [sidewalk, bike, lane_group, median, …] }</code></td><td><code>cross_section.&amp;lt;档&amp;gt;</code> 仍是 <strong>6 个标量</strong>：<code>lanes</code>/<code>total_m</code>/<code>sidewalk_m</code>/<code>median_m</code>/<code>curb_m</code>/<code>markings</code></td></tr><tr><td>§3.10.11 A 组 7 项</td><td>非机动车道/绿化/停车带/车道类型 <strong>全无字段</strong></td></tr><tr><td>§3.10.11 B 组标线</td><td>只有 <code>markings: bool</code></td></tr><tr><td>§3.10.11 F 组附属</td><td>无字段（<code>rd_barrier</code> 资产有，位置没有）</td></tr><tr><td>路面类型</td><td>藏在 <code>class_default_surface</code> 里 ⇒ 选了村道只能修土路</td></tr></tbody></table></div>
+<h2 id="1-前置">1 前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test</code></pre>
+<p>先存 <code>bench/shots/roadedit_before_section.png</code>。</p>
+<h2 id="2-a-段-parts-新建-config-sim-road_section-json">2 A 段：parts[]（新建 config/sim/road_section.json）</h2>
+<p>part 种类：</p>
+<pre class="code" data-lang="json"><code>{ "kind": "sidewalk",   "width_dm": 30 }
+{ "kind": "bike",       "width_dm": 25, "isolation": "marking|rail|green" }
+{ "kind": "lane_group", "count": 4, "lane_w_dm": 35, "lane_type": "normal|bus|brt|variable|reversible|platform" }
+{ "kind": "median",     "width_dm": 30, "green": true }
+{ "kind": "parking",    "width_dm": 50, "mode": "parallel|angled" }
+{ "kind": "barrier",    "width_dm": 3, "side": "left|right|both", "h_m": 3.0, "mat": "metal|transparent|masonry" }
+{ "kind": "green",      "width_dm": 15, "trees": true, "spacing_m": 8 }</code></pre>
+<p>⚠ parts 从左到右有序，<strong>只存宽度序列</strong>；总宽 = Σ width_dm；不合法时<strong>吸附</strong>到最近合法值。 ⚠ 只有 <code>lane_group</code> 计通行能力；⭐ <strong><code>platform</code> 计宽度但不计车道数</strong>（CS1 的"中间那条不通车"）。</p>
+<p>五档默认（从左到右，dm）：</p>
+<div class="tw"><table><thead><tr><th>档</th><th>parts</th></tr></thead><tbody><tr><td><code>highway</code></td><td>barrier(3) · lane×3(35) · median(30,green) · lane×3(35) · barrier(3)</td></tr><tr><td><code>arterial</code></td><td>sw(35) · bike(25) · lane×3(35) · median(30,green) · lane×3(35) · bike(25) · sw(35)</td></tr><tr><td><code>collector</code></td><td>sw(25) · lane×2(35) · median(0,marking) · lane×2(35) · sw(25)</td></tr><tr><td><code>local</code></td><td>sw(20) · lane×1(35) · median(0,marking) · lane×1(35) · sw(20) · parking(20)</td></tr><tr><td><code>village</code></td><td>lane×1(35) · lane×1(35) ← <strong>3.5 m 整车宽，无人行道/无路缘/无中心线（R41，别改）</strong></td></tr></tbody></table></div>
+<p>与现有 <code>cross_section</code> 的关系：<strong>保留旧键</strong>（<code>R36</code> 26 条断言在用），但<strong>实际宽度从 parts 算</strong>， 不一致时<strong>以 parts 为准 + 打印一次警告</strong>，不许静默、不许删旧键。</p>
+<h2 id="3-b-段-第②档面板-从-schema-生成-不许手写控件-1">3 B 段：第②档面板（<strong>从 schema 生成，不许手写控件</strong>）</h2>
+<p><code>config/sim/road_section.json</code> 的 <code>groups[]</code> → <code>items[]</code> → 每项 <code>key</code> / <code>type</code> / <code>min</code> / <code>max</code> / <code>default_by_class</code> / <code>auto</code>。<strong>格式照 <code>02-road.md</code> §3.10.12 那段 JSON。</strong></p>
+<p>新建 <code>scripts/view/RoadSectionPanel.cs</code>：</p>
+<pre class="code" data-lang="csharp"><code>public void BuildFromSchema(Json schema, byte cls, RoadSectionOverride ov);
+public RoadSectionOverride ReadOverrides();</code></pre>
+<div class="tw"><table><thead><tr><th><code>type</code></th><th>控件</th></tr></thead><tbody><tr><td><code>bool</code></td><td>CheckBox</td></tr><tr><td><code>int</code></td><td>HSlider + SpinBox</td></tr><tr><td><code>float</code></td><td>HSlider + 数值标签（带单位）</td></tr><tr><td><code>enum</code></td><td>OptionButton</td></tr></tbody></table></div>
+<p>⚠ ⛔ <strong>代码里不许出现 <code>"lanes"</code> / <code>"sidewalk"</code> / <code>"barrier"</code> 这样的字面量 switch</strong> —— 这是本单最核心的禁令。</p>
+<p>面板：等级下拉 · 车道滑块（2–8，每向 1–4）· 路面下拉（带造价倍数）· 中央分隔 + 宽度 · ☑隔音屏 ☐行道树 ☑画标线 · 底部显示 <code>预估 ¥24.8 万 / km</code>。</p>
+<h2 id="4-c-段-路面类型独立-r59-核心修正-1">4 C 段：路面类型独立（R59 核心修正）</h2>
+<p><code>class_default_surface = [0,0,0,0,3]</code> 只是<strong>默认值</strong>，四种任选：</p>
+<div class="tw"><table><thead><tr><th>下标</th><th>路面</th><th>factor</th><th>视觉识别特征</th></tr></thead><tbody><tr><td>0</td><td>沥青</td><td>×1.0</td><td>深灰、粗糙 0.95</td></tr><tr><td>1</td><td>水泥混凝土</td><td>×0.7</td><td>浅灰 + <strong>板缝每 4–5 m 一道</strong></td></tr><tr><td>2</td><td>砂石</td><td>×0.2</td><td>黄褐碎石 + <strong>边缘不整齐</strong></td></tr><tr><td>3</td><td>土路</td><td>×0.1</td><td>土黄 + <strong>车辙两道</strong> + 边缘碎裂</td></tr></tbody></table></div>
+<p>⚠ 切路面要<strong>同时改三样</strong>：材质/颜色、<code>SegSurface</code>、造价（<code>surface_factor</code> 重算）。 ⚠ 只改颜色不够 —— 板缝与车辙是识别特征。</p>
+<h2 id="5-d-段-隔音屏-行道树-标线虚实-1">5 D 段：隔音屏 / 行道树 / 标线虚实</h2>
+<p><strong>隔音屏</strong>：<code>part.kind = barrier</code>（h 2.0–5.0，metal/transparent/masonry），快速路与高架默认双侧。 几何：立柱 4 m 间距 + 屏体 + 顶部微弯。⚠ <code>rd_barrier</code> <strong>还没有 glb</strong> ⇒ 先用盒体 + 材质， 文件头写 <code>TODO(assets): rd_barrier 交付后换成 AssetLibrary</code>。</p>
+<p><strong>行道树</strong>：<code>part.kind = green</code> + <code>trees</code> + <code>spacing_m</code>(8)。⚠ 树还没批量做 ⇒ 本轮<strong>先算位置与数量并打印</strong>， 渲染留 <code>TODO(assets)</code>，<strong>不许临时捏球</strong>（被退回过两次）。</p>
+<p><strong>标线</strong>：<code>markings: bool</code> → <code>marking_style</code>，默认按 §3.10.14 自动推导：</p>
+<div class="tw"><table><thead><tr><th>属性</th><th>取值</th><th>自动规则</th></tr></thead><tbody><tr><td>中心线</td><td>无 / 单黄实 / 双黄实 / 黄虚</td><td>双向+中央为标线 ⇒ 主干双黄、支路单黄；<strong>路宽&lt;6 m 不画</strong></td></tr><tr><td>车道分界</td><td>白虚 / 白实</td><td>临近路口 30 m 内自动变实</td></tr><tr><td>边缘线</td><td>无 / 白实</td><td>最外侧车道</td></tr><tr><td>导向箭头</td><td>自动 / 不画</td><td>按 <code>turn_mask</code></td></tr></tbody></table></div>
+<p>⚠ <strong>覆盖值进存档，推导值不进</strong>。线宽 15 cm、双黄间距 20 cm（GB 5768.3），不许自定。</p>
+<h2 id="6-存档-r59-第-6-条">6 存档（R59 第 6 条）</h2>
+<p>段存档<strong>新增两列</strong>：<code>section_template</code>（5 档之一或自定义名）+ <code>section_override</code>（<strong>稀疏</strong>，只存改过的项）。 <strong>不存 parts 序列</strong>（15 万段 × 7 part 会爆炸，且改模板旧路不跟随）。 ⚠ <strong><code>FORMAT_VERSION</code> 5 → 6</strong>（红线 6），升完跑旧档迁移。 ⚠ 代价：模板改了旧路会变 —— <strong>汇报里必须写明</strong>。</p>
+<h2 id="7-不许做-1">7 不许做</h2>
+<ul><li>⛔ 把属性硬编码成 <code>switch</code> 字面量（<strong>本单最核心禁令</strong>）</li><li>改 <code>cross_section</code> 让现有断言变红（<code>R36</code> 26 条在盯）</li><li>改 <code>village</code> 的 3.5 m 整车宽；把 parts 存进存档；临时捏球树占位</li><li>改 <code>zoning</code> 与其他 sim 系统；改 <code>bench/check_*</code>；新增 <code>.gd</code></li></ul>
+<p>⚠ 只 <code>git add</code> 自己写的文件；<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 R44：<code>🧪 已实现 · 待验收</code>。</p>
+<h2 id="8-验收-s1-s10-1">8 验收 S1–S10</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td>S1</td><td>build/断言/契约</td><td>0 错；coretest <strong>50 组 0 失败</strong>；契约 9 + 自检 9/9</td></tr><tr><td><strong>S2</strong></td><td>⭐ <strong>用户原话的场景</strong></td><td>选「高速公路」→ 车道拉到 <strong>8</strong> → 画曲线 → <strong>断面是双向 8 车道</strong>（打印每向=4）→ <code>roadedit_8lane.png</code></td></tr><tr><td>S3</td><td><strong>路面独立</strong></td><td>沥青切砂石：颜色/车辙/造价同时变（打印 factor 1.0→0.2 后造价）</td></tr><tr><td>S4</td><td>隔音屏</td><td>高速默认双侧有；关掉后消失（两张截图）</td></tr><tr><td>S5</td><td>标线虚实</td><td>中心线可切四种；<strong>路宽&lt;6 m 村道不画</strong>（R41）</td></tr><tr><td><strong>S6</strong></td><td>⭐ <strong>schema 驱动（架构证明）</strong></td><td>在 <code>road_section.json</code> <strong>只加一条 item</strong>（如 <code>{"key":"bus_lane","type":"bool"}</code>）→ <strong>不改任何 .cs</strong> → 重启后面板<strong>自动出现该勾选框</strong>。截图 + <code>git diff --stat</code> 证明只改 config</td></tr><tr><td>S7</td><td>宽度校验</td><td>parts 改成非法宽度 → <strong>吸附</strong>并打印"吸附 26.4 → 26.0"，不报错不崩</td></tr><tr><td>S8</td><td>存档</td><td>存读一次：8 车道/隔音屏/路面类型都在；<code>FORMAT_VERSION</code> 已 +1 且旧档可迁</td></tr><tr><td>S9</td><td>village 没带跑</td><td>仍是 <strong>3.5 m 整车宽、无人行道、无路缘、无中心线</strong>（打印实测）</td></tr><tr><td>S10</td><td>没碰边界</td><td><code>git diff --stat</code> 里 <code>scripts/sim/</code> 只有 <code>road/</code> 下，<code>bench/check_*</code> 无改动</td></tr></tbody></table></div>
+<p>⚠ <strong>S2 与 S6 是本单目的；任一不过，整单不算交付。</strong></p>
+<h2 id="9-汇报">9 汇报</h2>
+<pre class="code"><code>做了什么：
+  A parts：kind 有哪几种 / 五档默认宽度 / platform 怎么处理 / 与 cross_section 不一致的策略
+  B 面板：schema 结构 / 四种 type 映射 / 代码里有没有 key 字面量（要能证明没有）
+  C 路面：四种路面的视觉差异做法 / 造价重算链路
+  D 附属：隔音屏几何材质 / 行道树位置输出（数量+间距）/ 标线自动推导规则
+  存档：新增哪两列 / FORMAT_VERSION 5→6 / 旧档迁移结果
+产物：文件列表 + 8 张截图
+验收：S1…S10（S3 给造价前后 / S7 给吸附前后 / S9 给 village 实测宽度）
+需要确认：五档默认宽度是否合理 / 行道树 8 m 是否太密（CJJ 75 最小 4 m）/ 覆盖值存稀疏 JSON 还是扁平字段</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-07（深夜）</strong>：新建。开发者要求「按我国道路分级 + 自定义车道数/行道树/人行道/标线/特种车道/隔音板，</li></ul>
+<p>  而不是预设几种道路」，并补充「<strong>我只说了部分，实际道路属性还有很多</strong>」。   核实：<code>02-road.md</code> §3.10.11 / §3.10.12 / §3.10.13 早就写了这套（引的就是开发者同一句话），   但实现停在「<code>cross_section</code> 六个标量」⇒ <strong>"自定义"装不下</strong>。   ⇒ 立 <strong>R59</strong>：断面升级 <code>parts[]</code> + 第②档面板 + 路面与等级正交 + 存档只存模板 id 与覆盖值 +   ⭐ <strong>属性表数据驱动（schema 在 config，UI 从 schema 生成，禁止 key 字面量 switch）</strong>。</p><div class="pager"><a href="prompts-road-build-01.html">← 任务：道路修建系统（纵断面 + 吸附 + 造价/合法性 + 拆除级联）</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-现状-不是-ui-没做-是数据结构里没有位置">0 · 现状：不是 UI 没做，是数据结构里没有位置</a><a class="l2" href="#1-开工前置">1 · 开工前置</a><a class="l2" href="#2-a-段-parts-数据结构-config-sim-road_section-json-新文件">2 · A 段：parts[] 数据结构（config/sim/road_section</a><a class="l3" href="#2-1-part-种类-kind">2.1 part 种类（kind）</a><a class="l3" href="#2-2-五档默认断面-顺序-highway-arterial-collector-local-village">2.2 五档默认断面（顺序 highway / arterial / collector</a><a class="l3" href="#2-3-与现有-cross_section-的关系-不许破坏现有断言">2.3 与现有 cross_section 的关系（不许破坏现有断言）</a><a class="l2" href="#3-b-段-第②档面板-从-schema-生成-不许手写控件">3 · B 段：第②档面板（从 schema 生成，不许手写控件）</a><a class="l3" href="#3-1-schema-就是-3-10-11-的机器可读版">3.1 schema 就是 §3.10.11 的机器可读版</a><a class="l3" href="#3-2-ui-生成规则-这是本单的架构核心">3.2 UI 生成规则（这是本单的架构核心）</a><a class="l3" href="#3-3-面板形态-别做成-csur">3.3 面板形态（别做成 CSUR）</a><a class="l2" href="#4-c-段-路面类型独立-r59-核心修正">4 · C 段：路面类型独立（R59 核心修正）</a><a class="l2" href="#5-d-段-隔音屏-行道树-标线虚实">5 · D 段：隔音屏 / 行道树 / 标线虚实</a><a class="l3" href="#5-1-隔音屏">5.1 隔音屏</a><a class="l3" href="#5-2-行道树">5.2 行道树</a><a class="l3" href="#5-3-标线虚实">5.3 标线虚实</a><a class="l2" href="#6-存档策略-r59-第-6-条">6 · 存档策略（R59 第 6 条）</a><a class="l2" href="#7-不许做">7 · 不许做</a><a class="l2" href="#8-验收-s1-s10">8 · 验收（S1–S10）</a><a class="l2" href="#9-汇报格式">9 · 汇报格式</a><a class="l2" href="#0-现状-不是-ui-没做-是数据结构里没位置">0 现状：不是 UI 没做，是数据结构里没位置</a><a class="l2" href="#1-前置">1 前置</a><a class="l2" href="#2-a-段-parts-新建-config-sim-road_section-json">2 A 段：parts[]（新建 config/sim/road_section.jso</a><a class="l2" href="#3-b-段-第②档面板-从-schema-生成-不许手写控件-1">3 B 段：第②档面板（从 schema 生成，不许手写控件）</a><a class="l2" href="#4-c-段-路面类型独立-r59-核心修正-1">4 C 段：路面类型独立（R59 核心修正）</a><a class="l2" href="#5-d-段-隔音屏-行道树-标线虚实-1">5 D 段：隔音屏 / 行道树 / 标线虚实</a><a class="l2" href="#6-存档-r59-第-6-条">6 存档（R59 第 6 条）</a><a class="l2" href="#7-不许做-1">7 不许做</a><a class="l2" href="#8-验收-s1-s10-1">8 验收 S1–S10</a><a class="l2" href="#9-汇报">9 汇报</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>
