@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a>
+<a href="prompts-street-detail-01.html" title="任务：让街区像街区（人行道 + 街区内部 + 地面材质）">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a>
+<a href="prompts-modeling-tree-fix-01.html" class="on" title="任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a>
+<a href="prompts-glass-light-01.html" title="任务：玻璃要反光（天空反射 + 材质覆盖）">任务：玻璃要反光（天空反射 + 材质覆盖）</a>
+<a href="prompts-modeling-rebuild-01.html" title="任务：全部建筑重做（15 栋，从零建，不返修）">任务：全部建筑重做（15 栋，从零建，不返修）</a>
+<a href="prompts-road-build-01.html" title="任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）">任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="任务-国槐重做-叶多干少-平滑法线-逐级分叉">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</h1>
+<blockquote><strong>这份是给「建模 AI」的派工单</strong>（A 线）。<br><strong>用法</strong>：<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘给工具，其余部分是给人看的。<br><strong>依据</strong>：<code>decisions.md</code> <strong>R57</strong>（叶多干少 / 平滑法线 / 逐级分叉）· <strong>R53</strong>（三层结构 / 三档 LOD）·<br><code>docs/assets/batch-05.md</code> §1.2 · <strong>R47</strong>（干净基准）。<br><strong>前置</strong>：<code>prompts/modeling-veg-01.md</code> 已完成（v01 交付），<strong>本单是重做，不是从零开始</strong>。</blockquote>
+<hr>
+<h2 id="0-上一版哪里不对-硬数据-别争">0 · 上一版哪里不对（硬数据，别争）</h2>
+<p>开发者 2026-12-06 23:49 原话：</p>
+<blockquote>「这个树看起来有点像几片"叶片"加在树干上，然后树干能看到棱，说明精度较低，得重新做一下」</blockquote>
+<p>我把 <code>tree_guohuai_v01_lod0.glb</code> 拆开数了：</p>
+<pre class="code"><code>bark（树干 + 枝）  1598 tris   ← 92%
+leaf（叶）          138 tris   ← 8%
+合计               1736 tris   （预算 1800 —— 面数"够"，是分配全错）</code></pre>
+<p><code>leaf</code> 只有 138 个三角形 ≈ <strong>30–70 片大卡片</strong>，所以看起来是"几片叶子贴在树干上"。</p>
+<p>对照 §7 的夏/冬两张验收图，问题逐条对得上：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>现象</th><th>根因</th></tr></thead><tbody><tr><td>1</td><td>"几片叶片加在树干上"</td><td>叶面片<strong>数量太少、单片太大</strong>（单片 2–3 m）</td></tr><tr><td>2</td><td>"树干能看到棱"</td><td>主干<strong>只有 8 边</strong>，而且<strong>法线是平的</strong>（flat shading）⇒ 八棱柱</td></tr><tr><td>3</td><td>冬季像"扫把"</td><td>主枝<strong>从同一点呈扇形散开</strong>，没有逐级分叉</td></tr><tr><td>4</td><td>冬季中下部光杆</td><td>只有顶端几根细枝，<strong>三级细枝几乎没有</strong></td></tr><tr><td>5</td><td>主干太直太细长</td><td>没有收分、没有弯曲，第一个分枝点在 4–5 m（应为 2.6–3.2 m）</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-开工前置">1 · 开工前置</h2>
+<ol><li><strong>先备份 v01</strong>（不要覆盖后就没法对比）：把整个 <code>assets/models/props/tree_guohuai/</code> 复制到</li></ol>
+<p>   <code>_archive/tree_guohuai_v01_2026-12-06/</code>。</p>
+<ol><li><code>python bench/check_assets.py assets/models/props</code> —— 现在应该是 <strong>FAIL 若干条</strong>：</li></ol>
+<p>   ✗「材质槽名不合规」（检查器已修，现在应该不报了）、✓「缺 SOURCE.md」等。<strong>记下基线</strong>。</p>
+<p>⚠ 检查器<strong>已经支持</strong> <code>props</code> 分组（<code>bark</code> / <code>leaf</code>），不会再误报槽名。如果还报，说明目录放错了 （必须在 <code>assets/models/props/&amp;lt;id&amp;gt;/</code> 下）。</p>
+<hr>
+<h2 id="2-面数分配-这是本单最核心的一条">2 · 面数分配（<strong>这是本单最核心的一条</strong>）</h2>
+<div class="tw"><table><thead><tr><th>槽</th><th>v01 实际</th><th><strong>本次要求</strong></th><th>说明</th></tr></thead><tbody><tr><td><code>bark</code></td><td>1598</td><td><strong>≤ 500</strong></td><td>干 + 枝是骨架，不需要那么多面</td></tr><tr><td><code>leaf</code></td><td>138</td><td><strong>≥ 800</strong></td><td>叶子是视觉主体</td></tr><tr><td>合计 L0</td><td>1736</td><td><strong>1200–1800</strong>（不变）</td><td>总量控制不变，只改分配</td></tr></tbody></table></div>
+<p><strong>建议分配</strong>（可微调，但要满足上面的上下限）：</p>
+<pre class="code"><code>主干      16 边 × 8 段 × 2 = 256 tris   （含根部 flare）
+主枝 7 根  8 边 × 3 段 × 2 =  336 tris
+三级细枝 36 根  4 边 × 2 段 × 2 = 576 tris   ← 会超 bark 预算，所以细枝用"面片交叉"代替</code></pre>
+<p>⚠ <code>bark ≤ 500</code> 和"36 根细枝"会打架。<strong>正确解法</strong>：细枝<strong>不用圆柱</strong>，用<strong>两片交叉的窄面片</strong> （每根 2 tris），36 根 = 72 tris。细枝在远处只是剪影，面片足够。</p>
+<p>⇒ 实际分配：</p>
+<div class="tw"><table><thead><tr><th>部件</th><th>做法</th><th>tris</th></tr></thead><tbody><tr><td>主干</td><td>16 边 × 8 段</td><td>~256</td></tr><tr><td>主枝 7 根</td><td>8 边 × 3 段，锥形收细</td><td>~330（会和预算顶）</td></tr><tr><td>二级枝 14 根</td><td>6 边 × 2 段</td><td>计入上面，或降为面片</td></tr><tr><td>三级细枝 30–50 根</td><td><strong>交叉窄面片</strong>（2 tris/根）</td><td>60–100</td></tr><tr><td><strong>bark 合计</strong></td><td></td><td><strong>≤ 500</strong></td></tr></tbody></table></div>
+<p><strong>如果超了，先砍主枝段数，不要砍细枝</strong> —— 细枝决定冬季剪影。</p>
+<hr>
+<h2 id="3-几何三条硬要求">3 · 几何三条硬要求</h2>
+<h3 id="3-1-主干-14-边-平滑法线">3.1 主干：≥14 边 + <strong>平滑法线</strong></h3>
+<ul><li>圆周 <strong>14–16 边</strong>（不是 8）</li><li><strong>法线必须平滑</strong>（共用顶点法线）。8 边 + flat 就是"能看到棱"的直接原因。</li></ul>
+<p>  ⚠ 导出时确认 <code>use_smooth_shading</code>（Blender 的 <code>shade_smooth</code>）<strong>开着</strong>。</p>
+<ul><li><strong>收分</strong>：底部直径 = 顶部直径 × <strong>1.6–1.8</strong></li><li><strong>轻微弯曲</strong>：主干轴线沿高度有 <strong>5–10 cm 的 S 形偏移</strong>（不是一根直杆）</li><li><strong>根部 flare</strong>：贴地 0.3 m 内直径放大 <strong>1.3 倍</strong>（树不是插进地里的管子）</li></ul>
+<h3 id="3-2-主枝-不同高度起分-不许扇形">3.2 主枝：<strong>不同高度起分</strong>（不许扇形）</h3>
+<pre class="code"><code>✗ 错（v01）：所有主枝在 y=4.2 m 同一点分出 → 扫把
+✓ 对：[2.6, 3.0, 3.4, 3.8] m 四个高度错开，每个高度 1–3 根</code></pre>
+<ul><li>主枝 <strong>6–9 根</strong>，起分高度在 <strong>2.6–3.8 m</strong> 之间<strong>错开</strong></li><li>开张角度 <strong>40–55°</strong>（国槐主枝开张较大）</li><li>每根主枝<strong>再分 2–3 根二级枝</strong>（长度递减 0.6 / 0.4 倍）</li><li>主枝锥形收细（根部直径 = 主干同高度处 × 0.55）</li></ul>
+<h3 id="3-3-叶团-180-260-片小面片-不许-6-片大卡">3.3 叶团：<strong>180–260 片小面片</strong>，不许"6 片大卡"</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>片数</td><td><strong>180–260</strong>（每片 4–6 tris）</td></tr><tr><td>单片尺寸</td><td><strong>0.6–1.2 m</strong></td></tr><tr><td>分层</td><td><strong>4–6 层</strong>（内层小而密、外层大而疏）</td></tr><tr><td>朝向</td><td>每片随机旋转（含绕法线自转），<strong>不许全部朝向相机</strong></td></tr><tr><td>排布</td><td>沿主枝/二级枝末端<strong>成簇</strong>（每簇 5–9 片），簇间有<strong>空隙</strong>（能透光）</td></tr><tr><td>轮廓</td><td>树冠<strong>四边不对称</strong>（一侧被挡光略稀、一侧被修剪略齐、顶部有缺口）</td></tr></tbody></table></div>
+<p>⚠ 单片 &gt; 1.5 m 就会看出"卡片"。这是 v01 最大的问题。</p>
+<h3 id="3-4-冬季版">3.4 冬季版</h3>
+<ul><li>删掉<strong>所有</strong> <code>leaf</code> 面片（不是透明化）</li><li><strong>枝干必须够</strong>：主干 + 主枝 + 二级枝 + <strong>三级细枝 30–50 根</strong>（交叉面片）</li><li>中下部（2–5 m）<strong>必须有细枝</strong>，不许只顶端有</li><li>剪影要求：站在 10 m 外一眼能认出"落叶乔木"，不是"几根棍子"</li></ul>
+<hr>
+<h2 id="4-材质">4 · 材质</h2>
+<div class="tw"><table><thead><tr><th>槽</th><th>要求</th></tr></thead><tbody><tr><td><code>bark</code></td><td>灰褐色 <code>#6b5a44</code>；<strong>纵向裂纹 normal</strong>（国槐识别特征）；<code>roughness 0.85</code>；<strong>法线强度 ≥1.0</strong>（v01 的 <code>normalTexture.scale = 0</code> 是 bug，见 G34，<strong>这次别再犯</strong>）</td></tr><tr><td><code>leaf</code></td><td>双面（<code>cull off</code>）+ <strong>alpha cutout</strong>（<code>alphaMode: MASK</code>，<code>alphaCutoff 0.5</code>），<strong>不是 BLEND</strong>（BLEND 会有排序闪烁，几万棵树必炸）</td></tr></tbody></table></div>
+<p>季节 albedo 4 套（春嫩黄绿 / 夏深绿 / 秋黄褐 / 冬无）继续用，<strong>共用同一套 UV</strong>。</p>
+<hr>
+<h2 id="5-预览-同-r48-管线">5 · 预览（同 R48 管线）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>机位</th><th>看什么</th></tr></thead><tbody><tr><td>1</td><td>人视 3/4（眼高 1.6 m，距 12 m）</td><td>整体比例、分枝点、冠形</td></tr><tr><td>2</td><td><strong>仰视近景</strong>（距 3 m，仰 30°）</td><td><strong>树干棱面是否消失</strong>、叶团是否成簇</td></tr><tr><td>3</td><td>俯视 45°</td><td>冠幅、轮廓不对称度</td></tr><tr><td>4</td><td><strong>冬季</strong>（同机位 1）</td><td>三级分枝是否可数、中下部有无细枝</td></tr></tbody></table></div>
+<p>⚠ <strong>必须加一张"树干特写"</strong>（距主干 1.2 m，正侧光）：专门用来证明"没有棱面"。 这是本单新增的必交图，因为上一版的棱面问题就是这张图能一眼看出来的。</p>
+<p>全部都要 1.8 m 标尺柱、渐变天空、三点光、50 mm、≥1024²。</p>
+<hr>
+<h2 id="6-验收-t1-t7">6 · 验收（T1–T7）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td><strong>T1</strong></td><td><strong>面数分配</strong></td><td><code>leaf ≥ 800</code> AND <code>bark ≤ 500</code>（<strong>这一条不过，整单不算</strong>）</td></tr><tr><td><strong>T2</strong></td><td>总量</td><td>L0 ∈ [1200, 1800]；L1 ≤ 500；L2 ≤ 20</td></tr><tr><td><strong>T3</strong></td><td><strong>树干无棱</strong></td><td>侧光特写里<strong>看不出平面转折</strong>；主干 ≥14 边；法线平滑</td></tr><tr><td><strong>T4</strong></td><td><strong>不像扫把</strong></td><td>主枝起分高度<strong>至少 3 个不同值</strong>（打印出来核对）</td></tr><tr><td><strong>T5</strong></td><td><strong>叶不是大卡</strong></td><td>夏季图里<strong>看不出单片面片的边界</strong>；叶团成簇、簇间透光</td></tr><tr><td><strong>T6</strong></td><td><strong>冬季剪影成立</strong></td><td>能数出 3 级分枝；2–5 m 段有细枝；10 m 外像落叶乔木</td></tr><tr><td><strong>T7</strong></td><td>材质/轴心</td><td><code>bark</code> normal 强度 &gt;0（不是 0）；<code>leaf</code> 用 MASK 不是 BLEND；<code>pivot = root_center_ground</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="7-不许做">7 · 不许做</h2>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>靠"加面数"解决棱面</td><td>问题在<strong>边数与法线</strong>，不在总量（1736 面已经够）</td></tr><tr><td>把叶面片做大做少</td><td>那正是被退回的原因</td></tr><tr><td>用 BLEND 做叶</td><td>几万棵树的排序会炸</td></tr><tr><td>动 <code>assets/models/buildings/**</code></td><td>10 栋楼已交付</td></tr><tr><td>改 <code>bench/check_*.py</code></td><td>AI 不许改尺子</td></tr><tr><td>顺手做 A2/A3/C/D 段</td><td>那些在 <code>modeling-rest-01.md</code> 排队</td></tr></tbody></table></div>
+<p>⚠ 只 <code>git add</code> 自己写的文件。<strong>这轮结束时请 commit</strong>（上几轮交付都还留在工作区）。 ⚠ 状态词按 <strong>R44</strong>：<code>🧪 已实现 · 待验收</code>。</p>
+<hr>
+<h2 id="8-汇报格式">8 · 汇报格式</h2>
+<pre class="code"><code>做了什么：bark/leaf 各多少 tris（改动前后对比）· 主干边数/段数/是否平滑 · 主枝起分高度列表
+          · 细枝根数 · 叶团片数与单片尺寸范围
+产物：文件列表 + 4 张预览（含树干特写）+ 冬季图
+验收：T1…T7 逐条给数字
+需要确认：冠形是否有国槐的"阔卵形"感；树干裂纹是否像国槐</code></pre>
+<p>===== 开始 =====</p>
+<h1 id="任务-城脉-国槐重做-叶多干少-平滑法线-逐级分叉">任务：《城脉》国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　Blender：<code>E:\Blender\blender.exe</code></p>
+<h2 id="0-上一版的问题-硬数据">0 上一版的问题（硬数据）</h2>
+<p>开发者原话：「这个树看起来有点像几片"叶片"加在树干上，然后树干能看到棱，说明精度较低，得重新做一下」。</p>
+<p>我把 <code>tree_guohuai_v01_lod0.glb</code> 拆开数了：</p>
+<pre class="code"><code>bark（干+枝） 1598 tris   ← 92%
+leaf（叶）     138 tris   ← 8%
+合计          1736 tris   （预算 1800，面数够，分配全错）</code></pre>
+<p><code>leaf</code> 138 tris ≈ 30–70 片大卡片 ⇒ "几片叶子贴在树干上"。</p>
+<div class="tw"><table><thead><tr><th>#</th><th>现象</th><th>根因</th></tr></thead><tbody><tr><td>1</td><td>几片叶片加在树干上</td><td>叶面片<strong>太少太大</strong>（单片 2–3 m）</td></tr><tr><td>2</td><td>树干能看到棱</td><td>主干<strong>只有 8 边</strong> + <strong>flat 法线</strong> = 八棱柱</td></tr><tr><td>3</td><td>冬季像扫把</td><td>主枝<strong>同一点扇形散开</strong></td></tr><tr><td>4</td><td>冬季中下部光杆</td><td>三级细枝几乎没有</td></tr><tr><td>5</td><td>主干太直太细</td><td>无收分无弯曲，分枝点 4–5 m（应 2.6–3.2）</td></tr></tbody></table></div>
+<h2 id="1-前置">1 前置</h2>
+<ol><li><strong>先备份</strong> v01：<code>assets/models/props/tree_guohuai/</code> → <code>_archive/tree_guohuai_v01_2026-12-06/</code></li><li><code>python bench/check_assets.py assets/models/props</code> 记基线（检查器已支持 props 分组的 bark/leaf，不会再误报槽名）</li></ol>
+<h2 id="2-面数分配-本单最核心">2 面数分配（本单最核心）</h2>
+<div class="tw"><table><thead><tr><th>槽</th><th>v01</th><th>本次</th><th></th></tr></thead><tbody><tr><td><code>bark</code></td><td>1598</td><td><strong>≤ 500</strong></td><td>干+枝是骨架</td></tr><tr><td><code>leaf</code></td><td>138</td><td><strong>≥ 800</strong></td><td>叶子是主体</td></tr><tr><td>L0 合计</td><td>1736</td><td><strong>1200–1800</strong></td><td>总量不变，只改分配</td></tr></tbody></table></div>
+<p>建议：主干 16 边×8 段（~256）· 主枝 7 根 8 边×3 段 · 二级枝 14 根 · <strong>三级细枝 30–50 根用交叉窄面片（2 tris/根）</strong> ⚠ <code>bark ≤ 500</code> 与 36 根细枝会打架 ⇒ <strong>细枝必须用面片，不用圆柱</strong>。超预算先砍主枝段数，<strong>不要砍细枝</strong>（细枝决定冬季剪影）。</p>
+<h2 id="3-几何三条硬要求-1">3 几何三条硬要求</h2>
+<p><strong>3.1 主干</strong></p>
+<ul><li>圆周 <strong>14–16 边</strong>（不是 8）</li><li><strong>法线平滑</strong>（Blender <code>shade_smooth</code>，导出确认共用顶点法线）—— 8 边 + flat 就是"能看到棱"的原因</li><li><strong>收分</strong>：底径 = 顶径 × 1.6–1.8</li><li><strong>轻微弯曲</strong>：轴线沿高 5–10 cm S 形偏移</li><li><strong>根部 flare</strong>：贴地 0.3 m 内直径 ×1.3</li></ul>
+<p><strong>3.2 主枝：不同高度起分</strong></p>
+<pre class="code"><code>✗ v01：所有主枝在 y≈4.2 m 同一点分出 → 扫把
+✓ 本次：[2.6, 3.0, 3.4, 3.8] m 错开，每高度 1–3 根</code></pre>
+<p>6–9 根，开张 40–55°，每根再分 2–3 根二级枝（长度 0.6 / 0.4 倍递减），锥形收细。</p>
+<p><strong>3.3 叶团：180–260 片小面片</strong></p>
+<ul><li>单片 <strong>0.6–1.2 m</strong>（⚠ 单片 &gt;1.5 m 就看出卡片，v01 最大问题）</li><li><strong>4–6 层</strong>（内小密、外大疏）</li><li>每片随机旋转（含绕法线自转），不许全朝相机</li><li>沿主枝末端<strong>成簇</strong>（每簇 5–9 片），<strong>簇间有空隙能透光</strong></li><li>树冠<strong>四边不对称</strong></li></ul>
+<p><strong>3.4 冬季版</strong>：删掉所有 leaf（不是透明化）；主干+主枝+二级枝+<strong>三级细枝 30–50 根</strong>； <strong>2–5 m 段必须有细枝</strong>；10 m 外像落叶乔木。</p>
+<h2 id="4-材质-1">4 材质</h2>
+<ul><li><code>bark</code>：<code>#6b5a44</code>；<strong>纵向裂纹 normal 且强度 ≥1.0</strong>（v01 是 <code>normalTexture.scale=0</code>，G34 的坑，别再犯）；roughness 0.85</li><li><code>leaf</code>：<strong>双面 + alpha MASK</strong>（<code>alphaMode: MASK</code>, cutoff 0.5）—— <strong>不许用 BLEND</strong>（几万棵树排序会闪）</li></ul>
+<h2 id="5-预览-r48-管线">5 预览（R48 管线）</h2>
+<ol><li>人视 3/4（眼高 1.6 m / 距 12 m）2. <strong>仰视近景</strong>（距 3 m / 仰 30°）3. 俯视 45° 4. 冬季</li><li><strong>⭐ 树干特写</strong>（距主干 1.2 m，正侧光）—— <strong>本单新增必交</strong>，专门证明"没有棱面"</li></ol>
+<p>全部 1.8 m 标尺柱 / 渐变天空 / 三点光 / 50 mm / ≥1024²。</p>
+<h2 id="6-验收-t1-t7-1">6 验收 T1–T7</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td>T1</td><td><strong>面数分配</strong></td><td><code>leaf ≥ 800</code> AND <code>bark ≤ 500</code> —— <strong>不过则整单不算</strong></td></tr><tr><td>T2</td><td>总量</td><td>L0 ∈ [1200,1800]；L1 ≤500；L2 ≤20</td></tr><tr><td>T3</td><td><strong>树干无棱</strong></td><td>侧光特写无平面转折；≥14 边；法线平滑</td></tr><tr><td>T4</td><td><strong>不像扫把</strong></td><td>主枝起分高度<strong>至少 3 个不同值</strong>（打印核对）</td></tr><tr><td>T5</td><td><strong>叶不是大卡</strong></td><td>夏季图看不出单片边界；叶团成簇、簇间透光</td></tr><tr><td>T6</td><td><strong>冬季剪影</strong></td><td>3 级分枝可数；2–5 m 有细枝；10 m 外像落叶乔木</td></tr><tr><td>T7</td><td>材质/轴心</td><td>bark normal 强度 &gt;0；leaf 用 MASK；<code>pivot = root_center_ground</code></td></tr></tbody></table></div>
+<h2 id="7-不许做-1">7 不许做</h2>
+<ul><li>靠加面数解决棱面（问题在边数与法线，1736 面已经够）</li><li>叶面片做大做少（那正是被退回的原因）</li><li>BLEND 做叶；动 <code>assets/models/buildings/**</code>；改 <code>bench/check_*</code>；顺手做 A2/A3/C/D 段</li></ul>
+<p>⚠ 只 <code>git add</code> 自己写的文件；<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 R44：<code>🧪 已实现 · 待验收</code>。</p>
+<h2 id="8-汇报">8 汇报</h2>
+<pre class="code"><code>做了什么：bark/leaf 各多少 tris（前后对比）· 主干边数/段数/平滑 · 主枝起分高度列表
+          · 细枝根数 · 叶团片数与单片尺寸范围
+产物：文件列表 + 5 张预览（含树干特写）+ 冬季图
+验收：T1…T7 逐条数字
+需要确认：冠形是否"阔卵形"；树皮裂纹是否像国槐</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-06（深夜）</strong>：新建。开发者退回 v01（"几片叶片加在树干上，树干能看到棱"）。</li></ul>
+<p>  实测 <code>tree_guohuai_v01_lod0.glb</code>：<code>bark 1598 / leaf 138</code> —— 面数够但<strong>分配全错</strong>（叶只占 8%）。   裁定 <strong>R57</strong>（叶多干少 / ≥14 边平滑法线 / 主枝不同高度起分 / 细枝 30–50 根 / 叶团 180–260 片）。</p><div class="pager"><a href="prompts-street-detail-01.html">← 任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a><a href="prompts-glass-light-01.html">任务：玻璃要反光（天空反射 + 材质覆盖） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-上一版哪里不对-硬数据-别争">0 · 上一版哪里不对（硬数据，别争）</a><a class="l2" href="#1-开工前置">1 · 开工前置</a><a class="l2" href="#2-面数分配-这是本单最核心的一条">2 · 面数分配（这是本单最核心的一条）</a><a class="l2" href="#3-几何三条硬要求">3 · 几何三条硬要求</a><a class="l3" href="#3-1-主干-14-边-平滑法线">3.1 主干：≥14 边 + 平滑法线</a><a class="l3" href="#3-2-主枝-不同高度起分-不许扇形">3.2 主枝：不同高度起分（不许扇形）</a><a class="l3" href="#3-3-叶团-180-260-片小面片-不许-6-片大卡">3.3 叶团：180–260 片小面片，不许"6 片大卡"</a><a class="l3" href="#3-4-冬季版">3.4 冬季版</a><a class="l2" href="#4-材质">4 · 材质</a><a class="l2" href="#5-预览-同-r48-管线">5 · 预览（同 R48 管线）</a><a class="l2" href="#6-验收-t1-t7">6 · 验收（T1–T7）</a><a class="l2" href="#7-不许做">7 · 不许做</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#0-上一版的问题-硬数据">0 上一版的问题（硬数据）</a><a class="l2" href="#1-前置">1 前置</a><a class="l2" href="#2-面数分配-本单最核心">2 面数分配（本单最核心）</a><a class="l2" href="#3-几何三条硬要求-1">3 几何三条硬要求</a><a class="l2" href="#4-材质-1">4 材质</a><a class="l2" href="#5-预览-r48-管线">5 预览（R48 管线）</a><a class="l2" href="#6-验收-t1-t7-1">6 验收 T1–T7</a><a class="l2" href="#7-不许做-1">7 不许做</a><a class="l2" href="#8-汇报">8 汇报</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

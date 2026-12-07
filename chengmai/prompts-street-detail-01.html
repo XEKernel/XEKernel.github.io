@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务：让街区像街区（人行道 + 街区内部 + 地面材质） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a>
+<a href="prompts-street-detail-01.html" class="on" title="任务：让街区像街区（人行道 + 街区内部 + 地面材质）">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a>
+<a href="prompts-modeling-tree-fix-01.html" title="任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a>
+<a href="prompts-glass-light-01.html" title="任务：玻璃要反光（天空反射 + 材质覆盖）">任务：玻璃要反光（天空反射 + 材质覆盖）</a>
+<a href="prompts-modeling-rebuild-01.html" title="任务：全部建筑重做（15 栋，从零建，不返修）">任务：全部建筑重做（15 栋，从零建，不返修）</a>
+<a href="prompts-road-build-01.html" title="任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）">任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="任务-让街区像街区-人行道-街区内部-地面材质">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</h1>
+<blockquote><strong>这份是给「开发 AI」的派工单</strong>（C 线，TRAE SOLO / opencode 一类）。<br><strong>用法</strong>：<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘给工具，其余部分是给人看的。<br><strong>依据</strong>：<code>02-road.md</code> §3.6.3（断面）· <code>10-presentation.md</code> §四 · <code>11-scale.md</code> §10.4 ·<br><code>17-asset-layers</code>（地表是 splat 材质，不是模型）· <strong>R51</strong>（中国街道按"改造前"做）· <strong>R47</strong>（干净基准）。<br><strong>关联</strong>：<code>gaps.md</code> <strong>G33</strong>（地表无贴图）。</blockquote>
+<hr>
+<h2 id="0-上一轮做对了什么-这一轮补什么">0 · 上一轮做对了什么，这一轮补什么</h2>
+<p><code>world-road-01</code> 交付后，<code>bench/shots/world_streets.png</code> 里已经能看到：<strong>600 m 方格路网 + 中心虚线 + 沿街成排的楼</strong>。 这是从"草地撒楼"到"有街有路"的跨步，方向对了。</p>
+<p>但同一张图里三个问题很明显：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>现象</th><th>根因</th></tr></thead><tbody><tr><td>1</td><td><strong>楼只沿街贴了一圈，街区内部大片空白</strong></td><td><code>StreetLayout.AlongStreets()</code> 只算"沿路段两侧各一排"，没有内排</td></tr><tr><td>2</td><td><strong>路面直接贴在草地上，没有路缘之外的东西</strong></td><td><code>RoadMeshBuilder</code> 只画 路面 + 路缘立面 + 标线，<strong>没有人行道</strong></td></tr><tr><td>3</td><td><strong>地面是纯色亮绿</strong></td><td><code>TerrainView</code> 用 <code>VertexColorUseAsAlbedo = true</code> 的单一 <code>StandardMaterial3D</code>，只有顶点色，<strong>零贴图</strong></td></tr></tbody></table></div>
+<p>第 3 条最伤 —— 一张纯色地面的截图，放大到哪儿都像"白模导出的地形"。</p>
+<blockquote>真实中国街区（<strong>改造前</strong>，R51）长这样：路面 → <strong>路缘石 15 cm</strong> → <strong>人行道 2.5–3 m（铺装砖）</strong> →<br>沿街楼（<strong>台阶</strong>上到店门）→ 楼后面是<strong>院子/停车/绿化 + 内排住宅</strong>。<br>现在这四段里，只有"路面"和"路缘立面"存在。</blockquote>
+<hr>
+<h2 id="1-开工前置">1 · 开工前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
+
+# 三张 before 截图（做完要对比）
+godot --path . -- --gen-roads      # 鸟瞰 + 街景各一张</code></pre>
+<p>⚠ <strong>先存 before 截图</strong>到 <code>bench/shots/street_before_{aerial,street,ground}.png</code>。 这一轮三件都是"看起来对不对"，没有 before 就没法说明改了什么。</p>
+<hr>
+<h2 id="2-a-段-人行道-roadmeshbuilder">2 · A 段：人行道（RoadMeshBuilder）</h2>
+<h3 id="2-1-剖面-照-02-road-md-3-6-3">2.1 剖面（照 02-road.md §3.6.3）</h3>
+<pre class="code"><code>        ← 2.5~3.0 m →
+  草坡 │ 人行道（铺装）│ 路缘石 │      车行道      │ 路缘石 │ 人行道 │ 草坡
+       ↑高 0            ↑高 +0.15            ↑高 +0.15
+                        └─ 路缘立面已有 ─┘</code></pre>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th><th>来源</th></tr></thead><tbody><tr><td>人行道宽</td><td>⭐ <strong>直接读 <code>prm.ClassSidewalkM[cls]</code>，一个数字都不要自己定</strong></td><td><code>config/sim/road.json</code> 的 <code>cross_section.*.sidewalk_m</code>，实测 <code>{0.0, 3.5, 2.5, 1.5, 0.0}</code>（highway 0 / arterial 3.5 / collector 2.5 / local 1.5 / village 0）</td></tr><tr><td>人行道顶面高</td><td><strong>= <code>prm.ClassCurbM[cls]</code></strong></td><td>实测 <code>{0.20, 0.15, 0.15, 0.15, 0.0}</code></td></tr><tr><td>铺装色</td><td><code>new Color(0.62f, 0.60f, 0.56f)</code>（浅灰水泥砖）</td><td>干净基准（R47）</td></tr><tr><td>靠草地一侧</td><td><strong>再落 0.30 m 到地面</strong>（做一个斜面或垂直裙边）</td><td>不许悬空</td></tr><tr><td>村道 <code>village</code></td><td><strong>不做人行道</strong>（<code>sidewalk_m = 0</code>，<code>curb_m = null</code>）</td><td>R41</td></tr></tbody></table></div>
+<h3 id="2-2-实现要求">2.2 实现要求</h3>
+<ol><li>在 <code>AddCurb(...)</code> <strong>之后</strong>加 <code>AddSidewalk(...)</code>，宽度取 <code>prm.ClassSidewalkM[cls]</code>、高度取 <code>prm.ClassCurbM[cls]</code>。</li></ol>
+<p>   ⚠ <strong>这两个数组已存在</strong>（<code>road_geometry.cs:145-146</code>），并且已从 <code>config/sim/road.json</code> 读进来 ——    <strong>不许写死任何宽度数字</strong>，也不许去改 config 里的断面值（改断面要裁定）。<code>village</code> 两项都是 <code>0</code> ⇒ 天然不出人行道。</p>
+<ol><li><strong>距离裁剪</strong>：人行道和路缘一样，<strong>900 m 外不建</strong>（复用现有 <code>LodMarkingEnd</code>）。</li></ol>
+<p>   人行道是双倍顶点，不裁 50 km 图会直接爆 RD17 预算。</p>
+<ol><li><strong>路口处断开</strong>：路口面范围内（<code>JunctionGeometry.Polygon</code> 的包围盒 + 1 m）不铺人行道，</li></ol>
+<p>   否则会从路口中间横穿过去。</p>
+<ol><li><strong>颜色写进顶点色</strong>，材质仍是那个 <code>VertexColorUseAsAlbedo</code> 的共享材质 —— <strong>不许每段新建材质</strong>。</li><li>铺装纹理感用<strong>顶点色微扰</strong>近似（±2% 亮度，按段 id 做种子），这一轮<strong>不加贴图</strong>（贴图在 §4 一起做）。</li></ol>
+<h3 id="2-3-验收要点">2.3 验收要点</h3>
+<p>街景截图里应该看得出"路面 → 一条灰带 → 楼"这三段，而不是"路面直接接草地"。</p>
+<hr>
+<h2 id="3-b-段-街区内部填充-streetlayout">3 · B 段：街区内部填充（StreetLayout）</h2>
+<h3 id="3-1-现状">3.1 现状</h3>
+<p><code>AlongStreets()</code> 对每条段的<strong>两侧各排一排</strong>（退线 12 m、间距 8–20 m），所以街区内部是空的。</p>
+<h3 id="3-2-要加的-内排">3.2 要加的：内排</h3>
+<pre class="code" data-lang="csharp"><code>/// 在沿街第一排之后再往里排 1–2 排（模拟"院落后面的住宅"）。
+/// 返回的 LotSpot 与沿街的**同构**（Back=true 时 yaw 朝街，正面仍朝外）。
+public static List&lt;LotSpot&gt; InnerRows(RoadStore store, RoadGeomParams prm,
+                                      float firstRowDepthM,   // = 12 + 平均进深 ≈ 26
+                                      float rowGapM,          // 排间距 25
+                                      int maxRows);           // 2</code></pre>
+<p>规则（都写死）：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th><th>理由</th></tr></thead><tbody><tr><td>第一排之后</td><td><strong>再往里 1–2 排</strong></td><td>2 排就够打破"沿街一圈墙"的观感</td></tr><tr><td>排间距</td><td><strong>25 m</strong></td><td>楼进深 10–16 m + 院子 8–12 m</td></tr><tr><td>每排长度</td><td>段长 − 2×15 m（同沿街）</td><td>复用 <code>EndClearM</code></td></tr><tr><td>内排铺满率</td><td><strong>45–60%</strong>（比沿街稀）</td><td>内部是院子/停车/绿化，不是密排</td></tr><tr><td><strong>不许越过街区中线</strong></td><td>累计深度 ≤ <strong>街区半宽</strong>（能从路网算就算，算不出就取 <code>280 m</code> 保守值）</td><td>否则会跟对面街区的楼撞上</td></tr><tr><td>朝向</td><td>内排<strong>统一朝街</strong>（<code>yaw</code> 与第一排相同）</td><td>中国住宅是行列式，正南/正北，不朝内</td></tr><tr><td>高度</td><td>内排<strong>不摆</strong> <code>shop_street</code>（沿街商铺只在临街）</td><td>这是最容易被看穿的错</td></tr></tbody></table></div>
+<p>⚠ <code>shop_street</code> / <code>town_shop</code> 这类<strong>底商</strong>，只许出现在第一排。要在 <code>LotSpot</code> 上加一个标记 （如 <code>public bool StreetFront;</code>）让 <code>BuildingView</code> 能区分。</p>
+<h3 id="3-3-与-buildingview-的接法">3.3 与 BuildingView 的接法</h3>
+<ul><li><code>BuildAlongStreets()</code> 里在 <code>AlongStreets(...)</code> 之后<strong>追加</strong> <code>InnerRows(...)</code> 的结果</li><li>楼层高度：内排不要比第一排高太多（避免"后排更高"的怪相）</li></ul>
+<p>  ⇒ 内排高度系数 <strong>0.75–1.0</strong> 随机</p>
+<ul><li>Store 空（没路）时，仍然退回原来的随机撒点，<strong>这条不许动</strong></li></ul>
+<hr>
+<h2 id="4-c-段-地面材质-terrainview">4 · C 段：地面材质（TerrainView）</h2>
+<h3 id="4-1-现状">4.1 现状</h3>
+<pre class="code" data-lang="csharp"><code>var mat = new StandardMaterial3D { VertexColorUseAsAlbedo = true, ... };</code></pre>
+<p>一种材质、无贴图 ⇒ 整个地面就是 <code>SurfaceColor()</code> 的五个纯色。</p>
+<h3 id="4-2-做法-按地表类型分裂-surface-程序化贴图">4.2 做法：按地表类型分裂 surface + 程序化贴图</h3>
+<p><strong>不要写 shader</strong>（这一轮不上复杂度）。用 Godot 原生能力：</p>
+<ol><li>把地形 <code>ArrayMesh</code> 按 <code>Data.Surface[k]</code>（0 草地 / 1 泥土 / 2 砂石 / 4 沥青）<strong>分裂成 4 个 surface</strong>，</li></ol>
+<p>   每个 surface 一个 <code>StandardMaterial3D</code>。</p>
+<ol><li>每个材质的 albedo 用 <strong><code>NoiseTexture2D</code>（<code>FastNoiseLite</code>）程序化生成</strong>，参数：</li></ol>
+<div class="tw"><table><thead><tr><th>地表</th><th>噪声类型</th><th>频率</th><th>颜色映射</th></tr></thead><tbody><tr><td><strong>草地</strong></td><td><code>Perlin</code> + 一层 <code>Cellular</code>（打散色块）</td><td>0.08 / 0.35</td><td>深绿 <code>#3f5a30</code> ↔ 黄绿 <code>#6b7d3e</code>，<strong>不许用高饱和纯绿</strong></td></tr><tr><td><strong>泥土</strong></td><td><code>Perlin</code></td><td>0.12</td><td>褐 <code>#5a4632</code> ↔ <code>#7a6248</code></td></tr><tr><td><strong>砂石</strong></td><td><code>Perlin</code> 高频</td><td>0.5</td><td>灰 <code>#8a857c</code> ↔ <code>#a39d92</code></td></tr><tr><td><strong>沥青</strong></td><td><code>Perlin</code> + 细粒</td><td>0.9</td><td>深灰 <code>#2a2b2d</code> ↔ <code>#3a3b3d</code></td></tr></tbody></table></div>
+<ol><li><strong>平铺 UV</strong>：按<strong>世界坐标</strong>做 UV（<code>uv = worldXZ / 4.0</code>），这样地面纹理大小一致、不会随地形块拉伸。</li><li><strong>顶点色继续用</strong>，但改为 <code>vertex_color_use_as_albedo = false</code> + 用 <code>Color</code> 里存的轻微明暗</li></ol>
+<p>   作为 <code>ALBEDO <em> (0.9 + 0.2 </em> vertexColor.r)</code>（如果嫌麻烦，就保留顶点色乘算，只要颜色别太艳）。</p>
+<ol><li><code>roughness = 0.95</code>，<code>specular = 0.1</code>（草地/泥土不该反光）。</li></ol>
+<h3 id="4-3-硬约束">4.3 硬约束</h3>
+<div class="tw"><table><thead><tr><th>约束</th><th>为什么</th></tr></thead><tbody><tr><td><strong>贴图必须程序化生成</strong>（<code>NoiseTexture2D</code>），不许外链图片</td><td>R3：资产自建，不入外部素材</td></tr><tr><td>每张 ≤ <strong>512²</strong>，<code>seamless = true</code></td><td>平铺无缝 + 显存</td></tr><tr><td><strong>不许用高饱和绿</strong>（<code>(0.35,0.46,0.28)</code> 这种明亮绿一眼假）</td><td>真实草地是<strong>低饱和、带黄/褐斑</strong>的</td></tr><tr><td>水面（surface 3）<strong>不改</strong></td><td>已经有独立水层（<code>3c2c0d9</code>）</td></tr><tr><td>顶点数不许涨 &gt; <strong>10%</strong></td><td>分裂 surface 会复制顶点，注意用 <code>SurfaceTool</code> 的 <code>index</code> 复用</td></tr></tbody></table></div>
+<hr>
+<h2 id="5-不许做">5 · 不许做</h2>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>改 <code>scripts/sim/<strong></code>、<code>scripts/core/</strong></code>、<code>scripts/ui/<strong></code>、<code>config/sim/</strong></code></td><td>表现层只读</td></tr><tr><td>改 <code>BuildingView.UpdateLod()</code> 与 <code>AssetLibrary</code></td><td>已工作</td></tr><tr><td>把人行道宽/退线/排间距写进 <code>config/sim/</code></td><td>那是 parcel 的参数（B3），现在写死以后返工</td></tr><tr><td>给每个段/每个 tile 新建材质</td><td>draw call 爆炸（<code>10-presentation</code> §3.2）</td></tr><tr><td>引入外部贴图文件（png/jpg）</td><td>R3 资产自建 + <code>.gitignore</code> 也不收</td></tr><tr><td>内排摆商铺</td><td>商铺只在临街（这条最容易被看穿）</td></tr><tr><td>改 <code>bench/check_*.py</code></td><td>AI 不许改尺子</td></tr><tr><td>新增 <code>.gd</code></td><td>R37 棘轮</td></tr></tbody></table></div>
+<p>⚠ 只 <code>git add</code> 自己写的文件。<strong>这一轮结束时请把改动 commit 掉</strong>（上一轮 4 个新文件都还留在工作区未提交）。 ⚠ 状态词按 <strong>R44</strong>：<code>🧪 已实现 · 待验收</code>。</p>
+<hr>
+<h2 id="6-验收-s1-s9">6 · 验收（S1–S9）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td><strong>S1</strong></td><td><code>dotnet build</code></td><td>0 错</td></tr><tr><td><strong>S2</strong></td><td><strong>人行道存在</strong></td><td>街景截图能看到"路面 → 灰带 → 楼"三段；人行道<strong>外侧落地不悬空</strong> → <code>bench/shots/street_after_street.png</code></td></tr><tr><td><strong>S3</strong></td><td>人行道按等级变宽</td><td>实测应为 arterial 3.5 / collector 2.5 / local 1.5；村道<strong>没有</strong>（<code>village = 0</code>）—— 打印每档实测宽度核对</td></tr><tr><td><strong>S4</strong></td><td>路口处断开</td><td>路口范围里没有人行道横穿</td></tr><tr><td><strong>S5</strong></td><td><strong>街区内部有楼</strong></td><td>鸟瞰截图里，街区里不再是空白 —&amp;gt; <code>bench/shots/street_after_aerial.png</code></td></tr><tr><td><strong>S6</strong></td><td>商铺只在临街</td><td>内排里出现 <code>shop_street</code> 即 FAIL（可用日志统计：内排 archetype 分布里不许有底商）</td></tr><tr><td><strong>S7</strong></td><td><strong>地面不再纯色</strong></td><td>近地截图里草地有<strong>低饱和斑驳</strong>（能看出深浅变化），不是一整片亮绿 → <code>bench/shots/street_after_ground.png</code></td></tr><tr><td><strong>S8</strong></td><td>顶点/面数没爆</td><td>50 km 图 <code>--gen-roads</code> 后，日志里的 draw call 与顶点数不比 before 涨超过 <strong>30%</strong>（人行道 + 分裂 surface 是主要增量）</td></tr><tr><td><strong>S9</strong></td><td>契约/断言不退化</td><td>ContractCheck 九条 + 自检 9/9；coretest <strong>50 组 0 失败</strong></td></tr></tbody></table></div>
+<p>⚠ <strong>S5 与 S7 是这一轮真正的目的</strong>，其余是护栏。 ⚠ 如果 S7（地面贴图）做不完，<strong>可以先交 S1–S6</strong>，但汇报里必须明确说 S7 没做。</p>
+<hr>
+<h2 id="7-汇报格式">7 · 汇报格式</h2>
+<pre class="code"><code>做了什么：
+  - A 人行道：ClassSidewalkM 的取值来源 / 加在哪个函数 / 裁剪距离 / 路口断开的判定方式
+  - B 内排：排数 / 间距 / 铺满率 / 深度上限怎么算的 / 内排 archetype 分布（证明无底商）
+  - C 地面：分裂了几个 surface / 每张噪声贴图参数与尺寸 / 顶点增长百分比
+
+产物：文件列表 + 3 张 after 截图 + 3 张 before 截图
+
+验收：S1…S9 逐条给数字或结论
+
+需要确认：
+  - 人行道 3.5/2.5/1.5（config 现值）看着是否合适
+  - 内排 25 m 间距、45–60% 铺满率是否太稀/太密
+  - 草地颜色是否还有"塑料绿"感</code></pre>
+<p>===== 开始 =====</p>
+<h1 id="任务-城脉-让街区像街区-人行道-街区内部-地面材质">任务：《城脉》让街区像街区（人行道 + 街区内部 + 地面材质）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　引擎：Godot 4.7.1 mono / .NET 8</p>
+<h2 id="0-现状">0 现状</h2>
+<p><code>world-road-01</code> 已经交付：600 m 方格路网 + 中心虚线 + 沿街成排的楼（见 <code>bench/shots/world_streets.png</code>）。 但同一张图里三个问题：</p>
+<ol><li><strong>楼只沿街贴一圈，街区内部大片空白</strong>（<code>StreetLayout.AlongStreets()</code> 只排第一排）</li><li><strong>没有人行道</strong>（<code>RoadMeshBuilder</code> 只有 路面 + 路缘立面 + 标线）</li><li><strong>地面是纯色亮绿</strong>（<code>TerrainView</code> 用 <code>VertexColorUseAsAlbedo</code> 的单材质，零贴图）</li></ol>
+<p>真实中国街区（改造前，R51）：路面 → <strong>路缘 15 cm</strong> → <strong>人行道 2.5–3 m 铺装</strong> → 沿街楼 → 楼后院子/停车/绿化 + <strong>内排住宅</strong>。现在只有前两段里的"路面 + 路缘立面"。</p>
+<h2 id="1-前置">1 前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
+godot --path . -- --gen-roads     # 存 before 截图：aerial / street / ground 三张</code></pre>
+<p>⚠ 先存 <code>bench/shots/street_before_{aerial,street,ground}.png</code>。</p>
+<h2 id="2-a-段-人行道-scripts-view-roadmeshbuilder-cs">2 A 段：人行道（scripts/view/RoadMeshBuilder.cs）</h2>
+<p>剖面：<code>草坡 | 人行道(铺装) | 路缘石 | 车行道 | 路缘石 | 人行道 | 草坡</code></p>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>宽度</td><td>⭐ <strong><code>prm.ClassSidewalkM[cls]</code></strong>，实测 <code>{0, 3.5, 2.5, 1.5, 0}</code>（highway / arterial / collector / local / village）—— <strong>不许写死数字</strong></td></tr><tr><td>顶面高</td><td>= <code>prm.ClassCurbM[cls]</code>，实测 <code>{0.20, 0.15, 0.15, 0.15, 0}</code></td></tr><tr><td>铺装色</td><td><code>Color(0.62, 0.60, 0.56)</code>（浅灰水泥砖），写进<strong>顶点色</strong></td></tr><tr><td>靠草地侧</td><td>再落 <strong>0.30 m</strong> 到地面，不许悬空</td></tr><tr><td>村道 village</td><td><strong>不做人行道</strong>（<code>sidewalk_m = 0</code>、<code>curb_m = null</code>，R41）</td></tr></tbody></table></div>
+<p>要求：</p>
+<ul><li>加在 <code>AddCurb(...)</code> 之后，函数 <code>AddSidewalk(...)</code></li><li><strong>900 m 外不建</strong>（复用 <code>LodMarkingEnd</code>）；人行道是双倍顶点，不裁 50 km 图会爆 RD17</li><li><strong>路口范围内不铺</strong>（用 <code>JunctionGeometry.Polygon</code> 包围盒 + 1 m 判定），否则会横穿路口</li><li>颜色进顶点色，材质仍共用那个 <code>VertexColorUseAsAlbedo</code> 的材质，<strong>不许每段新建</strong></li><li>铺装纹理感这一轮用<strong>顶点色微扰</strong>（±2%，按段 id 做种子）近似，不加贴图</li></ul>
+<h2 id="3-b-段-街区内部填充-scripts-view-streetlayout-cs">3 B 段：街区内部填充（scripts/view/StreetLayout.cs）</h2>
+<p>现状只排沿街一排。新增：</p>
+<pre class="code" data-lang="csharp"><code>public static List&lt;LotSpot&gt; InnerRows(RoadStore store, RoadGeomParams prm,
+                                      float firstRowDepthM, float rowGapM, int maxRows);</code></pre>
+<div class="tw"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>排数</td><td>第一排之后再 <strong>1–2 排</strong></td></tr><tr><td>排间距</td><td><strong>25 m</strong></td></tr><tr><td>每排长度</td><td>段长 − 2×15 m（复用 <code>EndClearM</code>）</td></tr><tr><td>铺满率</td><td><strong>45–60%</strong>（比沿街稀：内部是院子/停车/绿化）</td></tr><tr><td><strong>深度上限</strong></td><td>累计 ≤ 街区半宽（算不出就用 <strong>280 m</strong> 保守值）——否则跟对面街区的楼撞上</td></tr><tr><td>朝向</td><td>内排与第一排 <code>yaw</code> 相同（行列式，不朝内）</td></tr><tr><td><strong>高度</strong></td><td>内排高度系数 0.75–1.0 随机</td></tr></tbody></table></div>
+<p>⚠ <code>LotSpot</code> 加 <code>public bool StreetFront;</code>。<strong><code>shop_street</code> / <code>town_shop</code> 只许第一排</strong> —— 内排出现底商直接判不合格（这是最容易被看穿的一条）。</p>
+<p><code>BuildingView.BuildAlongStreets()</code> 里在 <code>AlongStreets(...)</code> 之后追加 <code>InnerRows(...)</code>。 Store 空时仍退回原来的随机撒点，<strong>不许动那段</strong>。</p>
+<h2 id="4-c-段-地面材质-scripts-view-terrainview-cs">4 C 段：地面材质（scripts/view/TerrainView.cs）</h2>
+<p><strong>不要写 shader。</strong> 做法：</p>
+<ol><li>地形 <code>ArrayMesh</code> 按 <code>Data.Surface[k]</code>（0 草地 / 1 泥土 / 2 砂石 / 4 沥青）<strong>分裂成 4 个 surface</strong>，各一个 <code>StandardMaterial3D</code></li><li>albedo 用 <strong><code>NoiseTexture2D</code>（<code>FastNoiseLite</code>）程序化生成</strong>（<code>seamless = true</code>，≤512²）：</li></ol>
+<div class="tw"><table><thead><tr><th>地表</th><th>噪声</th><th>颜色映射</th></tr></thead><tbody><tr><td>草地</td><td>Perlin 0.08 + Cellular 0.35</td><td><code>#3f5a30</code> ↔ <code>#6b7d3e</code>（<strong>低饱和，带黄/褐斑</strong>）</td></tr><tr><td>泥土</td><td>Perlin 0.12</td><td><code>#5a4632</code> ↔ <code>#7a6248</code></td></tr><tr><td>砂石</td><td>Perlin 0.5</td><td><code>#8a857c</code> ↔ <code>#a39d92</code></td></tr><tr><td>沥青</td><td>Perlin 0.9</td><td><code>#2a2b2d</code> ↔ <code>#3a3b3d</code></td></tr></tbody></table></div>
+<ol><li><strong>UV 按世界坐标</strong>：<code>uv = worldXZ / 4.0</code>（纹理大小一致，不随地形块拉伸）</li><li><code>roughness = 0.95</code>，<code>specular = 0.1</code></li><li>顶点色可以继续乘（做轻微明暗），但<strong>颜色别太艳</strong></li></ol>
+<p>硬约束：</p>
+<ul><li>贴图<strong>必须程序化</strong>（<code>NoiseTexture2D</code>），不许外链 png/jpg（R3）</li><li>每张 ≤ 512²、无缝</li><li><strong>不许高饱和绿</strong> —— <code>(0.35,0.46,0.28)</code> 这种亮绿一眼假</li><li>水面（surface 3）不动（已有独立水层）</li><li>顶点数涨幅 <strong>≤10%</strong>（分裂 surface 会复制顶点，注意 index 复用）</li></ul>
+<h2 id="5-不许做-1">5 不许做</h2>
+<ul><li>改 <code>scripts/sim/<strong></code>、<code>scripts/core/</strong></code>、<code>scripts/ui/<strong></code>、<code>config/sim/</strong></code></li><li>改 <code>BuildingView.UpdateLod()</code> 与 <code>AssetLibrary</code></li><li>把人行道宽/退线/排间距写进 <code>config/sim/</code>（那是 parcel 的参数，B3 用）</li><li>每段/每 tile 新建材质；引入外部贴图；内排摆商铺；改 <code>bench/check_*</code>；新增 <code>.gd</code></li></ul>
+<p>⚠ 只 <code>git add</code> 自己写的文件。<strong>这轮结束时请把改动 commit 掉</strong>（上轮 4 个新文件还留在工作区未提交）。 ⚠ 状态词按 R44：<code>🧪 已实现 · 待验收</code>。</p>
+<h2 id="6-验收-s1-s9-1">6 验收 S1–S9</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td>S1</td><td>build</td><td>0 错</td></tr><tr><td>S2</td><td><strong>人行道存在</strong></td><td>街景截图能看到"路面→灰带→楼"；外侧落地不悬空 → <code>street_after_street.png</code></td></tr><tr><td>S3</td><td>按等级变宽</td><td>arterial 3.5 / collector 2.5 / local 1.5；村道<strong>无</strong>（打印实测宽度核对）</td></tr><tr><td>S4</td><td>路口断开</td><td>路口范围无人行道横穿</td></tr><tr><td>S5</td><td><strong>街区内部有楼</strong></td><td>鸟瞰截图街区不再空白 → <code>street_after_aerial.png</code></td></tr><tr><td>S6</td><td>商铺只在临街</td><td>内排 archetype 分布里不许有底商（日志统计）</td></tr><tr><td>S7</td><td><strong>地面不再纯色</strong></td><td>近地截图草地有低饱和斑驳 → <code>street_after_ground.png</code></td></tr><tr><td>S8</td><td>面数没爆</td><td>50 km 图 draw call / 顶点数涨幅 ≤30%</td></tr><tr><td>S9</td><td>契约/断言</td><td>九条 + 自检 9/9；coretest <strong>50 组 0 失败</strong></td></tr></tbody></table></div>
+<p>⚠ S5 与 S7 是这一轮的目的。S7 做不完可以先交 S1–S6，但汇报必须明说 S7 没做。</p>
+<h2 id="7-汇报格式-1">7 汇报格式</h2>
+<pre class="code"><code>做了什么：
+  A 人行道：宽度来源 / 加在哪个函数 / 裁剪距离 / 路口断开判定
+  B 内排：排数·间距·铺满率·深度上限算法 / 内排 archetype 分布（证明无底商）
+  C 地面：分裂几个 surface / 噪声参数与尺寸 / 顶点增长百分比
+产物：文件列表 + 3 张 after + 3 张 before 截图
+验收：S1…S9 逐条
+需要确认：人行道宽度、内排密度、草地颜色是否还"塑料"</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-06（深夜）</strong>：新建。起因：<code>world-road-01</code> 交付后（<code>bench/shots/world_streets.png</code>）</li></ul>
+<p>  出现三个新问题 —— 沿街只贴一圈楼、街区内部空白、地面纯色亮绿。   ⇒ 本轮三件：<strong>人行道</strong>（<code>RoadMeshBuilder</code>）· <strong>街区内部内排</strong>（<code>StreetLayout</code>）· <strong>地面程序化贴图</strong>（<code>TerrainView</code>）。   同时登记 <strong>G33</strong>（地表无贴图）。</p><div class="pager"><a href="prompts-modeling-veg-01.html">← 任务：先做两棵树（国槐 + 香樟）</a><a href="prompts-modeling-tree-fix-01.html">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-上一轮做对了什么-这一轮补什么">0 · 上一轮做对了什么，这一轮补什么</a><a class="l2" href="#1-开工前置">1 · 开工前置</a><a class="l2" href="#2-a-段-人行道-roadmeshbuilder">2 · A 段：人行道（RoadMeshBuilder）</a><a class="l3" href="#2-1-剖面-照-02-road-md-3-6-3">2.1 剖面（照 02-road.md §3.6.3）</a><a class="l3" href="#2-2-实现要求">2.2 实现要求</a><a class="l3" href="#2-3-验收要点">2.3 验收要点</a><a class="l2" href="#3-b-段-街区内部填充-streetlayout">3 · B 段：街区内部填充（StreetLayout）</a><a class="l3" href="#3-1-现状">3.1 现状</a><a class="l3" href="#3-2-要加的-内排">3.2 要加的：内排</a><a class="l3" href="#3-3-与-buildingview-的接法">3.3 与 BuildingView 的接法</a><a class="l2" href="#4-c-段-地面材质-terrainview">4 · C 段：地面材质（TerrainView）</a><a class="l3" href="#4-1-现状">4.1 现状</a><a class="l3" href="#4-2-做法-按地表类型分裂-surface-程序化贴图">4.2 做法：按地表类型分裂 surface + 程序化贴图</a><a class="l3" href="#4-3-硬约束">4.3 硬约束</a><a class="l2" href="#5-不许做">5 · 不许做</a><a class="l2" href="#6-验收-s1-s9">6 · 验收（S1–S9）</a><a class="l2" href="#7-汇报格式">7 · 汇报格式</a><a class="l2" href="#0-现状">0 现状</a><a class="l2" href="#1-前置">1 前置</a><a class="l2" href="#2-a-段-人行道-scripts-view-roadmeshbuilder-cs">2 A 段：人行道（scripts/view/RoadMeshBuilder.cs）</a><a class="l2" href="#3-b-段-街区内部填充-scripts-view-streetlayout-cs">3 B 段：街区内部填充（scripts/view/StreetLayout.cs）</a><a class="l2" href="#4-c-段-地面材质-scripts-view-terrainview-cs">4 C 段：地面材质（scripts/view/TerrainView.cs）</a><a class="l2" href="#5-不许做-1">5 不许做</a><a class="l2" href="#6-验收-s1-s9-1">6 验收 S1–S9</a><a class="l2" href="#7-汇报格式-1">7 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

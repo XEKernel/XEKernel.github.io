@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务：玻璃要反光（天空反射 + 材质覆盖） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a>
+<a href="prompts-street-detail-01.html" title="任务：让街区像街区（人行道 + 街区内部 + 地面材质）">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a>
+<a href="prompts-modeling-tree-fix-01.html" title="任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a>
+<a href="prompts-glass-light-01.html" class="on" title="任务：玻璃要反光（天空反射 + 材质覆盖）">任务：玻璃要反光（天空反射 + 材质覆盖）</a>
+<a href="prompts-modeling-rebuild-01.html" title="任务：全部建筑重做（15 栋，从零建，不返修）">任务：全部建筑重做（15 栋，从零建，不返修）</a>
+<a href="prompts-road-build-01.html" title="任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）">任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="任务-玻璃要反光-天空反射-材质覆盖">任务：玻璃要反光（天空反射 + 材质覆盖）</h1>
+<blockquote><strong>这份是给「开发 AI」的派工单</strong>（C 线）。<br><strong>用法</strong>：<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘给工具，其余部分是给人看的。<br><strong>依据</strong>：<code>decisions.md</code> <strong>R56</strong>（玻璃不透明 + 强镜面 + 天空反射）· <code>10-presentation.md</code> §四 · <strong>R45</strong>（过渡期六槽）。<br><strong>关联缺口</strong>：<code>gaps.md</code> <strong>G34</strong>（GLB 的 <code>normalTexture.scale = 0</code> 导出 bug）。</blockquote>
+<hr>
+<h2 id="0-根因不是我猜的-是查出来的">0 · 根因不是我猜的，是查出来的</h2>
+<p>开发者 2026-12-06 23:49：「建筑模型导入场景中我发现玻璃不够真实，没有反光」</p>
+<p>我把 <code>vlg_court_v01_lod0.glb</code> 的 <code>glass</code> 材质拆开看了：</p>
+<pre class="code" data-lang="json"><code>{
+  "name": "glass",
+  "doubleSided": true,
+  "normalTexture": { "index": 9, "scale": 0 },        ← ⚠ 法线强度 0 = 完全没用
+  "occlusionTexture": { "index": 10 },
+  "pbrMetallicRoughness": {
+    "baseColorTexture": { "index": 11 },
+    "metallicRoughnessTexture": { "index": 10 }       ← ORM（实测 rough 通道 0.05–0.12，已经很光）
+  },
+  "extensionsUsed": null                              ← 没有 transmission
+}</code></pre>
+<p><strong>材质侧的粗糙度其实是对的</strong>（0.05–0.12）。真正缺的是<strong>环境</strong>：</p>
+<pre class="code" data-lang="csharp"><code>// scripts/view/TerrainView.cs:668 附近，EnsureLightAndSky()
+BackgroundMode = Godot.Environment.BGMode.Color,      // ← 纯色背景，没有天空
+AmbientLightSource = Godot.Environment.AmbientSource.Color,
+ShadowEnabled = false                                 // ← 阴影也关着</code></pre>
+<p><strong><code>BGMode.Color</code> = 没有天空可反射。</strong> 镜面反射只能反射"环境"，环境是一片纯灰蓝 ⇒ 玻璃就是一块<strong>平涂的浅蓝灰板</strong>，金属也一样（所以镀锌件看起来像塑料）。</p>
+<p>⇒ <strong>不解决"环境里有没有东西可反射"，改多少材质参数都没用。</strong> 这是本单的第一条。</p>
+<hr>
+<h2 id="1-开工前置">1 · 开工前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
+
+# before 截图：找一栋玻璃多的楼（shop_street / city_slab），近景拍玻璃面
+godot --path . -- --gen-roads</code></pre>
+<p>⚠ 存 <code>bench/shots/glass_before_near.png</code>（能看到玻璃立面的机位）。</p>
+<hr>
+<h2 id="2-a-段-给场景一个天空-这是根因">2 · A 段：给场景一个天空（<strong>这是根因</strong>）</h2>
+<p>改 <code>scripts/view/TerrainView.cs</code> 的 <code>EnsureLightAndSky()</code>（第 642 行起）。</p>
+<pre class="code" data-lang="csharp"><code>var sky = new ProceduralSkyMaterial
+{
+    SkyTopColor        = new Color(0.24f, 0.42f, 0.68f),   // 天顶偏深蓝
+    SkyHorizonColor    = new Color(0.72f, 0.79f, 0.86f),   // 地平偏白（有霾感）
+    SkyCurve           = 0.12f,
+    SkyEnergyMultiplier= 1.0f,
+    GroundBottomColor  = new Color(0.30f, 0.31f, 0.30f),   // 地面不要纯黑
+    GroundHorizonColor = new Color(0.62f, 0.66f, 0.68f),
+    SunAngleMax        = 30f,
+    SunCurve           = 0.15f,
+};
+
+var env = new Godot.Environment
+{
+    BackgroundMode         = Godot.Environment.BGMode.Sky,
+    Sky                    = new Sky { SkyMaterial = sky },
+    AmbientLightSource     = Godot.Environment.AmbientSource.Sky,      // ⭐ 环境光来自天空
+    AmbientLightEnergy     = 0.75f,
+    ReflectedLightSource   = Godot.Environment.ReflectedSource.Sky,    // ⭐ 反射来自天空
+    TonemapMode            = Godot.Environment.ToneMapper.Filmic,
+    TonemapWhite           = 6.0f,
+};</code></pre>
+<p><strong>四条都要</strong>：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>不做会怎样</th></tr></thead><tbody><tr><td>1</td><td><code>BGMode.Sky</code></td><td>没有天空盒子，反射还是纯色</td></tr><tr><td>2</td><td><code>AmbientLightSource.Sky</code></td><td>环境光是死色，背光面发灰</td></tr><tr><td>3</td><td><strong><code>ReflectedLightSource.Sky</code></strong></td><td>⭐ <strong>镜面反射不生效</strong> —— 这条最容易被漏</td></tr><tr><td>4</td><td><code>TonemapMode.Filmic</code></td><td>高光会直接烧白，反射看起来像白斑</td></tr></tbody></table></div>
+<p>⚠ <strong>太阳方向必须与现有 <code>DirectionalLight3D</code> 一致</strong>（<code>RotationDegrees = (-55, -40, 0)</code>）。 不一致的话天空里的太阳和实际光照方向对不上，阴影会"从反方向来"。 <code>ProceduralSkyMaterial</code> 的太阳位置由<strong>环境里那个 <code>DirectionalLight3D</code> 节点</strong>决定（Godot 自动取场景里第一个平行光）。 ⇒ 确认那盏灯是 <code>ensure</code> 出来的 <code>Sun</code> 节点，别再多加一盏。</p>
+<p>⚠ 不要开 <code>SDFGI</code> / <code>SSIL</code> / <code>SSAO</code> —— 先说清楚：它们能让画面更好，但很贵。 本轮只要"有东西可反射"，不做全局光追。</p>
+<hr>
+<h2 id="3-b-段-把阴影打开">3 · B 段：把阴影打开</h2>
+<p>现在 <code>ShadowEnabled = false</code>（代码里写着"原型只看地形；阴影是 B5 的事"）。</p>
+<p><strong>R56 已裁定：阴影现在就要开。</strong> 没有阴影，玻璃反射再准也没有立体感，楼会显得"浮在地上"。</p>
+<pre class="code" data-lang="csharp"><code>var sun = new DirectionalLight3D
+{
+    ...,
+    ShadowEnabled = true,
+    DirectionalShadowMaxDistance = 2000f,      // 视距内即可，别铺满 50 km
+    DirectionalShadowMode = DirectionalLight3D.ShadowMode.Orthogonal,
+    ShadowBias = 0.03f,
+    ShadowNormalBias = 1.5f,                   // ⚠ 防 peter-panning，太小会"影子脱脚"
+};</code></pre>
+<p>⚠ 阴影是<strong>性能敏感项</strong>。50 km 图 + 几千栋楼必须设 <code>DirectionalShadowMaxDistance</code>， 不许用默认的无穷远。开完要看帧率（见 S6）。</p>
+<hr>
+<h2 id="4-c-段-玻璃与金属的材质覆盖-assetlibrary">4 · C 段：玻璃与金属的材质覆盖（AssetLibrary）</h2>
+<h3 id="4-1-为什么要覆盖">4.1 为什么要覆盖</h3>
+<p>GLB 里的 <code>glass</code> 材质是<strong>导入资源</strong>，各栋都有一份。逐栋改模型不现实（10 栋已交付 + 后面还有 200 类）。 ⇒ 在 <code>AssetLibrary</code> 加载时<strong>按 surface 的材质名统一替换</strong>，一处改动全生效（R56 第 3 条）。</p>
+<h3 id="4-2-改哪">4.2 改哪</h3>
+<p><code>scripts/view/AssetLibrary.cs</code> 里取到 <code>Mesh</code> 之后（约第 390 行 <code>mesh.SurfaceGetMaterial(s)</code> 那段附近）， 加一个 <code>ApplySlotMaterials(Mesh mesh)</code>：</p>
+<pre class="code" data-lang="csharp"><code>// 按材质名（GLB 的 material.name，实测就是 body/roof/base/glass/metal/sign）
+// 命中 glass / metal 就换成预制的共享材质；其余保持 GLB 原样。</code></pre>
+<h3 id="4-3-参数">4.3 参数</h3>
+<div class="tw"><table><thead><tr><th>槽</th><th>改动</th><th>值</th></tr></thead><tbody><tr><td><strong><code>glass</code></strong></td><td><code>Metallic</code></td><td><strong>0.55–0.70</strong>（有金属度才有强镜面；纯绝缘体反射太弱）</td></tr><tr><td></td><td><code>Roughness</code></td><td><strong>0.04–0.08</strong>（<strong>盖掉</strong> ORM 贴图的 rough，避免被贴图拉高）</td></tr><tr><td></td><td><code>Specular</code></td><td>0.60</td></tr><tr><td></td><td><code>AlbedoColor</code></td><td>保留原贴图，只乘 <code>Color(0.88f, 0.93f, 0.97f)</code>（略偏冷）</td></tr><tr><td></td><td>⚠ 透明</td><td><strong>不开</strong>（<code>Transparency</code> 保持 <code>Disabled</code>）—— R56：真透明要排序，几万栋会闪</td></tr><tr><td><strong><code>metal</code></strong></td><td><code>Metallic</code></td><td><strong>0.88</strong></td></tr><tr><td></td><td><code>Roughness</code></td><td><strong>0.30</strong></td></tr><tr><td></td><td><code>Specular</code></td><td>0.55</td></tr></tbody></table></div>
+<p>⚠ <strong><code>Metallic</code> 是乘 ORM 贴图的 B 通道</strong>。如果玻璃的 ORM 里 B=0，<code>Metallic = 0.62</code> 乘出来还是 0。 ⇒ 对 <code>glass</code> <strong>必须显式 <code>MetallicTexture = null</code></strong>（或把 <code>Metallic</code> 设为 1 并用贴图）， 让它真的亮起来。<strong>改完要打印实测的最终 metallic，不要只看代码。</strong></p>
+<h3 id="4-4-一条纪律">4.4 一条纪律</h3>
+<p>材质<strong>每个 GLB 复制一次，缓存在 <code>AssetLibrary</code> 里</strong>。 ❌ 不许在渲染循环里 <code>new StandardMaterial3D()</code>，也不许逐实例复制（<code>10-presentation</code> §3.2）。</p>
+<hr>
+<h2 id="5-不许做">5 · 不许做</h2>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>改 <code>assets/models/**</code>（重导 GLB 加 <code>alphaMode</code>）</td><td>10 栋已交付；引擎侧覆盖成本低得多（R56 第 3 条）</td></tr><tr><td>把玻璃改成真透明（<code>Transparency</code>）</td><td>排序问题，几万栋必闪（R56 第 1 条）</td></tr><tr><td>开 SDFGI / SSIL / SSAO</td><td>本轮只解决"有东西可反射"，不做全局光追</td></tr><tr><td>改 <code>scripts/sim/<strong></code>、<code>scripts/core/</strong></code>、<code>scripts/ui/<strong></code>、<code>config/sim/</strong></code></td><td>表现层只读</td></tr><tr><td>改 <code>bench/check_*.py</code>；新增 <code>.gd</code></td><td>R37 / 尺子</td></tr></tbody></table></div>
+<p>⚠ 只 <code>git add</code> 自己写的文件。<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 <strong>R44</strong>：<code>🧪 已实现 · 待验收</code>。</p>
+<hr>
+<h2 id="6-验收-g1-g8">6 · 验收（G1–G8）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td><strong>G1</strong></td><td><code>dotnet build</code></td><td>0 错</td></tr><tr><td><strong>G2</strong></td><td><strong>天空存在</strong></td><td>截图里地平线以上是<strong>渐变天空</strong>（天顶深、地平浅），不是一块纯色 → <code>bench/shots/glass_after_near.png</code></td></tr><tr><td><strong>G3</strong></td><td>⭐ <strong>玻璃有反射</strong></td><td>玻璃立面能看出<strong>天空的明暗变化</strong>（上暗下亮或随角度变），<strong>同一面玻璃在不同机位高光位置会移动</strong>。拍<strong>两张不同角度</strong>证明</td></tr><tr><td><strong>G4</strong></td><td>金属不再是塑料</td><td>镀锌/铝材质（<code>metal</code> 槽）能看出有方向性的高光，不是均匀灰</td></tr><tr><td><strong>G5</strong></td><td>阴影</td><td>楼在地面有影子；影子方向与天空太阳一致（不许"反方向"）</td></tr><tr><td><strong>G6</strong></td><td>性能没崩</td><td>50 km 图 <code>--gen-roads</code> 下 FPS 不低于 before 的 <strong>70%</strong>；<code>DirectionalShadowMaxDistance</code> 有设置（不是默认无穷）</td></tr><tr><td><strong>G7</strong></td><td>材质不重复创建</td><td>日志或代码里确认：材质按 GLB 缓存，无逐实例 <code>new</code></td></tr><tr><td><strong>G8</strong></td><td>契约/断言</td><td>ContractCheck 九条 + 自检 9/9；coretest 50 组 0 失败</td></tr></tbody></table></div>
+<p>⚠ <strong>G3 是本单唯一目的</strong>。如果 G3 不过，其他全绿也不算交付。 ⚠ 拍 G3 的两张图时，<strong>同一个玻璃面、两个不同方位</strong>（如正对 / 侧 45°），高光位置必须不同。</p>
+<hr>
+<h2 id="7-汇报格式">7 · 汇报格式</h2>
+<pre class="code"><code>做了什么：
+  - 天空：BGMode / AmbientSource / ReflectedSource 分别设成什么；太阳方向是否与 Sun 节点一致
+  - 阴影：ShadowEnabled / MaxDistance / Bias 的值
+  - 材质：glass 的最终 metallic 与 roughness 实测值（打印出来的）；metal 的；
+          是否断了 MetallicTexture；材质缓存策略
+
+产物：文件列表 + before/after 各 2 张（含同面玻璃的两个角度）
+
+验收：G1…G8 逐条给数字或结论（G6 给 FPS 对比）
+
+需要确认：
+  - 天空颜色是否太蓝/太灰（中国城市有霾，地平偏白是对的）
+  - 玻璃 metallic 0.62 是否过强（可能像镜子）
+  - 阴影偏移有没有 peter-panning（影子脱脚）</code></pre>
+<p>===== 开始 =====</p>
+<h1 id="任务-城脉-玻璃要反光-天空反射-材质覆盖">任务：《城脉》玻璃要反光（天空反射 + 材质覆盖）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　引擎：Godot 4.7.1 mono / .NET 8</p>
+<h2 id="0-根因-查出来的-不是猜的">0 根因（查出来的，不是猜的）</h2>
+<p>开发者：「建筑模型导入场景中我发现玻璃不够真实，没有反光」</p>
+<p>拆 <code>vlg_court_v01_lod0.glb</code> 的 glass 材质：<code>normalTexture.scale = 0</code>（法线无效）、 <code>metallicRoughnessTexture</code> 实测 rough 通道 <strong>0.05–0.12</strong>（材质侧其实已经够光）、无 transmission。</p>
+<p>真正缺的是环境：</p>
+<pre class="code" data-lang="csharp"><code>// TerrainView.EnsureLightAndSky() 第 668 行附近
+BackgroundMode = Environment.BGMode.Color,        // ← 纯色，没有天空
+AmbientLightSource = Environment.AmbientSource.Color,
+ShadowEnabled = false</code></pre>
+<p><strong><code>BGMode.Color</code> ⇒ 没有天空可反射。</strong> 镜面只能反射环境，环境是纯灰蓝 ⇒ 玻璃就是一块平涂板，金属像塑料。 ⇒ 不解决"环境里有没有东西可反射"，改材质参数都没用。</p>
+<h2 id="1-前置">1 前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
+godot --path . -- --gen-roads     # 存 glass_before_near.png</code></pre>
+<h2 id="2-a-段-给场景一个天空-根因">2 A 段：给场景一个天空（根因）</h2>
+<p>改 <code>scripts/view/TerrainView.cs:642</code> 的 <code>EnsureLightAndSky()</code>：</p>
+<pre class="code" data-lang="csharp"><code>var sky = new ProceduralSkyMaterial
+{
+    SkyTopColor         = new Color(0.24f, 0.42f, 0.68f),
+    SkyHorizonColor     = new Color(0.72f, 0.79f, 0.86f),
+    SkyCurve            = 0.12f,
+    SkyEnergyMultiplier = 1.0f,
+    GroundBottomColor   = new Color(0.30f, 0.31f, 0.30f),
+    GroundHorizonColor  = new Color(0.62f, 0.66f, 0.68f),
+    SunAngleMax         = 30f,
+    SunCurve            = 0.15f,
+};
+var env = new Godot.Environment
+{
+    BackgroundMode       = Godot.Environment.BGMode.Sky,
+    Sky                  = new Sky { SkyMaterial = sky },
+    AmbientLightSource   = Godot.Environment.AmbientSource.Sky,
+    AmbientLightEnergy   = 0.75f,
+    ReflectedLightSource = Godot.Environment.ReflectedSource.Sky,   // ⭐ 最容易被漏
+    TonemapMode          = Godot.Environment.ToneMapper.Filmic,
+    TonemapWhite         = 6.0f,
+};</code></pre>
+<p>四条都要：<code>BGMode.Sky</code> / <code>AmbientLightSource.Sky</code> / <strong><code>ReflectedLightSource.Sky</code></strong> / <code>TonemapMode.Filmic</code>。</p>
+<p>⚠ 太阳方向必须与现有 <code>Sun</code>（<code>RotationDegrees = (-55,-40,0)</code>）一致；<code>ProceduralSkyMaterial</code> 取场景里第一个 <code>DirectionalLight3D</code> 定太阳位置，<strong>别多加一盏灯</strong>。 ⚠ <strong>不要</strong>开 SDFGI / SSIL / SSAO（很贵，本轮不做全局光追）。</p>
+<h2 id="3-b-段-打开阴影">3 B 段：打开阴影</h2>
+<p><code>ShadowEnabled = false</code> 改成 <code>true</code>，并设：</p>
+<pre class="code" data-lang="csharp"><code>DirectionalShadowMaxDistance = 2000f,      // ⚠ 不许无穷远
+DirectionalShadowMode = DirectionalLight3D.ShadowMode.Orthogonal,
+ShadowBias = 0.03f,
+ShadowNormalBias = 1.5f,                   // 防影子脱脚</code></pre>
+<h2 id="4-c-段-assetlibrary-按槽名覆盖材质">4 C 段：AssetLibrary 按槽名覆盖材质</h2>
+<p>在取到 <code>Mesh</code> 之后（约 <code>AssetLibrary.cs:390</code>）加 <code>ApplySlotMaterials(Mesh mesh)</code>： 按 surface 的材质名（实测就是 <code>body/roof/base/glass/metal/sign</code>）命中 <code>glass</code>/<code>metal</code> 就换预制共享材质。</p>
+<div class="tw"><table><thead><tr><th>槽</th><th>参数</th></tr></thead><tbody><tr><td><code>glass</code></td><td><code>Metallic 0.55–0.70</code> · <code>Roughness 0.04–0.08</code>（<strong>盖掉</strong> ORM 的 rough）· <code>Specular 0.60</code> · albedo 乘 <code>(0.88,0.93,0.97)</code> · <strong>透明保持 Disabled</strong></td></tr><tr><td><code>metal</code></td><td><code>Metallic 0.88</code> · <code>Roughness 0.30</code> · <code>Specular 0.55</code></td></tr></tbody></table></div>
+<p>⚠ <code>Metallic</code> 是<strong>乘</strong> ORM 的 B 通道。玻璃 ORM 的 B 很可能是 0 ⇒ 必须显式 <code>MetallicTexture = null</code>， 否则乘出来还是 0。<strong>改完打印实测的最终 metallic</strong>，不要只看代码。 ⚠ 材质<strong>每个 GLB 复制一次并缓存</strong>；❌ 不许渲染循环里 <code>new</code>，❌ 不许逐实例复制。</p>
+<h2 id="5-不许做-1">5 不许做</h2>
+<ul><li>改 <code>assets/models/**</code>（重导加 alphaMode）—— 引擎侧覆盖成本低得多</li><li>玻璃改真透明（排序会闪，R56 第 1 条）</li><li>开 SDFGI / SSIL / SSAO</li><li>改 <code>scripts/sim/<strong></code>、<code>scripts/core/</strong></code>、<code>scripts/ui/<strong></code>、<code>config/sim/</strong></code></li><li>改 <code>bench/check_*</code>；新增 <code>.gd</code></li></ul>
+<p>⚠ 只 <code>git add</code> 自己写的文件；<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 R44：<code>🧪 已实现 · 待验收</code>。</p>
+<h2 id="6-验收-g1-g8-1">6 验收 G1–G8</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td>G1</td><td>build</td><td>0 错</td></tr><tr><td>G2</td><td><strong>天空存在</strong></td><td>地平线以上是渐变天空（天顶深、地平浅）→ <code>glass_after_near.png</code></td></tr><tr><td>G3</td><td>⭐ <strong>玻璃有反射</strong></td><td>玻璃面能看出天空明暗变化；<strong>同一面玻璃两个不同机位，高光位置必须不同</strong>（拍两张）</td></tr><tr><td>G4</td><td>金属不是塑料</td><td><code>metal</code> 槽有方向性高光</td></tr><tr><td>G5</td><td>阴影</td><td>楼在地面有影子，方向与天空太阳一致</td></tr><tr><td>G6</td><td>性能</td><td>50 km 图 FPS ≥ before 的 70%；<code>DirectionalShadowMaxDistance</code> 已设（非无穷）</td></tr><tr><td>G7</td><td>材质不重复创建</td><td>按 GLB 缓存，无逐实例 <code>new</code></td></tr><tr><td>G8</td><td>契约/断言</td><td>九条 + 自检 9/9；coretest 50 组 0 失败</td></tr></tbody></table></div>
+<p>⚠ <strong>G3 是唯一目的</strong>，它不过则整单不算交付。</p>
+<h2 id="7-汇报">7 汇报</h2>
+<pre class="code"><code>做了什么：天空三源分别设成什么 / 太阳方向是否一致；阴影参数；glass 与 metal 的实测 metallic、roughness，
+          是否断了 MetallicTexture；材质缓存策略
+产物：文件列表 + before/after 各 2 张（含同面玻璃两个角度）
+验收：G1…G8 逐条（G6 给 FPS 对比）
+需要确认：天空是否太蓝/太灰；glass metallic 0.62 是否过强像镜子；阴影有无 peter-panning</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-06（深夜）</strong>：新建。开发者反馈「玻璃不够真实，没有反光」。</li></ul>
+<p>  实测根因：GLB 的 glass 材质 rough 通道 0.05–0.12 其实已够光，<strong>但场景 <code>BackgroundMode = Color</code> 没有天空可反射</strong>，   加上 <code>ShadowEnabled = false</code>、<code>normalTexture.scale = 0</code>。裁定 <strong>R56</strong>（不透明 + 强镜面 + 天空反射，引擎侧覆盖材质）。</p><div class="pager"><a href="prompts-modeling-tree-fix-01.html">← 任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a><a href="prompts-modeling-rebuild-01.html">任务：全部建筑重做（15 栋，从零建，不返修） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-根因不是我猜的-是查出来的">0 · 根因不是我猜的，是查出来的</a><a class="l2" href="#1-开工前置">1 · 开工前置</a><a class="l2" href="#2-a-段-给场景一个天空-这是根因">2 · A 段：给场景一个天空（这是根因）</a><a class="l2" href="#3-b-段-把阴影打开">3 · B 段：把阴影打开</a><a class="l2" href="#4-c-段-玻璃与金属的材质覆盖-assetlibrary">4 · C 段：玻璃与金属的材质覆盖（AssetLibrary）</a><a class="l3" href="#4-1-为什么要覆盖">4.1 为什么要覆盖</a><a class="l3" href="#4-2-改哪">4.2 改哪</a><a class="l3" href="#4-3-参数">4.3 参数</a><a class="l3" href="#4-4-一条纪律">4.4 一条纪律</a><a class="l2" href="#5-不许做">5 · 不许做</a><a class="l2" href="#6-验收-g1-g8">6 · 验收（G1–G8）</a><a class="l2" href="#7-汇报格式">7 · 汇报格式</a><a class="l2" href="#0-根因-查出来的-不是猜的">0 根因（查出来的，不是猜的）</a><a class="l2" href="#1-前置">1 前置</a><a class="l2" href="#2-a-段-给场景一个天空-根因">2 A 段：给场景一个天空（根因）</a><a class="l2" href="#3-b-段-打开阴影">3 B 段：打开阴影</a><a class="l2" href="#4-c-段-assetlibrary-按槽名覆盖材质">4 C 段：AssetLibrary 按槽名覆盖材质</a><a class="l2" href="#5-不许做-1">5 不许做</a><a class="l2" href="#6-验收-g1-g8-1">6 验收 G1–G8</a><a class="l2" href="#7-汇报">7 汇报</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>

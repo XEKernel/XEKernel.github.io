@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a>
+<a href="prompts-street-detail-01.html" title="任务：让街区像街区（人行道 + 街区内部 + 地面材质）">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a>
+<a href="prompts-modeling-tree-fix-01.html" title="任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a>
+<a href="prompts-glass-light-01.html" title="任务：玻璃要反光（天空反射 + 材质覆盖）">任务：玻璃要反光（天空反射 + 材质覆盖）</a>
+<a href="prompts-modeling-rebuild-01.html" title="任务：全部建筑重做（15 栋，从零建，不返修）">任务：全部建筑重做（15 栋，从零建，不返修）</a>
+<a href="prompts-road-build-01.html" class="on" title="任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）">任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="任务-道路修建系统-吸附可视化-实时造价-合法性预判-拆除级联">任务：道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）</h1>
+<blockquote><strong>这份是给「开发 AI」的派工单</strong>（C 线）。<br><strong>用法</strong>：<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘给工具，其余部分是给人看的。<br><strong>依据</strong>：<code>docs/design/02-road.md</code> <strong>§3.5</strong>（画路交互与合法性）· <strong>§3.5.2</strong>（四类吸附）·<br><strong>§3.5.4</strong>（合法性五条）· <strong>§3.5.5</strong>（造价）· <strong>§3.5.6</strong>（拆除与级联）·<br><code>decisions.md</code> <strong>R6</strong>（地块由道路围合）· <strong>R21</strong>（SoA）· <strong>R36</strong>（施工期）· <strong>R44</strong>（状态词）。<br><strong>前置单</strong>：<code>world-road-01</code>（RoadMeshBuilder / RoadViewHost / TestRoadNet / StreetLayout）已完成。</blockquote>
+<hr>
+<h2 id="0-现状-画路的-骨架-在-但-手感-和-护栏-缺">0 · 现状：画路的"骨架"在，但"手感"和"护栏"缺</h2>
+<p><code>scripts/view/RoadEdit.cs</code>（707 行）现在能做的事：</p>
+<div class="tw"><table><thead><tr><th>已有</th><th>证据</th></tr></thead><tbody><tr><td>三种模式（直线 / 曲线 / 自由）</td><td><code>RoadToolMode</code>（⚠ 缺 <code>Upgrade</code>，<code>road_graph.cs:70</code> 明写"暂不做"）</td></tr><tr><td>落点 / 右键退一点 / Esc 放弃</td><td><code>Click()</code> / <code>CancelNode()</code> / <code>_UnhandledInput</code></td></tr><tr><td>PgUp / PgDn 抬高</td><td><code>ElevationUp/Down</code></td></tr><tr><td>强制地面/高架/桥/隧道 + 走廊模板 + 等级切换</td><td><code>G·E·B·T·A</code> / <code>V</code> / <code>[ ]</code></td></tr><tr><td><strong>预览条带（有效绿 / 无效红）</strong></td><td><code>UpdatePreview()</code>，无效时画弦线</td></tr><tr><td><strong>拒绝文案</strong></td><td><code>ErrText()</code> 13 个错误码全有中文</td></tr><tr><td>总造价显示</td><td>HUD <code>TotalCostYuan()</code></td></tr></tbody></table></div>
+<p><strong>缺的四件，就是本单要补的：</strong></p>
+<div class="tw"><table><thead><tr><th>#</th><th>缺什么</th><th>后果</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>吸附没有视觉反馈</strong></td><td>光标不会"跳"到已有节点/方向上，玩家不知道"已经吸附了"。文档 §3.5.2 的四类吸附（Angle/Length/Grid/HelperLine）<strong>在 sim 里有实现、在 view 里完全看不见</strong></td></tr><tr><td><strong>2</strong></td><td><strong>画之前不知道多少钱</strong></td><td>只有建成后才看总造价。§3.5.5 要求"预览就知道这一段 ¥12.4 万"。⚠ <code>SegmentCostYuan()</code> 要 <code>segId</code>，预览阶段没有 segId ⇒ <strong>sim 缺一个预估入口</strong></td></tr><tr><td><strong>3</strong></td><td><strong>合法性只拦了"道路冲突"</strong></td><td>§3.5.4 五条里，<strong>穿建筑 / 穿农田 / 资金不足</strong> 三条完全没有。玩家画一条穿过 20 栋楼的快速路，到最后一步才被拒</td></tr><tr><td><strong>4</strong></td><td><strong>拆路不通知下游</strong></td><td><code>road_graph.cs:62</code> 还是 <code>TODO(B2 收尾): 面变了 → bus.Publish("road.block_faces")</code>。拆了路，<code>zoning</code> 永远不知道地块变了</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-开工前置">1 · 开工前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
+
+# 编辑器入口（本轮主战场）
+godot --path . --editor 然后 F6 跑 scenes/road_edit.tscn</code></pre>
+<p>⚠ 先存 <code>bench/shots/roadedit_before_{preview,reject}.png</code> 两张（预览条带 / 拒绝提示）。</p>
+<p>⚠ <strong>按键先查 <code>docs/design/24-ui-system.md</code></strong>，那是按键权威。本单给的是"语义"， 如果和 <code>24</code> 冲突，<strong>以 <code>24</code> 为准</strong>，并在汇报里说明。</p>
+<hr>
+<h2 id="2-p0-a-吸附可视化-这是手感的核心">2 · P0-A：吸附可视化（<strong>这是手感的核心</strong>）</h2>
+<h3 id="2-1-文档语义-照这个做-别自己发明">2.1 文档语义（照这个做，别自己发明）</h3>
+<p><code>02-road.md</code> §3.5.2 明确写过 <strong>四类吸附</strong>，而且<strong>专门纠正过一个错解</strong>：</p>
+<blockquote>⚠⭐ <strong><code>Angle</code> 的真实含义是"继承已有道路的方向"</strong>，不是"吸附到 15° 网格"。<br>这正是 CS1 的路网为什么看起来都平行/垂直。</blockquote>
+<div class="tw"><table><thead><tr><th>类型</th><th>真实语义</th><th>我们怎么表现</th></tr></thead><tbody><tr><td><strong><code>Angle</code> 角度继承</strong></td><td>光标所在位置，若附近有节点/段，取<strong>点积最大</strong>的那个方向（<code>GetClosestDirection</code>）</td><td>画一条<strong>从起点沿继承方向的虚线</strong>（长 60–120 m），光标被拉到这条线上</td></tr><tr><td><strong><code>Length</code> 长度取整</strong></td><td>段长取整（便于画等距街区）</td><td>HUD 显示 <code>长度 248 m → 250 m</code>，并在取整时高亮</td></tr><tr><td><strong><code>Grid</code> 网格</strong></td><td>吸附到网格</td><td>光标吸附后画一个<strong>十字小标记</strong>（0.6 m）</td></tr><tr><td><strong><code>HelperLine</code> 辅助线</strong></td><td>对齐到已有段的<strong>延长线</strong></td><td>画一条贯穿屏的细线（半透明）</td></tr></tbody></table></div>
+<h3 id="2-2-交付-scripts-view-roadsnapview-cs-新文件">2.2 交付：scripts/view/RoadSnapView.cs（新文件）</h3>
+<pre class="code" data-lang="csharp"><code>public partial class RoadSnapView : Node3D
+{
+    /// 每帧调用：输入光标世界坐标，返回吸附后的坐标 + 命中了哪些吸附类型。
+    public Vec3 Resolve(Vec3 rawCursor, RoadBuilder builder, out SnapHit hit);
+
+    /// 画出当前的吸附提示（辅助线 / 十字 / 方向虚线）。传 null 表示不动任何东西。
+    public void Show(SnapHit hit, Vec3 snapped, RoadBuilder builder);
+
+    public void Hide();
+}
+
+[Flags] public enum SnapKind { None = 0, Angle = 1, Length = 2, Grid = 4, HelperLine = 8 }
+public struct SnapHit { public SnapKind Kinds; public Vec3 Anchor; public float LengthM; public float AngleDeg; }</code></pre>
+<p><strong>实现要求</strong>：</p>
+<ol><li><strong>吸附半径</strong>：沿用 <code>RD10</code> 的 <strong>8 m</strong>（<code>FindNodeNear</code> 已有），<strong>不许自己另定一个值</strong>。</li><li><strong>吸附顺序</strong>：<code>节点复用（8 m）</code> → <code>段中点拆分（8 m）</code> → <code>Angle</code> → <code>HelperLine</code> → <code>Grid</code> → <code>Length</code>。</li></ol>
+<p>   前两个走 <code>RoadBuilder</code> 已有逻辑（<code>FindNodeNear</code> / <code>SplitAtPoint</code> 的判定），<strong>view 只负责显示</strong>。</p>
+<ol><li><strong>角度继承</strong>：调 <code>RoadStore</code> 已有的"接续方向"（<code>_nFdx/_nFdz</code>，见 <code>road_graph.cs:135</code> 与 <code>:439</code>）。</li></ol>
+<p>   如果它没有公开访问器，<strong>加一个只读方法</strong>（<code>public bool TryGetNodeDir(int node, out Vec3 dir)</code>），    ⚠ <strong>只加只读访问器，不改数据结构</strong>。</p>
+<ol><li><strong>网格值进 config</strong>：<code>config/sim/road.json</code> 加 <code>snap { radius_m: 8, grid_m: 100, length_step_m: 10 }</code>。</li></ol>
+<p>   ⚠ 我们街区是 600 m，<strong>不要照抄 CS1 的 64 m × 270</strong>（<code>02-road.md</code> §3.5.2 专门说了）。</p>
+<ol><li><strong>可以关</strong>：加一个"按住某键临时关闭吸附"（按键查 <code>24</code>；没有就用 <code>Alt</code>），</li></ol>
+<p>   松开恢复。<strong>不许做成开关需要进菜单</strong>。</p>
+<h3 id="2-3-视觉要求">2.3 视觉要求</h3>
+<div class="tw"><table><thead><tr><th>元素</th><th>做法</th></tr></thead><tbody><tr><td>吸附十字</td><td>0.6 m 十字，亮青色 <code>Color(0.35,0.85,0.95)</code>，<strong>画在地面上方 0.05 m</strong>（别 z-fighting）</td></tr><tr><td>方向虚线</td><td>从起点沿继承方向，长 120 m，虚线 2 m / 间隔 2 m，半透明</td></tr><tr><td>辅助线</td><td>贯穿式，1 px 宽的 <code>ImmediateMesh</code>，透明度 0.35</td></tr><tr><td>长度读数</td><td>HUD 一行：<code>吸附：Angle + Grid ｜ 长度 250 m ｜ 方位 87°</code></td></tr><tr><td>未吸附</td><td>光标回到普通十字（灰色），HUD 不显示吸附行</td></tr></tbody></table></div>
+<p>⚠ <strong>不许用 <code>Control</code> 画线</strong>（那是 2D）。这些都在 3D 里，用 <code>ImmediateMesh</code> 或少量 <code>MeshInstance3D</code>。</p>
+<hr>
+<h2 id="3-p0-b-实时造价-合法性预判">3 · P0-B：实时造价 + 合法性预判</h2>
+<h3 id="3-1-先补-sim-的预估入口-这是本单唯一允许改-sim-的地方">3.1 先补 sim 的预估入口（这是本单唯一允许改 sim 的地方）</h3>
+<p><code>road_cost.cs</code> 现在只有 <code>SegmentCostYuan(int segId)</code> / <code>TotalCostYuan()</code> —— <strong>预览阶段段还没建，没有 segId</strong>。</p>
+<pre class="code" data-lang="csharp"><code>// scripts/sim/road/road_cost.cs，新增（纯函数，复用现有单价表与结构倍数）
+public double EstimateCostYuan(SegmentPlan plan);          // 单段预估
+public double EstimateCostYuan(List&lt;SegmentPlan&gt; parts);   // 多段（超转角插 Bend）合计</code></pre>
+<p>⚠ <strong>必须复用现有 <code>road_cost.cs</code> 的单价表与 <code>bridge/cost_model</code> 指数</strong>，<strong>不许另写一套公式</strong>。 ⚠ 这是<strong>只增不改</strong>：<code>SegmentCostYuan</code> 与 <code>TotalCostYuan</code> 的行为一个字都不许动（断言 R33/R46 在盯）。</p>
+<h3 id="3-2-合法性五条-3-5-4">3.2 合法性五条（§3.5.4）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>检查</th><th>现在有没有</th><th>要做什么</th></tr></thead><tbody><tr><td>1</td><td><strong>穿水体</strong></td><td>部分（<code>Collides</code> 不含水）</td><td>用 <code>MapData.Surface[]</code> 判 → 提示「需要桥梁」/「跨度 X m 超出现有条件」</td></tr><tr><td>2</td><td><strong>穿建筑</strong></td><td>❌</td><td>用 <code>BuildingView</code> 的实例位置 + 占地做 AABB 判 → 提示「此处有 3 栋建筑，需先拆除（¥X 万）」+ <strong>允许一键拆除</strong>（本单只做提示与造价，拆除留 P1）</td></tr><tr><td>3</td><td><strong>穿基本农田</strong></td><td>❌</td><td><code>MapData</code> 的 <code>E</code> 类用地（若无该数据，先做占位：命中即提示，不拦）</td></tr><tr><td>4</td><td><strong>坡度过陡</strong></td><td>✅ <code>GradeTooSteep</code></td><td>提示里<strong>带上百分数</strong>（<code>坡度 14%，上限 10%</code>）</td></tr><tr><td>5</td><td><strong>资金不足</strong></td><td>❌</td><td>读 <code>GameSession</code>/<code>economy</code> 的余额；<strong>本轮没有经济系统 ⇒ 先读一个可配置的测试余额</strong>（<code>config</code>），并明确写 <code>TODO(B4)</code></td></tr></tbody></table></div>
+<h3 id="3-3-交付-scripts-view-roadlegalview-cs-新文件">3.3 交付：scripts/view/RoadLegalView.cs（新文件）</h3>
+<pre class="code" data-lang="csharp"><code>public sealed class RoadLegalReport
+{
+    public bool Blocking;              // true = 会拒绝
+    public string[] Messages;          // 每条一句话，玩家能读懂
+    public double EstimateYuan;        // 预估造价
+    public int BuildingsHit;           // 撞到的建筑数
+}
+
+public static class RoadLegal
+{
+    public static RoadLegalReport Check(RoadBuilder b, List&lt;SegmentPlan&gt; parts,
+                                        MapData map, BuildingView buildings);
+}</code></pre>
+<p><strong>HUD 一行（预览时就显示）</strong>：</p>
+<pre class="code"><code>预估 ¥12.4 万 ｜ ⚠ 3 栋建筑需拆除（+¥8.6 万）｜ ⚠ 坡度 14%（上限 10%）｜ 通过后可建</code></pre>
+<ul><li><strong>红字 = 阻塞项</strong>（不能建）；<strong>黄字 = 代价项</strong>（能建但花钱）</li><li>造价显示<strong>带单位「万」</strong>，四舍五入到 0.1 万（<code>¥124,000</code> 这种长串没人读）</li></ul>
+<h3 id="3-4-一个必须做的取舍">3.4 一个必须做的取舍</h3>
+<p><code>§3.5.4</code> 第 2 条说「<strong>允许一键拆除</strong>」——理由原文：</p>
+<blockquote>如果不给，玩家为了修一条路要手动拆 20 栋楼，体验会崩。<strong>代价是钱，不是麻烦。</strong></blockquote>
+<p>⇒ <strong>本单只做「提示 + 拆除报价」</strong>，一键拆除放 P1（它要动 <code>zoning</code> 的待处理逻辑）。 但<strong>报价必须准</strong>（按 <code>25-cost</code> 的拆迁补偿单价），否则玩家点了发现钱不够更崩。</p>
+<hr>
+<h2 id="4-p1-拆除级联-拆路-面重求-通知下游">4 · P1：拆除级联（拆路 → 面重求 → 通知下游）</h2>
+<h3 id="4-1-现状">4.1 现状</h3>
+<p><code>RoadStore.DeleteSegment(segId, pruneOrphans)</code> 有了，但 <code>RoadSystem.Step()</code> 是空的：</p>
+<pre class="code" data-lang="csharp"><code>public void Step(SimContext ctx)
+{
+    // TODO(B2 收尾): 面变了 → bus.Publish("road.block_faces")，由 zoning 细分 parcel
+}</code></pre>
+<h3 id="4-2-要做的">4.2 要做的</h3>
+<ol><li><code>RoadStore</code> 加一个<strong>脏标记</strong>：<code>public bool FacesDirty { get; }</code> + <code>MarkFacesDirty()</code>，</li></ol>
+<p>   在 <code>BuildSegment</code> / <code>DeleteSegment</code> / <code>SplitSegment</code> / <code>SetSurface</code> 之后置位。    ⚠ <strong>只加标记，不改 SoA 布局</strong>（R21）。</p>
+<ol><li><code>RoadSystem.Step()</code>：<code>if (FacesDirty) { 求面（BlockFaceSolver.SolveBudgeted）→ bus.Publish("road.block_faces", 面数/版本号) → 清标记 }</code></li><li><code>RoadViewHost</code> 订阅 <code>road.block_faces</code> → 重建道路网格（<strong>用现有 <code>RoadMeshBuilder.Build</code>，别另写</strong>）。</li><li><code>zoning</code> 现在是空桩 ⇒ <strong>消息发出去没人收是正常的</strong>，在汇报里说明"链路已通，接收方待 B3"。</li></ol>
+<p>⚠ <strong>求面很贵</strong>（200×200 实测 82–99 ms，见 <code>19-tradeoffs</code> A23）⇒ <strong>必须防抖</strong>： 连续改路时<strong>合并到下一次 <code>Step</code></strong>，不要每落一个点就求一次面。 建议：<code>Step</code> 里最多一次，且加 200 ms 冷却。</p>
+<hr>
+<h2 id="5-p2-upgrade-模式-拓宽-换路面">5 · P2：Upgrade 模式（拓宽 / 换路面）</h2>
+<p><code>02-road.md</code> §3.5.1 的第四种模式，<code>road_graph.cs:70</code> 写着"暂不做"。</p>
+<div class="tw"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>操作</td><td>点选已有路段 → 换断面（等级 / 车道数 / 路面类型）</td></tr><tr><td>约束</td><td><strong>保留线形</strong>（<code>P0..P3</code> 四个控制点不动），只换断面</td></tr><tr><td>拒绝</td><td>拓宽后与相邻建筑/道路冲突 → 拒绝并提示</td></tr><tr><td>造价</td><td>只算"增量"（新断面 - 旧断面）× 长度</td></tr></tbody></table></div>
+<p>⚠ <strong>本单 P2 只做"换等级与路面"，不做"拓宽车道"</strong>（后者牵动车道连接表 <code>R35</code>，风险大）。 ⚠ P0/P1 没过不许开 P2。</p>
+<hr>
+<h2 id="6-边界-本单允许碰-sim-但有白名单">6 · 边界（本单<strong>允许</strong>碰 sim，但有白名单）</h2>
+<div class="tw"><table><thead><tr><th>文件</th><th>允许改什么</th></tr></thead><tbody><tr><td><code>scripts/view/RoadEdit.cs</code></td><td>接吸附/合法性/HUD；<strong>不重建路几何</strong>（那是 <code>RoadMeshBuilder</code>）</td></tr><tr><td><code>scripts/view/RoadSnapView.cs</code>（新）</td><td>吸附解算 + 视觉</td></tr><tr><td><code>scripts/view/RoadLegalView.cs</code>（新）</td><td>合法性报告 + HUD 行</td></tr><tr><td><code>scripts/sim/road/road_cost.cs</code></td><td>⭐ <strong>只增</strong> <code>EstimateCostYuan</code>，不改原有两个方法</td></tr><tr><td><code>scripts/sim/road/road_graph.cs</code></td><td>⭐ 只加 <code>FacesDirty</code> 标记 + <code>RoadSystem.Step()</code> 发消息 + 只读访问器；<strong>不改 SoA 布局 / 存档格式</strong></td></tr><tr><td><code>config/sim/road.json</code></td><td>只加 <code>snap { }</code> 与 <code>legal { }</code> 两个<strong>新键</strong>；<strong>不改现有任何键的值</strong></td></tr><tr><td><code>scripts/view/RoadViewHost.cs</code></td><td>订阅 <code>road.block_faces</code> 后重建</td></tr></tbody></table></div>
+<p><strong>绝对不许</strong>：</p>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>改 <code>road_data</code> 的 SoA 布局 / 存档 <code>FORMAT_VERSION</code> / <code>Tick</code> 顺序</td><td>R21 / 红线 1 &amp; 6</td></tr><tr><td>改 <code>zoning</code> / <code>population</code> / 其它 sim 系统</td><td>本轮不碰（zoning 是 B3）</td></tr><tr><td>改 <code>SegmentCostYuan</code> / <code>TotalCostYuan</code> 的行为</td><td>断言 R33 / R46 在盯</td></tr><tr><td>改 <code>bench/check_*.py</code>、<code>bench/coretest</code> 已有断言</td><td>尺子</td></tr><tr><td>新增 <code>.gd</code></td><td>R37（白名单已空）</td></tr><tr><td>用 <code>Control</code> 画 3D 辅助线</td><td>那是 2D</td></tr></tbody></table></div>
+<p>⚠ 只 <code>git add</code> 自己写的文件。<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 <strong>R44</strong>：<code>🧪 已实现 · 待验收</code>。</p>
+<hr>
+<h2 id="7-验收-r1-r10">7 · 验收（R1–R10）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td><strong>R1</strong></td><td><code>dotnet build</code></td><td>0 错</td></tr><tr><td><strong>R2</strong></td><td><strong>吸附看得见</strong></td><td>光标靠近已有节点时<strong>跳到节点上</strong>，并画出十字 + 方向虚线；HUD 显示 <code>吸附：Angle + Grid</code>。截图 <code>bench/shots/roadedit_snap.png</code></td></tr><tr><td><strong>R3</strong></td><td><strong>方向继承生效</strong></td><td>从一条东西向路上起头，画的新段<strong>自动落在东西向</strong>（不是斜的）；换到南北向路起头则落在南北向。<strong>两张截图对比</strong></td></tr><tr><td><strong>R4</strong></td><td>吸附可关</td><td>按住临时关吸附键时，光标严格跟随鼠标（不再跳）</td></tr><tr><td><strong>R5</strong></td><td><strong>预览显示造价</strong></td><td>画到第二点时 HUD 出现 <code>预估 ¥X.X 万</code>，<strong>与建成后的 <code>SegmentCostYuan</code> 误差 ≤2%</strong>（打印两者对比）</td></tr><tr><td><strong>R6</strong></td><td><strong>三条新护栏有提示</strong></td><td>① 跨水体 → 提示"需要桥梁" ② 穿过楼群 → 提示"N 栋需拆除 +¥X 万" ③ 资金不足 → 提示余额。各一张截图</td></tr><tr><td><strong>R7</strong></td><td>拒绝提示带数字</td><td>坡度拒绝时文案里<strong>有百分数</strong>（<code>坡度 14%，上限 10%</code>），不是只有"坡太陡"</td></tr><tr><td><strong>R8</strong></td><td><strong>拆路触发重求面</strong></td><td>拆一段 → 日志里出现一次 <code>road.block_faces</code>，且<strong>不重复刷</strong>（防抖生效）</td></tr><tr><td><strong>R9</strong></td><td>契约/断言不退化</td><td>ContractCheck 九条 + 自检 9/9；coretest <strong>50 组 0 失败</strong>（<strong>不许改任何已有断言</strong>）</td></tr><tr><td><strong>R10</strong></td><td>没碰白名单外的 sim</td><td><code>git diff --stat</code> 里 <code>scripts/sim/</code> <strong>只有 <code>road_cost.cs</code> 与 <code>road_graph.cs</code></strong></td></tr></tbody></table></div>
+<p>⚠ <strong>R2 / R3 / R5 是本单的目的</strong>，其余是护栏。 ⚠ <strong>R3 是"路网为什么像中国"的关键</strong> —— 方向继承做对了，玩家画出来的路自然平行垂直； 做错了，路网就是一团斜线。这条不过，整单不算交付。</p>
+<hr>
+<h2 id="8-汇报格式">8 · 汇报格式</h2>
+<pre class="code"><code>做了什么：
+  A 吸附：SnapKind 四类分别怎么算的；角度继承调的是哪个已有函数；吸附半径/网格值从哪读
+  B 造价+合法性：EstimateCostYuan 在哪、复用哪些单价；五条检查各自的数据来源；资金读的什么
+  C 级联：FacesDirty 在哪些方法置位；Step 里的防抖策略；消息名与载荷
+  （P2 若做了：Upgrade 的边界）
+
+产物：文件列表 + 5 张截图（snap / 方向继承×2 / 造价 / 三条护栏）
+
+验收：R1…R10 逐条给数字（R5 要给"预估 vs 实际"的误差百分比）
+
+需要确认：
+  - 吸附网格 100 m / 长度取整 10 m 是否合适（600 m 街区）
+  - 临时关吸附用哪个键（有没有和 24 冲突）
+  - 造价单位用"万"是否清楚</code></pre>
+<p>===== 开始 =====</p>
+<h1 id="任务-城脉-道路修建系统-吸附可视化-实时造价-合法性预判-拆除级联">任务：《城脉》道路修建系统（吸附可视化 + 实时造价 + 合法性预判 + 拆除级联）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　引擎：Godot 4.7.1 mono / .NET 8</p>
+<p><strong>必读</strong>：<code>docs/design/02-road.md</code> <strong>§3.5</strong>（全部，含 §3.5.1–3.5.6）。这是本单的需求正本，别自己发挥。</p>
+<h2 id="0-现状">0 现状</h2>
+<p><code>scripts/view/RoadEdit.cs</code>（707 行）已有：三种模式、落点/右键退点、PgUp/PgDn 抬高、 强制结构、走廊模板、等级切换、<strong>预览两色条带</strong>、<strong>13 个错误码的中文文案</strong>、总造价。</p>
+<p><strong>缺四件</strong>：</p>
+<ol><li><strong>吸附没有视觉反馈</strong> —— §3.5.2 的四类吸附（Angle/Length/Grid/HelperLine）在 sim 里有、view 里看不见</li><li><strong>画之前不知道多少钱</strong> —— <code>SegmentCostYuan()</code> 要 segId，预览阶段没有 ⇒ sim 缺预估入口</li><li><strong>合法性只拦了道路冲突</strong> —— 穿建筑 / 穿农田 / 资金不足 三条完全没有</li><li><strong>拆路不通知下游</strong> —— <code>road_graph.cs:62</code> 仍是 <code>TODO(B2 收尾): 面变了 → bus.Publish("road.block_faces")</code></li></ol>
+<h2 id="1-前置">1 前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test</code></pre>
+<p>先存 <code>bench/shots/roadedit_before_{preview,reject}.png</code>。 ⚠ 按键先查 <code>docs/design/24-ui-system.md</code>（权威），冲突以它为准并汇报。</p>
+<h2 id="2-p0-a-吸附可视化-手感核心">2 P0-A 吸附可视化 ⭐ 手感核心</h2>
+<p>文档 §3.5.2 的四类吸附，语义照抄（<strong>专门纠正过"15° 网格"这个错解</strong>）：</p>
+<div class="tw"><table><thead><tr><th>类型</th><th>真实语义</th><th>表现</th></tr></thead><tbody><tr><td><code>Angle</code> <strong>角度继承</strong></td><td>取附近节点/段里<strong>点积最大</strong>的方向（<code>GetClosestDirection</code>）</td><td>从起点沿继承方向画<strong>虚线 120 m</strong>，光标被拉到线上</td></tr><tr><td><code>Length</code> 长度取整</td><td>段长取整</td><td>HUD <code>长度 248 m → 250 m</code></td></tr><tr><td><code>Grid</code> 网格</td><td>吸附网格</td><td>0.6 m 十字标记</td></tr><tr><td><code>HelperLine</code> 辅助线</td><td>对齐已有段的<strong>延长线</strong></td><td>半透明贯穿线</td></tr></tbody></table></div>
+<p>新建 <code>scripts/view/RoadSnapView.cs</code>：</p>
+<pre class="code" data-lang="csharp"><code>public partial class RoadSnapView : Node3D
+{
+    public Vec3 Resolve(Vec3 rawCursor, RoadBuilder builder, out SnapHit hit);
+    public void Show(SnapHit hit, Vec3 snapped, RoadBuilder builder);
+    public void Hide();
+}
+[Flags] public enum SnapKind { None=0, Angle=1, Length=2, Grid=4, HelperLine=8 }
+public struct SnapHit { public SnapKind Kinds; public Vec3 Anchor; public float LengthM; public float AngleDeg; }</code></pre>
+<p>要求：</p>
+<ul><li>吸附半径沿用 <strong>8 m</strong>（<code>RD10</code> / <code>FindNodeNear</code>），<strong>不许另定</strong></li><li>顺序：节点复用 → 段中点拆分 → Angle → HelperLine → Grid → Length</li><li>角度继承用 <code>RoadStore</code> 已有的接续方向（<code>road_graph.cs:135</code> 的 <code>_nFdx/_nFdz</code>、<code>:439</code> 的写入点）。</li></ul>
+<p>  没公开访问器就<strong>加一个只读方法</strong> <code>TryGetNodeDir</code>，<strong>不改数据结构</strong></p>
+<ul><li><code>config/sim/road.json</code> 加 <code>snap { radius_m: 8, grid_m: 100, length_step_m: 10 }</code></li></ul>
+<p>  ⚠ 街区 600 m，<strong>不要照抄 CS1 的 64 m × 270</strong>（§3.5.2 明说）</p>
+<ul><li><strong>可临时关</strong>（按住某键，松开恢复；按键查 <code>24</code>，没有就用 <code>Alt</code>）</li></ul>
+<p>视觉：十字 <code>Color(0.35,0.85,0.95)</code> 画在地面上方 0.05 m（防 z-fighting）；方向虚线 2 m/2 m 间隔； 辅助线透明度 0.35；HUD 加一行 <code>吸附：Angle + Grid ｜ 长度 250 m ｜ 方位 87°</code>。 ⚠ <strong>不许用 <code>Control</code> 画 3D 线</strong>（用 <code>ImmediateMesh</code> 或少量 <code>MeshInstance3D</code>）。</p>
+<h2 id="3-p0-b-实时造价-合法性">3 P0-B 实时造价 + 合法性</h2>
+<h3 id="3-1-先补-sim-本单唯一允许改-sim-的地方">3.1 先补 sim（本单唯一允许改 sim 的地方）</h3>
+<p><code>scripts/sim/road/road_cost.cs</code> <strong>只增</strong>：</p>
+<pre class="code" data-lang="csharp"><code>public double EstimateCostYuan(SegmentPlan plan);
+public double EstimateCostYuan(List&lt;SegmentPlan&gt; parts);</code></pre>
+<p>⚠ <strong>必须复用现有单价表与 <code>bridge/cost_model</code> 指数</strong>，不许另写公式。 ⚠ <strong>不改</strong> <code>SegmentCostYuan</code> / <code>TotalCostYuan</code> 的行为（断言 R33/R46 在盯）。</p>
+<h3 id="3-2-合法性五条-3-5-4-1">3.2 合法性五条（§3.5.4）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>检查</th><th>现状</th><th>要做什么</th></tr></thead><tbody><tr><td>1</td><td>穿水体</td><td>部分</td><td>用 <code>MapData.Surface[]</code> → 「需要桥梁」/「跨度 X m 超出」</td></tr><tr><td>2</td><td>穿建筑</td><td>❌</td><td>用 <code>BuildingView</code> 实例占地 AABB → 「此处有 3 栋，需先拆除（¥X 万）」。<strong>本单只报价，拆除留 P1</strong></td></tr><tr><td>3</td><td>穿基本农田</td><td>❌</td><td>有 <code>E</code> 类用地就判，没有就先占位提示（不拦）</td></tr><tr><td>4</td><td>坡度过陡</td><td>✅</td><td>提示<strong>带百分数</strong>：<code>坡度 14%，上限 10%</code></td></tr><tr><td>5</td><td>资金不足</td><td>❌</td><td>本轮无经济系统 ⇒ 读 config 的测试余额，标 <code>TODO(B4)</code></td></tr></tbody></table></div>
+<p>新建 <code>scripts/view/RoadLegalView.cs</code>：</p>
+<pre class="code" data-lang="csharp"><code>public sealed class RoadLegalReport { public bool Blocking; public string[] Messages;
+                                     public double EstimateYuan; public int BuildingsHit; }
+public static class RoadLegal { public static RoadLegalReport Check(RoadBuilder b, List&lt;SegmentPlan&gt; parts,
+                                                                    MapData map, BuildingView buildings); }</code></pre>
+<p>HUD 一行：<code>预估 ¥12.4 万 ｜ ⚠ 3 栋需拆除（+¥8.6 万）｜ ⚠ 坡度 14%（上限 10%）｜ 通过后可建</code> 红字 = 阻塞，黄字 = 代价。造价带「万」，四舍五入 0.1 万。</p>
+<p>⚠ §3.5.4 第 2 条原文要求「允许一键拆除」，理由「<strong>代价是钱，不是麻烦</strong>」。 本单只做<strong>提示 + 报价</strong>，一键拆除留 P1；但<strong>报价必须按 <code>25-cost</code> 的拆迁单价算准</strong>。</p>
+<h2 id="4-p1-拆除级联">4 P1 拆除级联</h2>
+<ol><li><code>RoadStore</code> 加 <code>public bool FacesDirty</code> + <code>MarkFacesDirty()</code>，在 <code>BuildSegment</code> / <code>DeleteSegment</code> /</li></ol>
+<p>   <code>SplitSegment</code> / <code>SetSurface</code> 之后置位（⚠ 只加标记，<strong>不改 SoA 布局</strong>）</p>
+<ol><li><code>RoadSystem.Step()</code>：<code>if (FacesDirty)</code> → <code>BlockFaceSolver.SolveBudgeted()</code> → <code>bus.Publish("road.block_faces", ...)</code> → 清标记</li><li><code>RoadViewHost</code> 订阅该消息 → 用<strong>现有</strong> <code>RoadMeshBuilder.Build</code> 重建</li><li><code>zoning</code> 是空桩，消息没人收是正常的 —— 汇报里说明"链路已通，接收方待 B3"</li></ol>
+<p>⚠ 求面很贵（200×200 实测 82–99 ms，<code>19-tradeoffs</code> A23）⇒ <strong>必须防抖</strong>： 连续改路合并到下一次 <code>Step</code>，加 <strong>200 ms 冷却</strong>，不许每个点求一次。</p>
+<h2 id="5-p2-upgrade-可选-p0-p1-没过不许开">5 P2 Upgrade（可选，P0/P1 没过不许开）</h2>
+<p>点选已有段 → 换等级 / 换路面。<strong>保留线形</strong>（<code>P0..P3</code> 不动），只换断面。 ⚠ <strong>只做"换等级与路面"，不做"拓宽车道"</strong>（牵动 R35 车道连接表）。 造价只算增量。</p>
+<h2 id="6-边界">6 边界</h2>
+<p><strong>允许改</strong>：<code>view/RoadEdit.cs</code>（接吸附/合法性/HUD）· <code>view/RoadSnapView.cs</code>（新）· <code>view/RoadLegalView.cs</code>（新）· <code>sim/road/road_cost.cs</code>（<strong>只增</strong> <code>EstimateCostYuan</code>）· <code>sim/road/road_graph.cs</code>（<strong>只加</strong> <code>FacesDirty</code> + <code>Step()</code> 发消息 + 只读访问器）· <code>config/sim/road.json</code>（<strong>只加</strong> <code>snap{}</code> / <code>legal{}</code> 新键）· <code>view/RoadViewHost.cs</code>（订阅消息）</p>
+<p><strong>绝对不许</strong>：</p>
+<ul><li>改 SoA 布局 / 存档 <code>FORMAT_VERSION</code> / <code>Tick</code> 顺序（R21、红线 1&amp;6）</li><li>改 <code>zoning</code> 与其他 sim 系统；改 <code>SegmentCostYuan</code>/<code>TotalCostYuan</code> 行为（断言在盯）</li><li>改 <code>bench/check_*</code> 或任何已有断言；新增 <code>.gd</code>；用 <code>Control</code> 画 3D 线</li></ul>
+<p>⚠ 只 <code>git add</code> 自己写的文件；<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 R44：<code>🧪 已实现 · 待验收</code>。</p>
+<h2 id="7-验收-r1-r10-1">7 验收 R1–R10</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td>R1</td><td>build</td><td>0 错</td></tr><tr><td>R2</td><td><strong>吸附看得见</strong></td><td>光标跳到节点 + 十字 + 方向虚线 + HUD <code>吸附：Angle + Grid</code> → <code>roadedit_snap.png</code></td></tr><tr><td>R3</td><td>⭐ <strong>方向继承生效</strong></td><td>从东西向路起头，新段自动落东西向；换南北向同理。<strong>两张截图对比</strong></td></tr><tr><td>R4</td><td>吸附可关</td><td>按住临时键时光标严格跟随鼠标</td></tr><tr><td>R5</td><td><strong>预览显示造价</strong></td><td>HUD 有 <code>预估 ¥X.X 万</code>；与建成后 <code>SegmentCostYuan</code> <strong>误差 ≤2%</strong>（打印对比）</td></tr><tr><td>R6</td><td><strong>三条新护栏</strong></td><td>跨水 → "需要桥梁"；穿楼 → "N 栋需拆除 +¥X 万"；资金不足 → 提示余额。各一张截图</td></tr><tr><td>R7</td><td>拒绝带数字</td><td>坡度文案有百分数</td></tr><tr><td>R8</td><td><strong>拆路触发重求面</strong></td><td>日志出现一次 <code>road.block_faces</code>，<strong>不重复刷</strong>（防抖生效）</td></tr><tr><td>R9</td><td>契约/断言</td><td>九条 + 自检 9/9；coretest <strong>50 组 0 失败</strong>（不许改已有断言）</td></tr><tr><td>R10</td><td>sim 边界</td><td><code>git diff --stat</code> 里 <code>scripts/sim/</code> <strong>只有</strong> <code>road_cost.cs</code> 与 <code>road_graph.cs</code></td></tr></tbody></table></div>
+<p>⚠ <strong>R2/R3/R5 是目的</strong>；<strong>R3 不过整单不算交付</strong>（路网像不像中国全靠方向继承）。</p>
+<h2 id="8-汇报">8 汇报</h2>
+<pre class="code"><code>做了什么：
+  A 吸附：四类怎么算；角度继承调的哪个函数；吸附半径/网格从哪读
+  B 造价+合法性：EstimateCostYuan 在哪、复用哪些单价；五条检查的数据来源；资金读什么
+  C 级联：FacesDirty 在哪置位；防抖策略；消息名与载荷
+产物：文件列表 + 5 张截图
+验收：R1…R10 逐条（R5 给"预估 vs 实际"误差百分比）
+需要确认：吸附网格 100 m / 长度 10 m 是否合适；临时关吸附的按键；造价用"万"是否清楚</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-07</strong>：新建。开发者：「开发 AI 现在应该注重道路修建系统」。</li></ul>
+<p>  读 <code>02-road.md</code> §3.5 全节后核实现状：骨架（模式/落点/预览/13 个错误文案/总造价）都在，   <strong>缺的是手感与护栏</strong> —— 吸附无视觉反馈、预览无造价、合法性只拦道路冲突、拆路不通知下游。   ⇒ 本单 P0 吸附可视化 + 实时造价 + 三条新护栏；P1 拆除级联（<code>road_graph.cs:62</code> 的旧 TODO）；P2 Upgrade 可选。   ⚠ 首次<strong>放开 <code>scripts/sim/road/</code> 的两个文件</strong>（只增只加，不改 SoA 与存档），并写死白名单。</p><div class="pager"><a href="prompts-modeling-rebuild-01.html">← 任务：全部建筑重做（15 栋，从零建，不返修）</a><span></span></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-现状-画路的-骨架-在-但-手感-和-护栏-缺">0 · 现状：画路的"骨架"在，但"手感"和"护栏"缺</a><a class="l2" href="#1-开工前置">1 · 开工前置</a><a class="l2" href="#2-p0-a-吸附可视化-这是手感的核心">2 · P0-A：吸附可视化（这是手感的核心）</a><a class="l3" href="#2-1-文档语义-照这个做-别自己发明">2.1 文档语义（照这个做，别自己发明）</a><a class="l3" href="#2-2-交付-scripts-view-roadsnapview-cs-新文件">2.2 交付：scripts/view/RoadSnapView.cs（新文件）</a><a class="l3" href="#2-3-视觉要求">2.3 视觉要求</a><a class="l2" href="#3-p0-b-实时造价-合法性预判">3 · P0-B：实时造价 + 合法性预判</a><a class="l3" href="#3-1-先补-sim-的预估入口-这是本单唯一允许改-sim-的地方">3.1 先补 sim 的预估入口（这是本单唯一允许改 sim 的地方）</a><a class="l3" href="#3-2-合法性五条-3-5-4">3.2 合法性五条（§3.5.4）</a><a class="l3" href="#3-3-交付-scripts-view-roadlegalview-cs-新文件">3.3 交付：scripts/view/RoadLegalView.cs（新文件）</a><a class="l3" href="#3-4-一个必须做的取舍">3.4 一个必须做的取舍</a><a class="l2" href="#4-p1-拆除级联-拆路-面重求-通知下游">4 · P1：拆除级联（拆路 → 面重求 → 通知下游）</a><a class="l3" href="#4-1-现状">4.1 现状</a><a class="l3" href="#4-2-要做的">4.2 要做的</a><a class="l2" href="#5-p2-upgrade-模式-拓宽-换路面">5 · P2：Upgrade 模式（拓宽 / 换路面）</a><a class="l2" href="#6-边界-本单允许碰-sim-但有白名单">6 · 边界（本单允许碰 sim，但有白名单）</a><a class="l2" href="#7-验收-r1-r10">7 · 验收（R1–R10）</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#0-现状">0 现状</a><a class="l2" href="#1-前置">1 前置</a><a class="l2" href="#2-p0-a-吸附可视化-手感核心">2 P0-A 吸附可视化 ⭐ 手感核心</a><a class="l2" href="#3-p0-b-实时造价-合法性">3 P0-B 实时造价 + 合法性</a><a class="l3" href="#3-1-先补-sim-本单唯一允许改-sim-的地方">3.1 先补 sim（本单唯一允许改 sim 的地方）</a><a class="l3" href="#3-2-合法性五条-3-5-4-1">3.2 合法性五条（§3.5.4）</a><a class="l2" href="#4-p1-拆除级联">4 P1 拆除级联</a><a class="l2" href="#5-p2-upgrade-可选-p0-p1-没过不许开">5 P2 Upgrade（可选，P0/P1 没过不许开）</a><a class="l2" href="#6-边界">6 边界</a><a class="l2" href="#7-验收-r1-r10-1">7 验收 R1–R10</a><a class="l2" href="#8-汇报">8 汇报</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>
