@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务：划地与分区（刷子 + 6 类用途 + 长出第一栋楼） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-batch-08.html" title="batch-08 · 场地件库（L1 楼本体之外的"地块上的东西"）">batch-08 · 场地件库（L1 楼本体之外的"地块上的东西"）</a>
+<a href="assets-batch-09.html" title="batch-09 · 桥梁分型（按道路等级 × 跨度 × 跨越对象）">batch-09 · 桥梁分型（按道路等级 × 跨度 × 跨越对象）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-site-parts-01.html" title="派工单 · 场地件库（batch-08 P0 八件）">派工单 · 场地件库（batch-08 P0 八件）</a>
+<a href="prompts-modeling-bridge-01.html" title="派工单 · 桥梁分型（batch-09 P0 四件）">派工单 · 桥梁分型（batch-09 P0 四件）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a>
+<a href="prompts-street-detail-01.html" title="任务：让街区像街区（人行道 + 街区内部 + 地面材质）">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a>
+<a href="prompts-modeling-tree-fix-01.html" title="任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a>
+<a href="prompts-glass-light-01.html" title="任务：玻璃要反光（天空反射 + 材质覆盖）">任务：玻璃要反光（天空反射 + 材质覆盖）</a>
+<a href="prompts-modeling-rebuild-01.html" title="任务：全部建筑重做（15 栋，从零建，不返修）">任务：全部建筑重做（15 栋，从零建，不返修）</a>
+<a href="prompts-modeling-veg-02.html" title="任务：剩下的 5 种行道树 + 灌木 + 农田（沿用国槐已验证的做法）">任务：剩下的 5 种行道树 + 灌木 + 农田（沿用国槐已验证的做法）</a>
+<a href="prompts-road-build-01.html" title="任务：道路修建系统（形态完整 + 纵断面 + 吸附 + 造价/护栏 + 级联）">任务：道路修建系统（形态完整 + 纵断面 + 吸附 + 造价/护栏 + 级联）</a>
+<a href="prompts-road-section-01.html" title="任务：断面自定义（选等级 + 调参数，属性表数据驱动）">任务：断面自定义（选等级 + 调参数，属性表数据驱动）</a>
+<a href="prompts-zoning-ui-01.html" class="on" title="任务：划地与分区（刷子 + 6 类用途 + 长出第一栋楼）">任务：划地与分区（刷子 + 6 类用途 + 长出第一栋楼）</a>
+<a href="prompts-dispatch-modeling-batch.html" title="派工 · 建模线（继续 11 栋 + 子代理并行）">派工 · 建模线（继续 11 栋 + 子代理并行）</a>
+<a href="prompts-dispatch-dev-round.html" title="派工 · 开发线（本轮：只做道路形态完整）">派工 · 开发线（本轮：只做道路形态完整）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="任务-划地与分区-刷子-6-类用途-长出第一栋楼">任务：划地与分区（刷子 + 6 类用途 + 长出第一栋楼）</h1>
+<blockquote><strong>这份是给「开发 AI」的派工单</strong>（C 线）。<br><strong>用法</strong>：<code>===== 开始 =====</code> ~ <code>===== 结束 =====</code> 整段粘给工具，其余部分是给人看的。<br><strong>需求正本</strong>：<code>docs/design/03-zoning.md</code> §2.1（6 类用地）· §3.5.4（三层粒度）·<br><code>13-player-loop.md</code>（「<strong>框选刷区</strong>：拖矩形 / 圆形刷子（半径可调）」）·<br><code>10-presentation.md</code> §（「<strong>片区级刷子，不是单格</strong>（中国式超大街区）」）<br><strong>裁定</strong>：<code>R6</code>（地块由道路围合生成）· <code>R59</code>（属性数据驱动）· <code>R44</code>（状态词）<br><strong>前置</strong>：<strong><code>road-build-01.md</code> 的 P1 必须已完成</strong>（求面接进 <code>RoadSystem.Step</code> 并 <code>Publish("road.block_faces")</code>）。<br>没有那一条，本单没有"面"可刷。</blockquote>
+<hr>
+<h2 id="0-现状-设计写了-实现没做-连-存哪-都没有">0 · 现状：设计写了，实现没做，连"存哪"都没有</h2>
+<p>开发者 2026-12-07 23:46 原话：</p>
+<blockquote>「还有就是建筑摆放逻辑，怎么划地，划分区域貌似没有说，虽然文档里面写了就是道路围城的区域内<br>可以修建小区工业区或者商业区等，但是<strong>实际操作还是没有</strong>，很多功能都是有相关说明，<br>但是<strong>没有 UI 上的实际操作</strong>」</blockquote>
+<p>核实到四件事实：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>事实</th><th>证据</th></tr></thead><tbody><tr><td>1</td><td><strong>设计有写</strong>：框选刷区、片区级刷子、6 类用地</td><td><code>13-player-loop:327</code> · <code>10-presentation:738</code> · <code>03-zoning</code> §2.1</td></tr><tr><td>2</td><td><strong>工具栏是空壳</strong>：所有工具按钮点了只打印一行</td><td><code>Toolbar.cs:161</code> <code>GD.Print("[tool] ", group, ".", tool, "（刷子未实现，B2/B3）")</code></td></tr><tr><td>3</td><td><strong>zoning 三个文件全是空桩</strong>，没有地方存"这块地是住宅"</td><td><code>growth.cs</code> / <code>parcel_subdiv.cs</code> / <code>zoning_system.cs</code> 各 53 行</td></tr><tr><td>4</td><td><strong>围合面能求出来，但没人调用</strong></td><td><code>block_face.cs</code> 有完整 <code>RoadBlockFace{Id, Verts, AreaM2, EdgeSegments}</code>，但生产代码不调</td></tr></tbody></table></div>
+<p>⇒ 所以"划地"这条链是断的：<strong>能算出地块形状 → 没人求 → 没地方存用途 → 没有 UI 去刷</strong>。</p>
+<hr>
+<h2 id="1-前置">1 · 前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj                                        # 0 错
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
+
+# 确认前置单已完成（否则立即停）
+grep -n "road.block_faces" scripts/sim/road/road_graph.cs          # 应不再是 TODO 注释</code></pre>
+<p>⚠ 先存 <code>bench/shots/zoning_before.png</code>（现在的 toolbar + 世界）。</p>
+<hr>
+<h2 id="2-a-段-zoningmap-存-这块地是什么用途">2 · A 段：ZoningMap（存"这块地是什么用途"）</h2>
+<h3 id="2-1-文件归属-不许新增第-4-个文件">2.1 ⚠ 文件归属：不许新增第 4 个文件</h3>
+<p><code>scripts/sim/zoning/</code> 现在 3 个文件 = <strong>DG5 上限</strong>（每系统 ≤3 源文件）。 ⇒ <code>ZoningMap</code> 放进 <strong><code>zoning_system.cs</code></strong>（同文件内 <code>sealed class ZoningMap</code>），<strong>不许新建 <code>zoning_map.cs</code></strong>。</p>
+<h3 id="2-2-数据结构">2.2 数据结构</h3>
+<pre class="code" data-lang="csharp"><code>public sealed class ZoningMap
+{
+    public struct Parcel {
+        public int FaceId;          // 来自 RoadBlockFace.Id（不稳定，见 2.3）
+        public double Cx, Cz;       // 质心（持久匹配用）
+        public double AreaM2;
+        public byte Use;            // 0 未划 / 1 R / 2 B / 3 M / 4 A / 5 U / 6 G
+        public byte SubUse;         // 子类（工业四门类 / 商业四形态）
+        public float Density;       // 紧凑 0.8 / 标准 1.0 / 宽松 1.3（§3.5.4 的"间距档"）
+        public float GreenRatio;    // 25 / 30 / 35 %
+    }
+    public IReadOnlyList&lt;Parcel&gt; All { get; }
+    public bool TrySetUse(int faceId, byte use, byte sub = 0);
+    public int Clear(int faceId);                      // 退回未划
+    public Parcel? At(double x, double z);             // 命中测试（点在多边形内）
+}</code></pre>
+<h3 id="2-3-面-id-不稳定-必须按质心继承用途">2.3 ⚠ 面 id 不稳定 —— 必须按<strong>质心</strong>继承用途</h3>
+<p>改一次路，<code>BlockFaceSolver</code> 会重新编号 ⇒ <strong><code>FaceId</code> 每次都可能变</strong>。 若直接按 id 存，玩家改一条路就全城分区丢失。</p>
+<p>规则（写死）：</p>
+<pre class="code"><code>重新求面后：
+  对每个新面，找旧面里质心距离最小者（≤ 15 m）
+    ├─ 找到 → 继承 Use / SubUse / Density / GreenRatio，FaceId 更新为新 id
+    └─ 没找到 → 视为新面，Use = 0（未划）</code></pre>
+<p>⚠ 质心距离阈值 <strong>15 m 进 config</strong>（<code>config/sim/zoning.json</code> 的 <code>repair.match_radius_m</code>）。 ⚠ 继承后要打印"继承 N 个 / 新增 M 个 / 失效 K 个"，方便玩家发现"我的分区丢了"。</p>
+<h3 id="2-4-6-类用途-03-zoning-2-1-照抄">2.4 6 类用途（03-zoning §2.1，照抄）</h3>
+<div class="tw"><table><thead><tr><th>代码</th><th>值</th><th>名称</th><th>可划</th><th>典型 archetype</th></tr></thead><tbody><tr><td><code>R</code></td><td>1</td><td>居住用地</td><td>✅</td><td><code>vlg_court</code> <code>vlg_house_row</code> <code>county_walkup</code> <code>city_slab</code> <code>city_tower</code></td></tr><tr><td><code>B</code></td><td>2</td><td>商业服务业</td><td>✅</td><td><code>town_shop</code> <code>shop_street</code> <code>mall</code> <code>cbd_office</code></td></tr><tr><td><code>M</code></td><td>3</td><td>工业用地</td><td>✅</td><td><code>factory</code></td></tr><tr><td><code>A</code></td><td>4</td><td>公共管理与公共服务</td><td>✅</td><td><code>school</code> <code>adm_fire</code></td></tr><tr><td><code>U</code></td><td>5</td><td>市政公用设施</td><td>✅</td><td><code>utility_plant</code></td></tr><tr><td><code>G</code></td><td>6</td><td>绿地与广场</td><td>✅</td><td><code>park</code></td></tr><tr><td><strong><code>E</code></strong></td><td>—</td><td><strong>非建设用地</strong></td><td>❌ <strong>禁建</strong></td><td>刷上去要<strong>拒绝</strong>并提示"基本农田，需先办理占补平衡"</td></tr></tbody></table></div>
+<p>⚠ <code>S</code>（道路与交通）也不可划 —— 道路围合面<strong>天然不含道路本身</strong>，所以不需要处理。</p>
+<hr>
+<h2 id="3-b-段-刷子-片区级-不是单格">3 · B 段：刷子（<strong>片区级，不是单格</strong>）</h2>
+<h3 id="3-1-核心语义-文档定的-照做">3.1 核心语义（文档定的，照做）</h3>
+<blockquote><code>10-presentation</code>：「<strong>都是片区级刷子，不是单格</strong>（中国式超大街区）」</blockquote>
+<p>⇒ <strong>刷子扫过的是"面"，不是"格子"</strong>：</p>
+<div class="tw"><table><thead><tr><th>工具</th><th>判定</th></tr></thead><tbody><tr><td><strong>圆形刷</strong>（半径 5–50 m，滚轮调）</td><td>面的<strong>质心</strong>落在圆内 → 选中</td></tr><tr><td><strong>矩形框选</strong>（拖拽）</td><td>面的<strong>质心</strong>落在矩形内 → 选中</td></tr><tr><td>按住 <code>Shift</code></td><td><strong>追加</strong>（不清空已选）</td></tr><tr><td>按住 <code>Ctrl</code></td><td><strong>取消</strong>（从已选中剔除）</td></tr></tbody></table></div>
+<p>⚠ <strong>不许做成"刷子扫过哪里就切一块新地块"</strong> —— 地块只能由道路围合产生（<code>R6</code>）， 刷子只是<strong>给已有面上色</strong>。这是本单最重要的一条边界。</p>
+<h3 id="3-2-视觉">3.2 视觉</h3>
+<ul><li>刷子边界：地面上一圈<strong>虚线圆环</strong>（半径实时），<code>Color(0.35,0.85,0.95)</code>，离地 0.08 m</li><li>选中面：<strong>半透明填充 + 亮色描边</strong>（按用途配色：R 黄 / B 红 / M 紫 / A 蓝 / U 青 / G 绿）</li><li>未划面（调试用）：<strong>细灰描边</strong>，可在 HUD 开关里关掉</li></ul>
+<h3 id="3-3-交付-scripts-view-zoningbrush-cs-新-view-不受-3-文件限制">3.3 交付：scripts/view/ZoningBrush.cs（新，view/ 不受 3 文件限制）</h3>
+<pre class="code" data-lang="csharp"><code>public partial class ZoningBrush : Node3D
+{
+    public enum Mode { Circle, Rect }
+    public Mode Current;
+    public float RadiusM = 15f;
+    public byte PendingUse;
+    public HashSet&lt;int&gt; Selected { get; }      // 本次刷的面 id
+    public void BeginDrag(Vec3 worldPos);
+    public void UpdateDrag(Vec3 worldPos, bool additive, bool subtractive);
+    public int Commit(ZoningMap map);          // 返回实际改了几个面
+}</code></pre>
+<hr>
+<h2 id="4-c-段-用途面板-读-zoningmap-不硬编码">4 · C 段：用途面板（读 ZoningMap，不硬编码）</h2>
+<p>面板放<strong>底部工具栏右侧</strong>（<code>10-presentation</code> 定"所有建与规划的东西在底部"）：</p>
+<pre class="code"><code>┌─ 分区 ───────────────────────────────┐
+│ [R 居住][B 商业][M 工业][A 公共][U 市政][G 绿地]  │
+│ 子类 [无 ▾]   密度 [标准 ▾]  绿地率 [30% ▾]        │
+│ 已选 3 个地块 · 合计 4,820 ㎡                       │
+│ [确认]  [取消]                                      │
+└──────────────────────────────────────┘</code></pre>
+<p>⚠ 6 个用途按钮从 <strong><code>config/sim/zoning.json</code> 的 <code>uses[]</code></strong> 读（<code>R59</code> 的数据驱动原则）：</p>
+<pre class="code" data-lang="json"><code>{ "uses": [ { "code": 1, "key": "R", "label": "居住", "color": "#d9b44a", "buildable": true },
+            { "code": -1, "key": "E", "label": "非建设用地", "buildable": false } ] }</code></pre>
+<p>⚠ <strong>不许把 6 个用途写死成 <code>switch</code></strong>（<code>R59</code>）。加一类用地只需改 config。</p>
+<hr>
+<h2 id="5-d-段-长出第一栋楼-最小闭环">5 · D 段：长出第一栋楼（最小闭环）</h2>
+<h3 id="5-1-只做一件事">5.1 只做一件事</h3>
+<blockquote>刷成 <code>R</code> 的一个面 → <strong>面上出现一栋住宅</strong>（<code>BuildingView</code> 摆），刷 <code>M</code> → 出现厂房。</blockquote>
+<p><strong>不做</strong>（明确划出去，别顺手）：</p>
+<div class="tw"><table><thead><tr><th>不做</th><th>为什么</th></tr></thead><tbody><tr><td>日照间距计算、五种布局原型 P1–P5</td><td><code>03-zoning</code> §3.5 是 B3 的后半，量大</td></tr><tr><td>小区 <code>compound</code>、分期开发</td><td>§3.6</td></tr><tr><td>切分 / 合并 / 扩建</td><td>§3.7</td></tr><tr><td>需求驱动的生长速率（人口/就业）</td><td>B4</td></tr><tr><td>建筑升级 / 废弃</td><td><code>Growth</code> 的活</td></tr></tbody></table></div>
+<h3 id="5-2-摆放规则-硬编码也要简单">5.2 摆放规则（硬编码也要简单）</h3>
+<pre class="code"><code>对一个已划用途的面：
+  1. 按 Use 选 archetype 池（见 §2.4 表），按 level 过滤（村庄期只出 vlg_*，县城期出 county_*）
+  2. 按面的**沿街面宽**（EdgeSegments）算每栋的 frontage，沿街排布（复用 `StreetLayout` 的思路）
+  3. **只放 1 排**，靠街一侧；不放内排（内排是 B3 后半）
+  4. 密度系数影响间距（紧凑 0.8 / 标准 1.0 / 宽松 1.3）
+  5. 面内放不下的面积**留空**（不要硬塞）</code></pre>
+<p>⚠ <strong>archetype 池从 <code>assets/registry.json</code> 读，不写死 id 字符串</strong>（<code>R59</code> 同理）。 ⚠ 缺件（<code>AssetLibrary.TryGet</code> 失败）<strong>不显示，也不占位</strong>（<code>038d28d</code> 已删方块替身）。</p>
+<hr>
+<h2 id="6-不许做">6 · 不许做</h2>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>用刷子<strong>切割/新建</strong>地块</td><td>地块只能由道路围合产生（<code>R6</code>）</td></tr><tr><td>新增 <code>scripts/sim/zoning/*.cs</code> 第 4 个文件</td><td>DG5 上限，<code>ZoningMap</code> 放进 <code>zoning_system.cs</code></td></tr><tr><td>把 6 类用途写死成 <code>switch</code></td><td><code>R59</code> 数据驱动</td></tr><tr><td>把 <code>FaceId</code> 当持久键</td><td>改一次路 id 全变，分区全丢（§2.3）</td></tr><tr><td>顺手做 P1–P5 布局原型 / compound / 生长速率</td><td>那是 B3 后半</td></tr><tr><td>改 <code>road/</code> 的求面算法</td><td>那是 <code>road-build-01</code> 的范围</td></tr><tr><td>改 <code>bench/check_*</code>；新增 <code>.gd</code></td><td>尺子 / <code>R37</code></td></tr></tbody></table></div>
+<p>⚠ 只 <code>git add</code> 自己写的文件。<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 <code>R44</code>：<code>🧪 已实现 · 待验收</code>。</p>
+<hr>
+<h2 id="7-验收-z1-z10">7 · 验收（Z1–Z10）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td><strong>Z1</strong></td><td><code>dotnet build</code> / 断言 / 契约</td><td>0 错；coretest <strong>50 组 0 失败</strong>；契约 9 + 自检 9/9</td></tr><tr><td><strong>Z2</strong></td><td><strong>面能进游戏</strong></td><td>画一圈路（闭合）→ 日志/探针打印"围合出 N 个面"，未划面有细灰描边 → <code>bench/shots/zoning_faces.png</code></td></tr><tr><td><strong>Z3</strong></td><td>⭐ <strong>划区能刷</strong></td><td>圆形刷扫过 2 个面 → 2 个面高亮；确认后变 R 色 → <code>zoning_brush.png</code></td></tr><tr><td><strong>Z4</strong></td><td>⭐ <strong>长出楼</strong></td><td>刷成 R 的面<strong>出现住宅楼</strong>（<code>vlg_court</code> 或 <code>county_walkup</code>，按 level）→ <code>zoning_grew.png</code></td></tr><tr><td><strong>Z5</strong></td><td>用途正确</td><td>M → 厂房、B → 商铺、G → 无建筑（绿地不放楼）。各一张截图或一条日志</td></tr><tr><td><strong>Z6</strong></td><td>⭐ <strong>改路不丢分区</strong></td><td>在已有分区的路网上加一条支路 → 重新求面后，<strong>原有用途全部保留</strong>（打印"继承 N / 新增 M / 失效 K"）</td></tr><tr><td><strong>Z7</strong></td><td>框选 + 加减选</td><td>矩形框选 5 个面；<code>Shift</code> 追加 1 个、<code>Ctrl</code> 剔除 1 个，最终 5 个</td></tr><tr><td><strong>Z8</strong></td><td><code>E</code> 类禁建</td><td>刷到 <code>E</code> 类（基本农田）→ <strong>拒绝</strong>并提示"需先办理占补平衡"，面不变色</td></tr><tr><td><strong>Z9</strong></td><td>用途表数据驱动</td><td>在 <code>config/sim/zoning.json</code> 的 <code>uses[]</code> <strong>加一类</strong>（如 <code>W</code> 仓储）→ <strong>不改 <code>.cs</code></strong> → 面板出现该按钮</td></tr><tr><td><strong>Z10</strong></td><td>没碰边界</td><td><code>git diff --stat</code>：<code>scripts/sim/</code> 只有 <code>zoning/zoning_system.cs</code>；<code>road/</code> 无改动；<code>bench/check_*</code> 无改动</td></tr></tbody></table></div>
+<p>⚠ <strong>Z3 / Z4 / Z6 是本单的目的</strong>。Z6 尤其重要 —— 分区一改路就全丢的话，玩家会疯。</p>
+<hr>
+<h2 id="8-汇报格式">8 · 汇报格式</h2>
+<pre class="code"><code>做了什么：
+  A ZoningMap：Parcel 字段 / 质心继承算法 / 阈值 / 放在哪个文件
+  B 刷子：圆与矩形的判定（质心在范围内）/ 加减选 / 高亮做法
+  C 面板：从哪个 config 读 / 有没有 key 字面量（要能证明没有）
+  D 生长：archetype 池怎么选 / 沿街排布 / 密度系数换算
+     明确没做：P1–P5 / compound / 生长速率 / 升级
+
+产物：文件列表 + 4 张截图（面 / 刷 / 长出楼 / 改路后保留）
+
+验收：Z1…Z10 逐条给数字（Z6 给"继承 N / 新增 M / 失效 K"）
+
+需要确认：
+  - 质心继承阈值 15 m 是否合适（太小改路就丢、太大会串到隔壁面）
+  - 圆刷默认半径 15 m 是否顺手
+  - 面内只放 1 排是否太稀（现在不做内排）</code></pre>
+<p>===== 开始 =====</p>
+<h1 id="任务-城脉-划地与分区-刷子-6-类用途-长出第一栋楼">任务：《城脉》划地与分区（刷子 + 6 类用途 + 长出第一栋楼）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code>　引擎：Godot 4.7.1 mono / .NET 8</p>
+<p><strong>需求正本</strong>：<code>03-zoning.md</code> §2.1（6 类用地）· §3.5.4 · <code>13-player-loop.md</code>（框选刷区）· <code>10-presentation.md</code>（<strong>片区级刷子，不是单格</strong>）。 <strong>前置</strong>：<code>road-build-01.md</code> 的 <strong>P1 必须先完成</strong>（求面接进 <code>RoadSystem.Step</code> 并 <code>Publish("road.block_faces")</code>）。 没那条就没有"面"可刷。</p>
+<h2 id="0-现状-四件事实">0 现状（四件事实）</h2>
+<ol><li>设计<strong>有写</strong>：框选刷区（拖矩形/圆形刷）、片区级刷子、6 类用地</li><li><code>Toolbar.cs:161</code> 所有工具按钮点了只打印 <code>[tool] zoning.R（刷子未实现，B2/B3）</code></li><li><code>zoning/</code> 三个文件都是 53 行空桩，<strong>没有地方存"这块地是住宅"</strong></li><li><code>block_face.cs</code> 能算出 <code>RoadBlockFace{Id, Verts, AreaM2, EdgeSegments}</code>，但<strong>没有生产调用方</strong></li></ol>
+<p>⇒ 链条断在：能算面 → 没人求 → 没地方存 → 没 UI 刷。</p>
+<h2 id="1-前置-1">1 前置</h2>
+<pre class="code" data-lang="bash"><code>dotnet build Chengmai.csproj
+dotnet run --project bench/coretest                                 # 50 组 0 失败
+godot --headless --path . --script res://tools/ContractCheck.cs     # 九条全绿
+godot --headless --path . --script res://tools/ContractCheck.cs -- --self-test
+grep -n "road.block_faces" scripts/sim/road/road_graph.cs          # 不应再是 TODO 注释，否则停</code></pre>
+<p>先存 <code>bench/shots/zoning_before.png</code>。</p>
+<h2 id="2-a-段-zoningmap">2 A 段：ZoningMap</h2>
+<p>⚠ <code>scripts/sim/zoning/</code> 已 3 个文件 = <strong>DG5 上限</strong> ⇒ <code>ZoningMap</code> 放进 <strong><code>zoning_system.cs</code></strong>，不许新建第 4 个。</p>
+<pre class="code" data-lang="csharp"><code>public sealed class ZoningMap
+{
+    public struct Parcel {
+        public int FaceId; public double Cx, Cz; public double AreaM2;
+        public byte Use;        // 0 未划 / 1 R / 2 B / 3 M / 4 A / 5 U / 6 G
+        public byte SubUse; public float Density; public float GreenRatio;
+    }
+    public IReadOnlyList&lt;Parcel&gt; All { get; }
+    public bool TrySetUse(int faceId, byte use, byte sub = 0);
+    public int Clear(int faceId);
+    public Parcel? At(double x, double z);
+}</code></pre>
+<h3 id="2-3-faceid-不稳定-按质心继承">2.3 ⚠ FaceId 不稳定 ⇒ 按<strong>质心</strong>继承</h3>
+<pre class="code" data-lang="text"><code>重新求面后：对每个新面，找旧面里质心距离最小者（≤ 15 m）
+  找到 → 继承 Use/SubUse/Density/GreenRatio，FaceId 更新
+  没找到 → Use = 0</code></pre>
+<p>阈值进 <code>config/sim/zoning.json</code> 的 <code>repair.match_radius_m</code>。 继承后打印 <strong>"继承 N / 新增 M / 失效 K"</strong>。</p>
+<h3 id="2-4-6-类-照-03-zoning-2-1">2.4 6 类（照 03-zoning §2.1）</h3>
+<div class="tw"><table><thead><tr><th>值</th><th>代码</th><th>名称</th><th>可划</th><th>archetype</th></tr></thead><tbody><tr><td>1</td><td>R</td><td>居住</td><td>✅</td><td>vlg_court / vlg_house_row / county_walkup / city_slab / city_tower</td></tr><tr><td>2</td><td>B</td><td>商业</td><td>✅</td><td>town_shop / shop_street / mall / cbd_office</td></tr><tr><td>3</td><td>M</td><td>工业</td><td>✅</td><td>factory</td></tr><tr><td>4</td><td>A</td><td>公共管理</td><td>✅</td><td>school / adm_fire</td></tr><tr><td>5</td><td>U</td><td>市政</td><td>✅</td><td>utility_plant</td></tr><tr><td>6</td><td>G</td><td>绿地</td><td>✅</td><td>park</td></tr><tr><td>—</td><td><strong>E</strong></td><td><strong>非建设用地</strong></td><td>❌ <strong>禁建</strong></td><td>刷上去<strong>拒绝</strong>并提示"需先办理占补平衡"</td></tr></tbody></table></div>
+<h2 id="3-b-段-刷子-片区级-不是单格-1">3 B 段：刷子（<strong>片区级，不是单格</strong>）</h2>
+<blockquote><code>10-presentation</code>：「<strong>都是片区级刷子，不是单格</strong>（中国式超大街区）」</blockquote>
+<div class="tw"><table><thead><tr><th>工具</th><th>判定</th></tr></thead><tbody><tr><td><strong>圆形刷</strong>（半径 5–50，滚轮调）</td><td>面的<strong>质心</strong>在圆内 → 选中</td></tr><tr><td><strong>矩形框选</strong></td><td>面的<strong>质心</strong>在矩形内 → 选中</td></tr><tr><td><code>Shift</code></td><td>追加</td></tr><tr><td><code>Ctrl</code></td><td>剔除</td></tr></tbody></table></div>
+<p>⚠ ⛔ <strong>不许用刷子切割/新建地块</strong> —— 地块只能由道路围合产生（R6），刷子只是<strong>给已有面上色</strong>。</p>
+<p>视觉：虚线圆环（离地 0.08 m，<code>Color(0.35,0.85,0.95)</code>）；选中面半透明填充 + 亮色描边 （R 黄 / B 红 / M 紫 / A 蓝 / U 青 / G 绿）；未划面细灰描边（可在 HUD 关）。</p>
+<p>新建 <code>scripts/view/ZoningBrush.cs</code>：</p>
+<pre class="code" data-lang="csharp"><code>public enum Mode { Circle, Rect }
+public Mode Current; public float RadiusM = 15f; public byte PendingUse;
+public HashSet&lt;int&gt; Selected { get; }
+public void BeginDrag(Vec3 worldPos);
+public void UpdateDrag(Vec3 worldPos, bool additive, bool subtractive);
+public int Commit(ZoningMap map);</code></pre>
+<h2 id="4-c-段-用途面板-底部工具栏右侧">4 C 段：用途面板（底部工具栏右侧）</h2>
+<pre class="code"><code>┌─ 分区 ───────────────────────────────┐
+│ [R居住][B商业][M工业][A公共][U市政][G绿地]      │
+│ 子类 [无 ▾]  密度 [标准 ▾]  绿地率 [30% ▾]     │
+│ 已选 3 个地块 · 合计 4,820 ㎡                    │
+│ [确认] [取消]                                   │
+└─────────────────────────────────────┘</code></pre>
+<p>⚠ 6 个按钮从 <strong><code>config/sim/zoning.json</code> 的 <code>uses[]</code></strong> 读（<code>R59</code>），<strong>不许写死 <code>switch</code></strong>：</p>
+<pre class="code" data-lang="json"><code>{ "uses": [ {"code":1,"key":"R","label":"居住","color":"#d9b44a","buildable":true},
+            {"code":-1,"key":"E","label":"非建设用地","buildable":false} ] }</code></pre>
+<h2 id="5-d-段-长出第一栋楼-最小闭环-1">5 D 段：长出第一栋楼（<strong>最小闭环</strong>）</h2>
+<p><strong>只做</strong>：刷成 R 的面 → 出现住宅；M → 厂房；B → 商铺；G → 无建筑。</p>
+<p><strong>不做</strong>：日照间距、P1–P5 布局原型、compound、分期开发、切分合并、需求驱动生长、升级废弃。</p>
+<p>摆放规则：</p>
+<ol><li>按 Use 从 <strong><code>assets/registry.json</code></strong> 选 archetype 池（<strong>不写死 id</strong>），按 level 过滤</li><li>按面的沿街面宽算 frontage，沿街排布（复用 <code>StreetLayout</code> 思路）</li><li><strong>只放 1 排</strong>（内排是 B3 后半）</li><li>密度系数影响间距（0.8 / 1.0 / 1.3）</li><li>放不下的面积<strong>留空</strong>，不硬塞</li></ol>
+<p>⚠ 缺件不显示也不占位（<code>038d28d</code> 已删方块替身）。</p>
+<h2 id="6-不许做-1">6 不许做</h2>
+<ul><li>用刷子切割/新建地块（R6）</li><li>新增 <code>scripts/sim/zoning/*.cs</code> 第 4 个文件（DG5）</li><li>把 6 类用途写死成 <code>switch</code>（R59）</li><li>把 <code>FaceId</code> 当持久键（改路就全丢）</li><li>顺手做 P1–P5 / compound / 生长速率</li><li>改 <code>road/</code> 求面算法；改 <code>bench/check_*</code>；新增 <code>.gd</code></li></ul>
+<p>⚠ 只 <code>git add</code> 自己写的文件；<strong>这轮结束请 commit</strong>。 ⚠ 状态词按 R44：<code>🧪 已实现 · 待验收</code>。</p>
+<h2 id="7-验收-z1-z10-1">7 验收 Z1–Z10</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>项</th><th>判据</th></tr></thead><tbody><tr><td>Z1</td><td>build/断言/契约</td><td>0 错；coretest <strong>50 组 0 失败</strong>；契约 9 + 自检 9/9</td></tr><tr><td>Z2</td><td><strong>面能进游戏</strong></td><td>画闭合路 → 打印"围合出 N 个面"，未划面细灰描边 → <code>zoning_faces.png</code></td></tr><tr><td><strong>Z3</strong></td><td>⭐ <strong>划区能刷</strong></td><td>圆刷扫过 2 个面 → 2 个高亮；确认后变 R 色 → <code>zoning_brush.png</code></td></tr><tr><td><strong>Z4</strong></td><td>⭐ <strong>长出楼</strong></td><td>R 面出现住宅楼 → <code>zoning_grew.png</code></td></tr><tr><td>Z5</td><td>用途正确</td><td>M→厂房 / B→商铺 / G→无建筑</td></tr><tr><td><strong>Z6</strong></td><td>⭐ <strong>改路不丢分区</strong></td><td>加一条支路 → 重新求面后用途<strong>全部保留</strong>（打印"继承 N/新增 M/失效 K"）</td></tr><tr><td>Z7</td><td>框选与加减选</td><td>框选 5 面，Shift 追加 1、Ctrl 剔除 1，最终 5</td></tr><tr><td>Z8</td><td><code>E</code> 禁建</td><td>刷 E → 拒绝 + 提示，面不变色</td></tr><tr><td>Z9</td><td>用途数据驱动</td><td>config 的 <code>uses[]</code> 加一类（如 W 仓储）→ <strong>不改 .cs</strong> → 面板出现按钮</td></tr><tr><td>Z10</td><td>没碰边界</td><td><code>scripts/sim/</code> 只有 <code>zoning_system.cs</code>；<code>road/</code> 无改动；<code>bench/check_*</code> 无改动</td></tr></tbody></table></div>
+<p>⚠ <strong>Z3 / Z4 / Z6 是目的；Z6 尤其重要</strong>（一改路分区就全丢，玩家会疯）。</p>
+<h2 id="8-汇报">8 汇报</h2>
+<pre class="code"><code>做了什么：
+  A ZoningMap：Parcel 字段 / 质心继承算法与阈值 / 放在哪个文件
+  B 刷子：圆与矩形判定 / 加减选 / 高亮做法
+  C 面板：从哪个 config 读 / 有无 key 字面量（要证明没有）
+  D 生长：archetype 池怎么选 / 沿街排布 / 密度换算 / 明确没做哪些
+产物：文件列表 + 4 张截图
+验收：Z1…Z10（Z6 给"继承 N/新增 M/失效 K"）
+需要确认：质心阈值 15 m / 圆刷默认 15 m / 面内只放 1 排是否太稀</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-07（深夜）</strong>：新建。开发者：「怎么划地，划分区域貌似没有说……文档里写了道路围城的区域内可以修建</li></ul>
+<p>  小区工业区或商业区，但实际操作还是没有，很多功能都有相关说明，但没有 UI 上的实际操作」。   核实：设计其实有写（<code>13-player-loop:327</code> 框选刷区 / <code>10-presentation:738</code> 片区级刷子 / <code>03-zoning</code> §2.1 六类），   但 <code>Toolbar.cs:161</code> 的工具按钮<strong>只打印一行日志</strong>、<code>zoning/</code> 三文件<strong>全是空桩</strong>、   <code>block_face</code> 求出的面<strong>没有生产调用方</strong> ⇒ 链条整段是断的。   ⇒ 本单补最小闭环：<code>ZoningMap</code>（含<strong>质心继承</strong>解决 FaceId 不稳定）+ 片区级刷子 + 6 类用途面板 + 长出第一栋楼；   <strong>明确划出</strong> P1–P5 布局原型 / compound / 生长速率 / 升级废弃（B3 后半）。</p><div class="pager"><a href="prompts-road-section-01.html">← 任务：断面自定义（选等级 + 调参数，属性表数据驱动）</a><a href="prompts-dispatch-modeling-batch.html">派工 · 建模线（继续 11 栋 + 子代理并行） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-现状-设计写了-实现没做-连-存哪-都没有">0 · 现状：设计写了，实现没做，连"存哪"都没有</a><a class="l2" href="#1-前置">1 · 前置</a><a class="l2" href="#2-a-段-zoningmap-存-这块地是什么用途">2 · A 段：ZoningMap（存"这块地是什么用途"）</a><a class="l3" href="#2-1-文件归属-不许新增第-4-个文件">2.1 ⚠ 文件归属：不许新增第 4 个文件</a><a class="l3" href="#2-2-数据结构">2.2 数据结构</a><a class="l3" href="#2-3-面-id-不稳定-必须按质心继承用途">2.3 ⚠ 面 id 不稳定 —— 必须按质心继承用途</a><a class="l3" href="#2-4-6-类用途-03-zoning-2-1-照抄">2.4 6 类用途（03-zoning §2.1，照抄）</a><a class="l2" href="#3-b-段-刷子-片区级-不是单格">3 · B 段：刷子（片区级，不是单格）</a><a class="l3" href="#3-1-核心语义-文档定的-照做">3.1 核心语义（文档定的，照做）</a><a class="l3" href="#3-2-视觉">3.2 视觉</a><a class="l3" href="#3-3-交付-scripts-view-zoningbrush-cs-新-view-不受-3-文件限制">3.3 交付：scripts/view/ZoningBrush.cs（新，view/ 不</a><a class="l2" href="#4-c-段-用途面板-读-zoningmap-不硬编码">4 · C 段：用途面板（读 ZoningMap，不硬编码）</a><a class="l2" href="#5-d-段-长出第一栋楼-最小闭环">5 · D 段：长出第一栋楼（最小闭环）</a><a class="l3" href="#5-1-只做一件事">5.1 只做一件事</a><a class="l3" href="#5-2-摆放规则-硬编码也要简单">5.2 摆放规则（硬编码也要简单）</a><a class="l2" href="#6-不许做">6 · 不许做</a><a class="l2" href="#7-验收-z1-z10">7 · 验收（Z1–Z10）</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#0-现状-四件事实">0 现状（四件事实）</a><a class="l2" href="#1-前置-1">1 前置</a><a class="l2" href="#2-a-段-zoningmap">2 A 段：ZoningMap</a><a class="l3" href="#2-3-faceid-不稳定-按质心继承">2.3 ⚠ FaceId 不稳定 ⇒ 按质心继承</a><a class="l3" href="#2-4-6-类-照-03-zoning-2-1">2.4 6 类（照 03-zoning §2.1）</a><a class="l2" href="#3-b-段-刷子-片区级-不是单格-1">3 B 段：刷子（片区级，不是单格）</a><a class="l2" href="#4-c-段-用途面板-底部工具栏右侧">4 C 段：用途面板（底部工具栏右侧）</a><a class="l2" href="#5-d-段-长出第一栋楼-最小闭环-1">5 D 段：长出第一栋楼（最小闭环）</a><a class="l2" href="#6-不许做-1">6 不许做</a><a class="l2" href="#7-验收-z1-z10-1">7 验收 Z1–Z10</a><a class="l2" href="#8-汇报">8 汇报</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>
