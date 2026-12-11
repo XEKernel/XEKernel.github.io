@@ -134,6 +134,10 @@
 <a href="prompts-dispatch-modeling-site-bridge.html" title="派工 · 建模线（场地件 + 桥型，子代理并行）">派工 · 建模线（场地件 + 桥型，子代理并行）</a>
 <a href="prompts-dispatch-modeling-p1.html" title="派工 · 建模 P1（入库收尾 + P1 资产 + 剥场地）">派工 · 建模 P1（入库收尾 + P1 资产 + 剥场地）</a>
 <a href="prompts-zoning-ui-01.html" title="派工 · 划地：能刷、能长楼、带场地（Z 系列）">派工 · 划地：能刷、能长楼、带场地（Z 系列）</a>
+<a href="prompts-dispatch-assets-redo-02.html" title="派工 · 资产返工第二轮（形态错 + 材质平 + 设备未独立）">派工 · 资产返工第二轮（形态错 + 材质平 + 设备未独立）</a>
+<a href="prompts-asset-material-01.html" title="派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」">派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」</a>
+<a href="prompts-dispatch-signage-interior.html" title="派工 · 去字 + 内景板（招牌只留结构）">派工 · 去字 + 内景板（招牌只留结构）</a>
+<a href="prompts-signage-glass-01.html" title="派工 · 招牌文字生成 + 玻璃/内景 + 天空结构">派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a>
 <a href="prompts-modeling-rest-01.html" class="on" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
 <a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
 <a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
@@ -205,7 +209,7 @@ python bench/check_realism.py</code></pre>
 <p>  没有它们，"城市在长"这件事只能靠塔吊一个动作表达</p>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-12-06 11:50</strong>：新建（A 住宅 3 + B 植被 + C 配套）。</li><li><strong>2026-12-06 12:15</strong>：补 <strong>D 段工程机械 8 台</strong>（<code>batch-07</code>）；说明本轮不做 <code>batch-06</code> 自然植被；</li></ul>
-<p>  B1 与 D 段各自单独交等确认。</p><div class="pager"><a href="prompts-zoning-ui-01.html">← 派工 · 划地：能刷、能长楼、带场地（Z 系列）</a><a href="prompts-camera-fix-01.html">🎥 相机手感修复单 · 速度与惯性（R50） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-已交付-一个顶点都不要再动">0 · 已交付（一个顶点都不要再动）</a><a class="l2" href="#1-本轮清单-顺序固定-一件一件交">1 · 本轮清单（顺序固定，一件一件交）</a><a class="l3" href="#a-段-住宅-3-栋">A 段 · 住宅 3 栋</a><a class="l3" href="#b-段-植被-先做一棵验风格">B 段 · 植被（先做一棵验风格）</a><a class="l3" href="#c-段-小区配套组-7-件">C 段 · 小区配套组 7 件</a><a class="l3" href="#d-段-工程机械-8-台-新增-p0-优先">D 段 · 工程机械 8 台（新增，P0 优先）</a><a class="l2" href="#2-住宅三栋-沿用-r52-的分层做法">2 · 住宅三栋：沿用 R52 的分层做法</a><a class="l2" href="#3-树-不许是-一个球">3 · 树：不许是"一个球"</a><a class="l2" href="#4-工程机械-三个硬要求-batch-07">4 · 工程机械：三个硬要求（batch-07）</a><a class="l2" href="#5-材质与干净基准-同前">5 · 材质与干净基准（同前）</a><a class="l2" href="#6-预览-同管线">6 · 预览（同管线）</a><a class="l2" href="#7-交付清单-每件">7 · 交付清单（每件）</a><a class="l2" href="#8-验收">8 · 验收</a><a class="l2" href="#9-禁止">9 · 禁止</a><a class="l2" href="#10-汇报-每件一次">10 · 汇报（每件一次）</a><a class="l2" href="#附-本轮为什么是这四段-给开发者">附：本轮为什么是这四段（给开发者）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  B1 与 D 段各自单独交等确认。</p><div class="pager"><a href="prompts-signage-glass-01.html">← 派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a><a href="prompts-camera-fix-01.html">🎥 相机手感修复单 · 速度与惯性（R50） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-已交付-一个顶点都不要再动">0 · 已交付（一个顶点都不要再动）</a><a class="l2" href="#1-本轮清单-顺序固定-一件一件交">1 · 本轮清单（顺序固定，一件一件交）</a><a class="l3" href="#a-段-住宅-3-栋">A 段 · 住宅 3 栋</a><a class="l3" href="#b-段-植被-先做一棵验风格">B 段 · 植被（先做一棵验风格）</a><a class="l3" href="#c-段-小区配套组-7-件">C 段 · 小区配套组 7 件</a><a class="l3" href="#d-段-工程机械-8-台-新增-p0-优先">D 段 · 工程机械 8 台（新增，P0 优先）</a><a class="l2" href="#2-住宅三栋-沿用-r52-的分层做法">2 · 住宅三栋：沿用 R52 的分层做法</a><a class="l2" href="#3-树-不许是-一个球">3 · 树：不许是"一个球"</a><a class="l2" href="#4-工程机械-三个硬要求-batch-07">4 · 工程机械：三个硬要求（batch-07）</a><a class="l2" href="#5-材质与干净基准-同前">5 · 材质与干净基准（同前）</a><a class="l2" href="#6-预览-同管线">6 · 预览（同管线）</a><a class="l2" href="#7-交付清单-每件">7 · 交付清单（每件）</a><a class="l2" href="#8-验收">8 · 验收</a><a class="l2" href="#9-禁止">9 · 禁止</a><a class="l2" href="#10-汇报-每件一次">10 · 汇报（每件一次）</a><a class="l2" href="#附-本轮为什么是这四段-给开发者">附：本轮为什么是这四段（给开发者）</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>
