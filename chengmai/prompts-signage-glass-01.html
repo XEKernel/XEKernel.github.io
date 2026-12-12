@@ -138,6 +138,8 @@
 <a href="prompts-asset-material-01.html" title="派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」">派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」</a>
 <a href="prompts-dispatch-signage-interior.html" title="派工 · 去字 + 内景板（招牌只留结构）">派工 · 去字 + 内景板（招牌只留结构）</a>
 <a href="prompts-signage-glass-01.html" class="on" title="派工 · 招牌文字生成 + 玻璃/内景 + 天空结构">派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a>
+<a href="prompts-signage-glass-fix-01.html" title="派工 · 招牌与玻璃收口（R72–R76）">派工 · 招牌与玻璃收口（R72–R76）</a>
+<a href="prompts-assets-sign-strip-01.html" title="派工 · 招牌贴图残余（两件 · 小单）">派工 · 招牌贴图残余（两件 · 小单）</a>
 <a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
 <a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
 <a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
@@ -154,7 +156,7 @@
 <a href="prompts-dispatch-modeling-batch.html" title="派工 · 建模线（继续 11 栋 + 子代理并行）">派工 · 建模线（继续 11 栋 + 子代理并行）</a>
 <a href="prompts-dispatch-dev-round.html" title="派工 · 开发线（本轮：只做道路形态完整）">派工 · 开发线（本轮：只做道路形态完整）</a></nav>
   <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="派工-招牌文字生成-玻璃-内景-天空结构">派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</h1>
-<blockquote>交给：<strong>开发 AI</strong>（TRAE SOLO / opencode）<br>依据：<strong>R67</strong>（招牌文字运行时生成）· <strong>R68</strong>（玻璃深色半透 + 内景 + 天空结构）· <code>18-signage.md</code> §四 / §16<br>⚠ <strong>顺序</strong>：先做完 <code>asset-material-01.md</code>（它也改 <code>AssetLibrary</code> / <code>TerrainView</code>），再粘本单</blockquote>
+<blockquote>交给：<strong>开发 AI</strong>（TRAE SOLO / opencode）<br>依据：<strong>R67</strong>（招牌文字运行时生成）· <strong>R68</strong>（玻璃深色半透 + 内景 + 天空结构）· <code>18-signage.md</code> §四 / §3.1 / §3.3（<strong>该篇没有 §16，旧单笔误</strong>）<br>⚠ <strong>顺序</strong>：先做完 <code>asset-material-01.md</code>（它也改 <code>AssetLibrary</code> / <code>TerrainView</code>），再粘本单</blockquote>
 <hr>
 <p>===== 开始 =====</p>
 <h1 id="任务-把-字-和-房间-接进世界-并让玻璃真的会反光">任务：把"字"和"房间"接进世界，并让玻璃真的会反光</h1>
@@ -187,7 +189,7 @@ m.CullMode         = BaseMaterial3D.CullModeEnum.Back;</code></pre>
   "kind": "shop", "lightbox": true }</code></pre>
 <p><code>kind ∈ {shop, street, unit, station, site}</code>。</p>
 <h3 id="3-2-生成规则-必须可复现">3.2 生成规则（<strong>必须可复现</strong>）</h3>
-<ul><li>种子 = <code>hash(archetype_id, world_pos_quantized, instance_seed)</code> ⇒ <strong>同位置同名字，存档前后一致</strong></li><li>规则取自 <code>18-signage.md</code> §16（<strong>别自创</strong>）：</li><li><code>shop</code>：<strong>吉祥字 + 行业词 + 序号</strong>（如「鑫源超市」「家家福便利店」）</li><li><code>street</code>：<strong>方位 + 数字</strong>（如「经一路」「纬三路」「东三环」）</li><li><code>unit</code>：<code>N 单元</code> / <code>N 号楼</code></li><li><code>station</code>：<code>XX 站</code>（沿用 18 篇的地名派生）</li><li><code>site</code>：价格牌（<code>92# 7.85</code> 这类，<strong>数字可变</strong>）</li><li>⚠ <strong>字必须存进存档</strong>（<code>18-signage</code>：<code>named_by</code> 区分自动/玩家），读档<strong>不许重算</strong></li></ul>
+<ul><li>种子 = <code>hash(archetype_id, world_pos_quantized, instance_seed)</code> ⇒ <strong>同位置同名字，存档前后一致</strong></li><li>规则取自 <code>18-signage.md</code> §3.1（结构）/ §3.3（专名五类）（<strong>别自创</strong>）：</li><li><code>shop</code>：<strong>吉祥字 + 行业词 + 序号</strong>（如「鑫源超市」「家家福便利店」）</li><li><code>street</code>：<strong>方位 + 数字</strong>（如「经一路」「纬三路」「东三环」）</li><li><code>unit</code>：<code>N 单元</code> / <code>N 号楼</code></li><li><code>station</code>：<code>XX 站</code>（沿用 18 篇的地名派生）</li><li><code>site</code>：价格牌（<code>92# 7.85</code> 这类，<strong>数字可变</strong>）</li><li>⚠ <strong>字必须存进存档</strong>（<code>18-signage</code>：<code>named_by</code> 区分自动/玩家），读档<strong>不许重算</strong></li></ul>
 <p>  —— 否则同一个档两次打开店名不同。</p>
 <h3 id="3-3-渲染">3.3 渲染</h3>
 <ul><li>P0 用 <strong><code>Label3D</code></strong>：贴在 <code>pos + facing × 0.01 m</code>，<code>Font</code> 用项目字体，<code>NoDepthTest=false</code>，</li></ul>
@@ -217,7 +219,7 @@ m.CullMode         = BaseMaterial3D.CullModeEnum.Back;</code></pre>
 <hr>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-12-11</strong>：新建。起因：开发者「牌子是随机生成的，不是建模预先建好的」「玻璃反射还是看不出来」</li></ul>
-<p>  「玻璃是黑色反光，还能透出建筑内景，晚上灯光也会更自然」。   ⭐ 实测发现"看不出反射"的根因<strong>不是材质参数</strong>，而是 <code>ProceduralSkyMaterial</code> 两段纯色 ——   <strong>镜子里没有云和太阳，反射出来只能是平色</strong>。所以 A 段（天空）排在最前。</p><div class="pager"><a href="prompts-dispatch-signage-interior.html">← 派工 · 去字 + 内景板（招牌只留结构）</a><a href="prompts-modeling-rest-01.html">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-现状-三条实测">0 · 现状（三条实测）</a><a class="l2" href="#1-a-段-天空换成带结构的环境-先做-其它三段都靠它">1 · A 段：天空换成带结构的环境（先做，其它三段都靠它）</a><a class="l2" href="#2-b-段-玻璃改深色半透-内景板">2 · B 段：玻璃改深色半透 + 内景板</a><a class="l2" href="#3-c-段-signagelayer-文字生成">3 · C 段：SignageLayer（文字生成）</a><a class="l3" href="#3-1-数据来源">3.1 数据来源</a><a class="l3" href="#3-2-生成规则-必须可复现">3.2 生成规则（必须可复现）</a><a class="l3" href="#3-3-渲染">3.3 渲染</a><a class="l3" href="#3-4-与资产的关系">3.4 与资产的关系</a><a class="l2" href="#4-d-段-撤人物">4 · D 段：撤人物</a><a class="l2" href="#5-不许做">5 · 不许做</a><a class="l2" href="#6-验收-s1-s9">6 · 验收（S1–S9）</a><a class="l2" href="#7-边界">7 · 边界</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  「玻璃是黑色反光，还能透出建筑内景，晚上灯光也会更自然」。   ⭐ 实测发现"看不出反射"的根因<strong>不是材质参数</strong>，而是 <code>ProceduralSkyMaterial</code> 两段纯色 ——   <strong>镜子里没有云和太阳，反射出来只能是平色</strong>。所以 A 段（天空）排在最前。</p><div class="pager"><a href="prompts-dispatch-signage-interior.html">← 派工 · 去字 + 内景板（招牌只留结构）</a><a href="prompts-signage-glass-fix-01.html">派工 · 招牌与玻璃收口（R72–R76） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-现状-三条实测">0 · 现状（三条实测）</a><a class="l2" href="#1-a-段-天空换成带结构的环境-先做-其它三段都靠它">1 · A 段：天空换成带结构的环境（先做，其它三段都靠它）</a><a class="l2" href="#2-b-段-玻璃改深色半透-内景板">2 · B 段：玻璃改深色半透 + 内景板</a><a class="l2" href="#3-c-段-signagelayer-文字生成">3 · C 段：SignageLayer（文字生成）</a><a class="l3" href="#3-1-数据来源">3.1 数据来源</a><a class="l3" href="#3-2-生成规则-必须可复现">3.2 生成规则（必须可复现）</a><a class="l3" href="#3-3-渲染">3.3 渲染</a><a class="l3" href="#3-4-与资产的关系">3.4 与资产的关系</a><a class="l2" href="#4-d-段-撤人物">4 · D 段：撤人物</a><a class="l2" href="#5-不许做">5 · 不许做</a><a class="l2" href="#6-验收-s1-s9">6 · 验收（S1–S9）</a><a class="l2" href="#7-边界">7 · 边界</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

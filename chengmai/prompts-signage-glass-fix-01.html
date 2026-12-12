@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>派工 · 招牌与玻璃收口（R72–R76） — 城脉文档</title>
+<meta name="theme-color" content="#12161c">
+<link rel="stylesheet" href="docs.css">
+</head><body>
+<div class="top">
+  <a class="brand" href="index.html"><em></em>城脉 · 文档</a>
+  <span class="sub">City Veins / 中国城市模拟 · 设计文档</span>
+  <div class="right">
+    <a href="../index.html">← 返回主页</a>
+    <a href="https://github.com/XEKernel/City-Veins" target="_blank" rel="noopener">源码</a>
+  </div>
+</div>
+<div class="shell">
+  <nav class="nav"><div class="grp">总览</div>
+<a href="进度.html">📊 开发进度</a>
+<div class="grp">入门</div>
+<a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
+<a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
+<a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
+<div class="grp">立法与裁定</div>
+<a href="design-00-constitution.html" title="00 · v2 宪法">00 · v2 宪法</a>
+<a href="decisions.html" title="v2 裁定记录">v2 裁定记录</a>
+<a href="design-system-boundaries.html" title="8 系统边界表（B0 核心交付物）">8 系统边界表（B0 核心交付物）</a>
+<div class="grp">系统设计</div>
+<a href="design-01-playable-definition.html" title="[迁移] 来源说明">[迁移] 来源说明</a>
+<a href="design-02-road.html" title="02 · 路网与地块：三表、围合面、可达性">02 · 路网与地块：三表、围合面、可达性</a>
+<a href="design-03-zoning.html" title="03 · 分区与生长：用地分类、小区、容积率、生长与废弃">03 · 分区与生长：用地分类、小区、容积率、生长与废弃</a>
+<a href="design-04-population.html" title="04 · 人口与家庭：三层、迁徙、流动人口与外出务工">04 · 人口与家庭：三层、迁徙、流动人口与外出务工</a>
+<a href="design-05-employment.html" title="05 · 就业与产能：岗位匹配、建材供应链、资源与技改">05 · 就业与产能：岗位匹配、建材供应链、资源与技改</a>
+<a href="design-06-finance-land.html" title="06 · 财政与土地：地价、收储出让、税、债务">06 · 财政与土地：地价、收储出让、税、债务</a>
+<a href="design-07-services.html" title="07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）">07 · 公共服务与市政：学区（R3）+ 水电气网络（容量法）</a>
+<a href="design-08-traffic.html" title="08 · 交通流：三层模型、时段系数、分层路网、LOD">08 · 交通流：三层模型、时段系数、分层路网、LOD</a>
+<a href="design-09-core-tick.html" title="09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约">09 · 时钟与装配：时间尺度、日历、日内时段、Tick 顺序、存档契约</a>
+<a href="design-10-presentation.html" title="10 · 表现层：视觉基准、资产管线、UI 与音效">10 · 表现层：视觉基准、资产管线、UI 与音效</a>
+<a href="design-13-player-loop.html" title="13 · 玩家循环与游戏逻辑：怎么转起来">13 · 玩家循环与游戏逻辑：怎么转起来</a>
+<a href="design-20-economy.html" title="20 · 经济循环与产业结构">20 · 经济循环与产业结构</a>
+<a href="design-21-inspect.html" title="21 · 对象详情与问题定位">21 · 对象详情与问题定位</a>
+<a href="design-22-ui-screens.html" title="22 · 界面清单与规格">22 · 界面清单与规格</a>
+<a href="design-23-construction.html" title="23 · 规划 / 模拟双模式与施工周期">23 · 规划 / 模拟双模式与施工周期</a>
+<a href="design-24-ui-system.html" title="24 · UI 系统规范：缩放、组件、动效、状态">24 · UI 系统规范：缩放、组件、动效、状态</a>
+<a href="design-25-cost.html" title="25 · 造价、材料消耗与运维成本">25 · 造价、材料消耗与运维成本</a>
+<a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
+<a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
+<a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<div class="grp">规模与特色</div>
+<a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
+<a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
+<div class="grp">资产与建模</div>
+<a href="design-15-model-inventory.html" title="15 · 资产全集：要建什么、多少、什么顺序">15 · 资产全集：要建什么、多少、什么顺序</a>
+<a href="design-14-model-prompts.html" title="14 · AI 建模提示词规范（中国建筑）">14 · AI 建模提示词规范（中国建筑）</a>
+<a href="design-17-asset-layers.html" title="17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化">17 · 资产分层：本体 / 模块 / 摆件 / 贴花 / 程序化</a>
+<a href="design-18-signage.html" title="18 · 标志与路名：自动生成、可改、动态渲染">18 · 标志与路名：自动生成、可改、动态渲染</a>
+<a href="assets-realism-spec.html" title="写实基线（R-Spec）— 什么是"写实"，怎么验收">写实基线（R-Spec）— 什么是"写实"，怎么验收</a>
+<a href="assets-modeling-brief.html" title="建模组工作总纲（2026-11-24 重写）">建模组工作总纲（2026-11-24 重写）</a>
+<a href="assets-batch-01.html" title="第一批模型清单与提示词（交付给建模组）">第一批模型清单与提示词（交付给建模组）</a>
+<a href="assets-batch-01-fix.html" title="第一批返修单（8 个模型）">第一批返修单（8 个模型）</a>
+<a href="assets-batch-02.html" title="第二批模型清单与提示词（道路 / 车辆 / 标识）">第二批模型清单与提示词（道路 / 车辆 / 标识）</a>
+<a href="assets-batch-03.html" title="第三批模型清单（道路附属 + 村庄路面）">第三批模型清单（道路附属 + 村庄路面）</a>
+<a href="assets-batch-04.html" title="第四批 · 现代小区与高层住宅（规格正本）">第四批 · 现代小区与高层住宅（规格正本）</a>
+<a href="assets-batch-05.html" title="第五批 · 植被与绿化（规格正本）">第五批 · 植被与绿化（规格正本）</a>
+<a href="assets-batch-06.html" title="第六批 · 自然植被与树木生长（规格正本）">第六批 · 自然植被与树木生长（规格正本）</a>
+<a href="assets-batch-07.html" title="第七批 · 施工机械（P0 八台）">第七批 · 施工机械（P0 八台）</a>
+<a href="assets-batch-08.html" title="batch-08 · 场地件库（L1 楼本体之外的"地块上的东西"）">batch-08 · 场地件库（L1 楼本体之外的"地块上的东西"）</a>
+<a href="assets-batch-09.html" title="batch-09 · 桥梁分型（按道路等级 × 跨度 × 跨越对象）">batch-09 · 桥梁分型（按道路等级 × 跨度 × 跨越对象）</a>
+<a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
+<a href="assets-agent-plan.html" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
+<div class="grp">计划与纪律</div>
+<a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
+<a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
+<a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
+<a href="handoff.html" title="交接单（HANDOFF）">交接单（HANDOFF）</a>
+<a href="agents.html" title="v2 子代理协作规范">v2 子代理协作规范</a>
+<a href="glossary.html" title="术语表">术语表</a>
+<a href="credits-and-outsourcing.html" title="署名与外包协作（2026-11-17 建）">署名与外包协作（2026-11-17 建）</a>
+<div class="grp">数据契约卡</div>
+<a href="contracts-employment.html" title="契约卡 · 岗位与产能（employment）">契约卡 · 岗位与产能（employment）</a>
+<a href="contracts-finance.html" title="契约卡 · 财政与土地（finance）">契约卡 · 财政与土地（finance）</a>
+<a href="contracts-index.html" title="契约卡（docs/contracts/）">契约卡（docs/contracts/）</a>
+<a href="contracts-population.html" title="契约卡 · 人口与家庭（population）">契约卡 · 人口与家庭（population）</a>
+<a href="contracts-road.html" title="契约卡 · 路网（road）">契约卡 · 路网（road）</a>
+<a href="contracts-services.html" title="契约卡 · 公共服务（services）">契约卡 · 公共服务（services）</a>
+<a href="contracts-traffic.html" title="契约卡 · 交通流（traffic）">契约卡 · 交通流（traffic）</a>
+<a href="contracts-utility.html" title="契约卡 · 市政（utility）">契约卡 · 市政（utility）</a>
+<a href="contracts-zoning.html" title="契约卡 · 分区与生长（zoning）">契约卡 · 分区与生长（zoning）</a>
+<div class="grp">审查与报告</div>
+<a href="reports-2026-11-15-缺口审查.html" title="2026-11-15 · v2 缺口审查报告">2026-11-15 · v2 缺口审查报告</a>
+<a href="reports-2026-11-21-引擎选型评估.html" title="2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？">2026-11-21 引擎选型评估：Godot 能否胜任？要不要考虑 Unity / 虚幻？</a>
+<a href="reports-2026-11-21-文档复查.html" title="2026-11-21 文档复查：冲突 / 疏漏 / 不合理">2026-11-21 文档复查：冲突 / 疏漏 / 不合理</a>
+<a href="reports-2026-11-22-B1开场.html" title="B1 开场记录 · core/ 五文件（2026-11-22）">B1 开场记录 · core/ 五文件（2026-11-22）</a>
+<a href="reports-2026-11-22-UI现状与主题接线.html" title="UI 现状核对与主题接线（2026-11-22）">UI 现状核对与主题接线（2026-11-22）</a>
+<a href="reports-2026-11-22-台账收口.html" title="台账收口：111 条特色里，本体到底能装多少（2026-11-22）">台账收口：111 条特色里，本体到底能装多少（2026-11-22）</a>
+<a href="reports-2026-11-22-渲染层选型-WebUI评估.html" title="渲染层选型：要不要把渲染换成 WebUI（Three.js）">渲染层选型：要不要把渲染换成 WebUI（Three.js）</a>
+<a href="reports-2026-11-22-语言策略.html" title="语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）">语言策略：C# 够不够？要不要 Rust / 混合？（2026-11-22）</a>
+<a href="reports-2026-11-23-第一批模型验收.html" title="第一批模型验收（2026-11-23）">第一批模型验收（2026-11-23）</a>
+<a href="reports-2026-11-28-建路原型验证.html" title="建路原型验证：直线 / 曲线 / 高架 / 隧道">建路原型验证：直线 / 曲线 / 高架 / 隧道</a>
+<a href="reports-2026-11-28-道路系统B2.html" title="道路系统 · B2 主体（T1–T8）实施报告">道路系统 · B2 主体（T1–T8）实施报告</a>
+<a href="reports-2026-11-29-道路系统T17走廊.html" title="道路系统 · T17 走廊（corridor / band）">道路系统 · T17 走廊（corridor / band）</a>
+<a href="reports-2026-11-29-道路系统T9-T11.html" title="道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）">道路系统 · T9–T11 报告（可达性场 / 急弯与 Bend / Lv2 车道连接）</a>
+<a href="reports-2026-11-29-道路系统收尾.html" title="道路系统 · 阶段收尾对表（A1）">道路系统 · 阶段收尾对表（A1）</a>
+<a href="reports-2026-12-05-代码量与检索方案.html" title="CS1 代码量统计 · 城脉规模定位 · 文档检索方案">CS1 代码量统计 · 城脉规模定位 · 文档检索方案</a>
+<a href="reports-2026-12-05-复核-R39R40R41.html" title="道路系统 R39 / R40 / R41 · 独立只读复核">道路系统 R39 / R40 / R41 · 独立只读复核</a>
+<a href="reports-2026-12-05-道路系统R39R40R41.html" title="道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档">道路系统 · R39 / R40 落地 + RD15 / RD17 补完 + R41 village 档</a>
+<a href="reports-2026-12-05-道路返修01.html" title="道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）">道路返修 01 · 执行报告（3 个真缺口 + 8 项收尾）</a>
+<a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
+<a href="reports-index.html" title="报告索引">报告索引</a>
+<div class="grp">参考资料</div>
+<a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
+<a href="reference-road-style-cn.html" title="中国道路样式 · 与欧美的差别（只读参考）">中国道路样式 · 与欧美的差别（只读参考）</a>
+<div class="grp">给 AI 的提示词</div>
+<a href="prompts-roster.html" title="📌 提示词派工对照表（哪份给哪个 AI）">📌 提示词派工对照表（哪份给哪个 AI）</a>
+<a href="prompts-dispatch-2026-12-05.html" title="今日派工单 · 2026-12-05（三条线并行）">今日派工单 · 2026-12-05（三条线并行）</a>
+<a href="prompts-for-new-session.html" title="📋 开新会话用的提示词（通用入口）">📋 开新会话用的提示词（通用入口）</a>
+<a href="prompts-for-road-system.html" title="📋 开新会话用的提示词 · 道路修建系统（第七阶段）">📋 开新会话用的提示词 · 道路修建系统（第七阶段）</a>
+<a href="prompts-for-modeling-ai.html" title="🏗 交给建模 AI 的提示词">🏗 交给建模 AI 的提示词</a>
+<a href="prompts-modeling-fix-01.html" title="🔧 建模任务单 · v2（返修已完成；下一批开工用）">🔧 建模任务单 · v2（返修已完成；下一批开工用）</a>
+<a href="prompts-for-audio-ai.html" title="📋 开新会话用的提示词 · AI 音效 / BGM 制作">📋 开新会话用的提示词 · AI 音效 / BGM 制作</a>
+<a href="prompts-audio-redo-farview.html" title="🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）">🎵 远观档 BGM 重做单（bgm_farview_b / bgm_farview_c）</a>
+<a href="prompts-for-dev-ai.html" title="🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）">🧑‍💻 交给另一个开发 Agent 的提示词（tools/ 与 ui/ 迁 C#）</a>
+<a href="prompts-map-01.html" title="🗺 地图任务单 · 01（12-06 开工）">🗺 地图任务单 · 01（12-06 开工）</a>
+<a href="prompts-contract-migrate-01.html" title="🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）">🧹 契约检查器迁 C#（R42 收尾 · 白名单清零）</a>
+<a href="prompts-dispatch-2026-12-06.html" title="今日派工单 · 2026-12-06（三条线）">今日派工单 · 2026-12-06（三条线）</a>
+<a href="prompts-modeling-redo-01.html" title="🔁 建模重做单 · 标杆件 vlg_court（R48）">🔁 建模重做单 · 标杆件 vlg_court（R48）</a>
+<a href="prompts-modeling-redo-02.html" title="🔁 建模修复单 02 · vlg_court 纹理重复（R49）">🔁 建模修复单 02 · vlg_court 纹理重复（R49）</a>
+<a href="prompts-modeling-b01-rest.html" title="🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）">🏘 批量单 · batch-01 剩余 7 栋（按标杆件标准）</a>
+<a href="prompts-modeling-facade-cn-01.html" title="🏪 修复单 · shop_street 不像中国街道（R51）">🏪 修复单 · shop_street 不像中国街道（R51）</a>
+<a href="prompts-modeling-batch-04.html" title="🏢 派工单 · 现代小区与高层（batch-04）">🏢 派工单 · 现代小区与高层（batch-04）</a>
+<a href="prompts-modeling-site-parts-01.html" title="派工单 · 场地件库（batch-08 P0 八件）">派工单 · 场地件库（batch-08 P0 八件）</a>
+<a href="prompts-modeling-bridge-01.html" title="派工单 · 桥梁分型（batch-09 P0 四件）">派工单 · 桥梁分型（batch-09 P0 四件）</a>
+<a href="prompts-dispatch-modeling-site-bridge.html" title="派工 · 建模线（场地件 + 桥型，子代理并行）">派工 · 建模线（场地件 + 桥型，子代理并行）</a>
+<a href="prompts-dispatch-modeling-p1.html" title="派工 · 建模 P1（入库收尾 + P1 资产 + 剥场地）">派工 · 建模 P1（入库收尾 + P1 资产 + 剥场地）</a>
+<a href="prompts-zoning-ui-01.html" title="派工 · 划地：能刷、能长楼、带场地（Z 系列）">派工 · 划地：能刷、能长楼、带场地（Z 系列）</a>
+<a href="prompts-dispatch-assets-redo-02.html" title="派工 · 资产返工第二轮（形态错 + 材质平 + 设备未独立）">派工 · 资产返工第二轮（形态错 + 材质平 + 设备未独立）</a>
+<a href="prompts-asset-material-01.html" title="派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」">派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」</a>
+<a href="prompts-dispatch-signage-interior.html" title="派工 · 去字 + 内景板（招牌只留结构）">派工 · 去字 + 内景板（招牌只留结构）</a>
+<a href="prompts-signage-glass-01.html" title="派工 · 招牌文字生成 + 玻璃/内景 + 天空结构">派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a>
+<a href="prompts-signage-glass-fix-01.html" class="on" title="派工 · 招牌与玻璃收口（R72–R76）">派工 · 招牌与玻璃收口（R72–R76）</a>
+<a href="prompts-assets-sign-strip-01.html" title="派工 · 招牌贴图残余（两件 · 小单）">派工 · 招牌贴图残余（两件 · 小单）</a>
+<a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
+<a href="prompts-camera-fix-01.html" title="🎥 相机手感修复单 · 速度与惯性（R50）">🎥 相机手感修复单 · 速度与惯性（R50）</a>
+<a href="prompts-asset-hookup-01.html" title="任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）">任务：把建模交付的建筑接进世界（AssetLibrary + BuildingView）</a>
+<a href="prompts-world-road-01.html" title="任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）">任务：让世界里有路（RoadMeshBuilder + 测试路网 + 建筑沿路）</a>
+<a href="prompts-modeling-veg-01.html" title="任务：先做两棵树（国槐 + 香樟）">任务：先做两棵树（国槐 + 香樟）</a>
+<a href="prompts-street-detail-01.html" title="任务：让街区像街区（人行道 + 街区内部 + 地面材质）">任务：让街区像街区（人行道 + 街区内部 + 地面材质）</a>
+<a href="prompts-modeling-tree-fix-01.html" title="任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）">任务：国槐重做（叶多干少 + 平滑法线 + 逐级分叉）</a>
+<a href="prompts-glass-light-01.html" title="任务：玻璃要反光（天空反射 + 材质覆盖）">任务：玻璃要反光（天空反射 + 材质覆盖）</a>
+<a href="prompts-modeling-rebuild-01.html" title="任务：全部建筑重做（15 栋，从零建，不返修）">任务：全部建筑重做（15 栋，从零建，不返修）</a>
+<a href="prompts-modeling-veg-02.html" title="任务：剩下的 5 种行道树 + 灌木 + 农田（沿用国槐已验证的做法）">任务：剩下的 5 种行道树 + 灌木 + 农田（沿用国槐已验证的做法）</a>
+<a href="prompts-road-build-01.html" title="任务：道路修建系统（形态完整 + 纵断面 + 吸附 + 造价/护栏 + 级联）">任务：道路修建系统（形态完整 + 纵断面 + 吸附 + 造价/护栏 + 级联）</a>
+<a href="prompts-road-section-01.html" title="派工 · 断面 P0：车道数（含非对称）+ 造价因子 + 面板">派工 · 断面 P0：车道数（含非对称）+ 造价因子 + 面板</a>
+<a href="prompts-zoning-ui-01.html" title="派工 · 划地：能刷、能长楼、带场地（Z 系列）">派工 · 划地：能刷、能长楼、带场地（Z 系列）</a>
+<a href="prompts-dispatch-modeling-batch.html" title="派工 · 建模线（继续 11 栋 + 子代理并行）">派工 · 建模线（继续 11 栋 + 子代理并行）</a>
+<a href="prompts-dispatch-dev-round.html" title="派工 · 开发线（本轮：只做道路形态完整）">派工 · 开发线（本轮：只做道路形态完整）</a></nav>
+  <main><div class="docwrap"><article><div class="crumb"><a href="index.html">文档总览</a> / 给 AI 的提示词</div><h1 id="派工-招牌与玻璃收口-r72-r76">派工 · 招牌与玻璃收口（R72–R76）</h1>
+<blockquote>交给：<strong>开发 AI</strong>（TRAE SOLO / opencode）<br>依据：<strong>R72</strong>（玻璃走介电体）· <strong>R74</strong>（日盘 2.5° + Glow）· <strong>R75</strong>（牌位 6 块 + 店名词表）<br>触发：<code>f74272c</code> 交付后我复核截图，发现<strong>玻璃仍是黑洞</strong>、<strong>招牌文字错位重叠</strong>。上轮 S3/S5 判「部分过」是对的。</blockquote>
+<hr>
+<p>===== 开始 =====</p>
+<h1 id="任务-修三处实证缺陷-玻璃不反光-字错位-日盘看不见">任务：修三处实证缺陷（玻璃不反光 / 字错位 / 日盘看不见）</h1>
+<p>仓库：<code>&amp;amp;lt;项目根&amp;amp;gt;</code></p>
+<h2 id="0-三条证据-我看你的截图得出的">0 · 三条证据（我看你的截图得出的）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>证据</th><th>结论</th></tr></thead><tbody><tr><td>1</td><td><code>glass_day.png</code>：首层玻璃<strong>一团近黑</strong>，没有任何天空反射</td><td><code>Metallic 0.90</code> + 近黑 albedo ⇒ <code>F0 ≈ 黑</code> ⇒ <strong>反射项几乎为零</strong>（R72）</td></tr><tr><td>2</td><td><code>sign_shop.png</code>：屋顶上有两团<strong>超大彩色文字</strong>（粉「SJ本科电钣系」/ 绿「↑A本科宅人燥」），且店招上的字有的被裁、有的重叠</td><td>Label3D <strong>字号换算过大 + 多块重叠 + 词表取错</strong></td></tr><tr><td>3</td><td><code>sky_sun.png</code>：云有一点，<strong>日盘完全没有</strong></td><td>1.15° = 13 px，PNG 8-bit 存不了 HDR ⇒ Filmic 后糊没（R74）</td></tr></tbody></table></div>
+<h2 id="1-玻璃改介电体-r72">1 · 玻璃改介电体（R72）</h2>
+<pre class="code" data-lang="csharp"><code>// glass 槽
+m.Metallic        = 0.0f;      // ⭐ 关键：金属工作流 F0 = albedo，黑 albedo 会吃掉反射
+m.MetallicSpecular= 1.0f;      // 介电体：F0 由 specular 给，与"深色"解耦
+m.Roughness       = 0.03f;
+m.AlbedoColor     = new Color("#171b20") { A = 0.62f };
+m.Transparency    = Alpha;  m.DepthDrawMode = OpaqueOnly;  m.CullMode = Back;</code></pre>
+<p><strong>判据 G1</strong>：白天同一面玻璃<strong>两个机位</strong>各拍一张，<strong>能看到天空的云与亮带</strong>，且两张高光位置不同。 <strong>判据 G2</strong>：玻璃整体仍"深色"（不是白玻璃），并且能透出内景板。</p>
+<p>⚠ 别再加 <code>Metallic</code> 回去。也别把 albedo 提亮 —— 提亮会让玻璃变"脏灰"。</p>
+<h2 id="2-天空-日盘可见-r74">2 · 天空：日盘可见（R74）</h2>
+<ul><li><code>tools/gen_sky_equirect.py</code>：日盘半径 <strong>1.15° → 2.5°</strong>（4096 图上约 28 px），</li></ul>
+<p>  边缘加 12° 光晕（亮度从 1.0 衰减到 0.55）；<strong>云带亮度整体 +12%</strong>、数量 5 条不变；</p>
+<ul><li><code>TerrainView</code>：<code>Environment</code> 开 <code>GlowEnabled = true</code>，</li></ul>
+<p>  <code>GlowIntensity 0.35</code>、<code>GlowBloom 0.15</code>、<code>GlowHdrThreshold 0.90</code>、<code>GlowBlendMode = Additive</code>；</p>
+<ul><li>⚠ PNG 是 8-bit，日盘亮度上限 1.0 ⇒ <strong>靠 Glow 出亮斑</strong>，别指望 PNG 里存 HDR。</li></ul>
+<p><strong>判据 G3</strong>：抬头能看到<strong>一个明确的日盘</strong>（不是一团糊），周围有光晕扩散。</p>
+<h2 id="3-label3d-三处-bug-r75">3 · Label3D 三处 bug（R75）</h2>
+<h3 id="3-1-字号换算-截图里的字比牌高大-3-4-倍">3.1 字号换算（截图里的字比牌高大 3–4 倍）</h3>
+<p>现状是"用字体自身 em 高换算"，结果字溢出到屋顶。改成<strong>用实测校正</strong>：</p>
+<pre class="code" data-lang="csharp"><code>// 目标：字高 = 牌高 × 0.62（±10%）
+// Label3D 的 FontSize 是像素高度；PixelSize 决定 1 像素 = 多少米
+float targetH = s.HeightM * 0.62f;
+label.PixelSize  = 0.001f;                       // 固定 1 px = 1 mm
+label.FontSize   = Mathf.RoundToInt(targetH * 1000f / emToCapRatio);
+// emToCapRatio：雅黑"字形高/字号"≈0.72，实测一遍写死常量，别猜</code></pre>
+<p><strong>判据 G4</strong>：随机取 5 块牌，打印 <code>label.GetAabb()</code> 高度，与 <code>牌高 × 0.62</code> 误差 ≤10%。</p>
+<h3 id="3-2-重叠-两块文字叠成乱码">3.2 重叠（两块文字叠成乱码）</h3>
+<ul><li>⚠ <strong>一块牌面只允许一个 Label3D</strong>；若两块牌的 <code>pos</code> 距离 &lt; 0.3 m 或 <code>size</code> 重叠 &gt;50%，</li></ul>
+<p>  <strong>只保留一块并打印警告</strong>（说明 <code>sign_panels</code> 交付重叠，交回建模线）。</p>
+<ul><li>现状 12 块牌 ≤300 池，但截图显示两团字叠在同一位置 —— 打印<strong>每块牌的 world 坐标</strong>核对，</li></ul>
+<p>  极可能是 <code>p.Pos</code> 的 Z 或 Y 被重复应用了一次。</p>
+<ul><li><strong>判据 G5</strong>：打印 12 块牌的 world 坐标，任意两块间距 ≥ 1.0 m（店招 5 m 一块，不可能更近）。</li></ul>
+<h3 id="3-3-词表-截图里出现-本科-宅-燥-钣">3.3 词表（截图里出现"本科/宅/燥/钣"）</h3>
+<p>店名必须是 <strong><code>吉祥字 + 行业词 [+ 序号]</code></strong>：</p>
+<div class="tw"><table><thead><tr><th>词类</th><th>取值（每类 ≥8 个，别只写 3 个）</th></tr></thead><tbody><tr><td>吉祥字</td><td>鑫 旺 丰 金 永 顺 福 泰 兴 宏 昌 源 和 佳</td></tr><tr><td>行业词</td><td>超市 便利店 烟酒 水果 五金 理发 药房 饭馆 面馆 修理 建材 洗衣 母婴 粮油</td></tr><tr><td>例外</td><td>单字+行业（<code>鑫超市</code>）允许，但<strong>不许出现非商业词</strong>（本科/宅/燥/钣/系 等）</td></tr></tbody></table></div>
+<ul><li><code>unit</code> 用 <code>N 单元</code> / <code>N 号楼</code>；<code>street</code> 用 <code>18-signage</code> §3.1+§3.3 的路名规则；<code>site</code> 价格牌 <code>92# 7.85</code>。</li><li>⚠ <code>18-signage</code> <strong>只有一~十章</strong>，没有 §16（我上一份单写错了，已改）。</li></ul>
+<p><strong>判据 G6</strong>：同一排 6 间店，截图里<strong>名字都能读成店铺</strong>。</p>
+<h2 id="4-牌位上限-3-6-r75">4 · 牌位上限 3 → 6（R75）</h2>
+<p><code>MaxPerBuilding = 6</code>；全局仍 <code>MaxLabels = 300</code> 并在超限时打印一次降级警告。</p>
+<p><strong>判据 G7</strong>：<code>shop_street</code> 一排 6 间店<strong>都有字</strong>（12 块牌里 shop×6 全覆盖）。</p>
+<h2 id="5-已由我处理-你不用动">5 · 已由我处理，你不用动</h2>
+<ul><li><code>.gitignore</code> 已加 <code>!assets/env/*.png</code>（天空图 186 KB 可以入库）</li><li><code>check_panels.py</code> 已加 <code>NO_SIGN_PANELS = {tf_lamp, tf_traffic_light}</code>（R76），facilities <strong>FAIL 0</strong></li><li><code>registry.json</code> 已移除 <code>ped_person</code>（R69）</li></ul>
+<h2 id="6-不做的">6 · 不做的</h2>
+<div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>改 <code>.glb</code> / 重烘贴图</td><td>建模线另有单</td></tr><tr><td>写 shader</td><td>仍是 <code>StandardMaterial3D</code> 原生字段</td></tr><tr><td>做 SSR</td><td>这套合批下噪点大</td></tr><tr><td>动 <code>bench/<strong></code>、<code>config/</strong></code></td><td>越界</td></tr></tbody></table></div>
+<h2 id="7-验收-g1-g8">7 · 验收（G1–G8）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>判据</th></tr></thead><tbody><tr><td>G1</td><td>白天玻璃两机位<strong>能看到云/亮带</strong>，高光位置不同</td></tr><tr><td>G2</td><td>玻璃仍深色，且透出内景</td></tr><tr><td>G3</td><td>抬头<strong>能看到日盘 + 光晕</strong></td></tr><tr><td>G4</td><td>5 块牌 <code>Aabb</code> 高度 vs <code>牌高×0.62</code> 误差 ≤10%（打印）</td></tr><tr><td>G5</td><td>12 块牌 world 坐标两两间距 ≥1.0 m（打印）</td></tr><tr><td>G6</td><td>6 间店名都读得通（截图）</td></tr><tr><td>G7</td><td><code>shop_street</code> 6 间店都有字（截图）</td></tr><tr><td>G8</td><td>build 0 错 0 警；coretest 50 组 0 失败；契约 9 + 自检</td></tr></tbody></table></div>
+<h2 id="8-汇报格式">8 · 汇报格式</h2>
+<pre class="code"><code>## 改动
+| 文件 | 改了什么 |
+## 验收
+| G# | 结果 | 证据（截图名 / 打印数字） |
+## 诊断
+（Label3D 错位的真实原因：位置重复应用？字号换算？两块重叠？—— 用打印证明，别猜）</code></pre>
+<p>===== 结束 =====</p>
+<hr>
+<h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-12</strong>：新建。复核 <code>f74272c</code> 的截图后确认三处实证缺陷：玻璃"黑洞"（<code>F0=albedo×metallic</code>，</li></ul>
+<p>  近黑 albedo + metallic 0.9 ⇒ 反射为零）、Label3D 字号过大/重叠/词表错、日盘 13 px 看不见。   对应 R72 / R74 / R75。同时记录：<code>18-signage</code> 没有 §16（旧单笔误），路名规则在 §3.1 / §3.3。</p><div class="pager"><a href="prompts-signage-glass-01.html">← 派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a><a href="prompts-assets-sign-strip-01.html">派工 · 招牌贴图残余（两件 · 小单） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-三条证据-我看你的截图得出的">0 · 三条证据（我看你的截图得出的）</a><a class="l2" href="#1-玻璃改介电体-r72">1 · 玻璃改介电体（R72）</a><a class="l2" href="#2-天空-日盘可见-r74">2 · 天空：日盘可见（R74）</a><a class="l2" href="#3-label3d-三处-bug-r75">3 · Label3D 三处 bug（R75）</a><a class="l3" href="#3-1-字号换算-截图里的字比牌高大-3-4-倍">3.1 字号换算（截图里的字比牌高大 3–4 倍）</a><a class="l3" href="#3-2-重叠-两块文字叠成乱码">3.2 重叠（两块文字叠成乱码）</a><a class="l3" href="#3-3-词表-截图里出现-本科-宅-燥-钣">3.3 词表（截图里出现"本科/宅/燥/钣"）</a><a class="l2" href="#4-牌位上限-3-6-r75">4 · 牌位上限 3 → 6（R75）</a><a class="l2" href="#5-已由我处理-你不用动">5 · 已由我处理，你不用动</a><a class="l2" href="#6-不做的">6 · 不做的</a><a class="l2" href="#7-验收-g1-g8">7 · 验收（G1–G8）</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+</div>
+<footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
+</body></html>
