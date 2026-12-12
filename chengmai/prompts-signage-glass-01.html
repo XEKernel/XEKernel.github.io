@@ -138,6 +138,7 @@
 <a href="prompts-asset-material-01.html" title="派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」">派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」</a>
 <a href="prompts-dispatch-signage-interior.html" title="派工 · 去字 + 内景板（招牌只留结构）">派工 · 去字 + 内景板（招牌只留结构）</a>
 <a href="prompts-signage-glass-01.html" class="on" title="派工 · 招牌文字生成 + 玻璃/内景 + 天空结构">派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a>
+<a href="prompts-assets-unit-split-01.html" title="建模派工单 · 沿街"多户整件"拆成单栋单元件（R78）">建模派工单 · 沿街"多户整件"拆成单栋单元件（R78）</a>
 <a href="prompts-signage-glass-fix-01.html" title="派工 · 招牌与玻璃收口（R72–R76）">派工 · 招牌与玻璃收口（R72–R76）</a>
 <a href="prompts-assets-sign-strip-01.html" title="派工 · 招牌贴图残余（两件 · 小单）">派工 · 招牌贴图残余（两件 · 小单）</a>
 <a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
@@ -219,7 +220,7 @@ m.CullMode         = BaseMaterial3D.CullModeEnum.Back;</code></pre>
 <hr>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-12-11</strong>：新建。起因：开发者「牌子是随机生成的，不是建模预先建好的」「玻璃反射还是看不出来」</li></ul>
-<p>  「玻璃是黑色反光，还能透出建筑内景，晚上灯光也会更自然」。   ⭐ 实测发现"看不出反射"的根因<strong>不是材质参数</strong>，而是 <code>ProceduralSkyMaterial</code> 两段纯色 ——   <strong>镜子里没有云和太阳，反射出来只能是平色</strong>。所以 A 段（天空）排在最前。</p><div class="pager"><a href="prompts-dispatch-signage-interior.html">← 派工 · 去字 + 内景板（招牌只留结构）</a><a href="prompts-signage-glass-fix-01.html">派工 · 招牌与玻璃收口（R72–R76） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-现状-三条实测">0 · 现状（三条实测）</a><a class="l2" href="#1-a-段-天空换成带结构的环境-先做-其它三段都靠它">1 · A 段：天空换成带结构的环境（先做，其它三段都靠它）</a><a class="l2" href="#2-b-段-玻璃改深色半透-内景板">2 · B 段：玻璃改深色半透 + 内景板</a><a class="l2" href="#3-c-段-signagelayer-文字生成">3 · C 段：SignageLayer（文字生成）</a><a class="l3" href="#3-1-数据来源">3.1 数据来源</a><a class="l3" href="#3-2-生成规则-必须可复现">3.2 生成规则（必须可复现）</a><a class="l3" href="#3-3-渲染">3.3 渲染</a><a class="l3" href="#3-4-与资产的关系">3.4 与资产的关系</a><a class="l2" href="#4-d-段-撤人物">4 · D 段：撤人物</a><a class="l2" href="#5-不许做">5 · 不许做</a><a class="l2" href="#6-验收-s1-s9">6 · 验收（S1–S9）</a><a class="l2" href="#7-边界">7 · 边界</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  「玻璃是黑色反光，还能透出建筑内景，晚上灯光也会更自然」。   ⭐ 实测发现"看不出反射"的根因<strong>不是材质参数</strong>，而是 <code>ProceduralSkyMaterial</code> 两段纯色 ——   <strong>镜子里没有云和太阳，反射出来只能是平色</strong>。所以 A 段（天空）排在最前。</p><div class="pager"><a href="prompts-dispatch-signage-interior.html">← 派工 · 去字 + 内景板（招牌只留结构）</a><a href="prompts-assets-unit-split-01.html">建模派工单 · 沿街"多户整件"拆成单栋单元件（R78） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-现状-三条实测">0 · 现状（三条实测）</a><a class="l2" href="#1-a-段-天空换成带结构的环境-先做-其它三段都靠它">1 · A 段：天空换成带结构的环境（先做，其它三段都靠它）</a><a class="l2" href="#2-b-段-玻璃改深色半透-内景板">2 · B 段：玻璃改深色半透 + 内景板</a><a class="l2" href="#3-c-段-signagelayer-文字生成">3 · C 段：SignageLayer（文字生成）</a><a class="l3" href="#3-1-数据来源">3.1 数据来源</a><a class="l3" href="#3-2-生成规则-必须可复现">3.2 生成规则（必须可复现）</a><a class="l3" href="#3-3-渲染">3.3 渲染</a><a class="l3" href="#3-4-与资产的关系">3.4 与资产的关系</a><a class="l2" href="#4-d-段-撤人物">4 · D 段：撤人物</a><a class="l2" href="#5-不许做">5 · 不许做</a><a class="l2" href="#6-验收-s1-s9">6 · 验收（S1–S9）</a><a class="l2" href="#7-边界">7 · 边界</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

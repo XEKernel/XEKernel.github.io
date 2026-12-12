@@ -138,6 +138,7 @@
 <a href="prompts-asset-material-01.html" title="派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」">派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」</a>
 <a href="prompts-dispatch-signage-interior.html" title="派工 · 去字 + 内景板（招牌只留结构）">派工 · 去字 + 内景板（招牌只留结构）</a>
 <a href="prompts-signage-glass-01.html" title="派工 · 招牌文字生成 + 玻璃/内景 + 天空结构">派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a>
+<a href="prompts-assets-unit-split-01.html" title="建模派工单 · 沿街"多户整件"拆成单栋单元件（R78）">建模派工单 · 沿街"多户整件"拆成单栋单元件（R78）</a>
 <a href="prompts-signage-glass-fix-01.html" class="on" title="派工 · 招牌与玻璃收口（R72–R76）">派工 · 招牌与玻璃收口（R72–R76）</a>
 <a href="prompts-assets-sign-strip-01.html" title="派工 · 招牌贴图残余（两件 · 小单）">派工 · 招牌贴图残余（两件 · 小单）</a>
 <a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
@@ -179,6 +180,28 @@ m.Transparency    = Alpha;  m.DepthDrawMode = OpaqueOnly;  m.CullMode = Back;</c
 <p>  <code>GlowIntensity 0.35</code>、<code>GlowBloom 0.15</code>、<code>GlowHdrThreshold 0.90</code>、<code>GlowBlendMode = Additive</code>；</p>
 <ul><li>⚠ PNG 是 8-bit，日盘亮度上限 1.0 ⇒ <strong>靠 Glow 出亮斑</strong>，别指望 PNG 里存 HDR。</li></ul>
 <p><strong>判据 G3</strong>：抬头能看到<strong>一个明确的日盘</strong>（不是一团糊），周围有光晕扩散。</p>
+<h2 id="2-5-体积云-r77-这一节和-2-同一个文件-必须同一轮做完">2.5 · 体积云：（R77，<strong>这一节和 §2 同一个文件，必须同一轮做完</strong>）</h2>
+<blockquote>开发者：「需要体积云，一些高层建筑会穿过云层」。</blockquote>
+<p><strong>核心：云必须是一层"能被穿过的介质"，不是天空图里画的白块。</strong> 天空图不参与深度 ⇒ 楼永远穿不过去。</p>
+<h3 id="2-5-1-怎么做-用引擎原生-不写-shader">2.5.1 怎么做（用引擎原生，<strong>不写 shader</strong>）</h3>
+<ol><li><code>config/render/weather.json</code> <strong>已经写好</strong>（我给的，四档 + volumetric + cloud_sea + perf_gate）。</li></ol>
+<p>   <strong>读它，一个数字都不许硬编码。</strong></p>
+<ol><li>场景里建 <strong>1 个 <code>FogVolume</code></strong>：<code>shape = SHAPE_BOX</code>、<code>size = (4000, cloud_top − cloud_base, 4000)</code>、</li></ol>
+<p>   中心 y = (cloud_base + cloud_top) / 2、<code>FogMaterial.density = profile.density</code>、    <code>density_texture = NoiseTexture3D</code>（<strong>128³</strong>，<code>seamless = true</code>，<code>frequency ≈ 0.004</code>）、    <code>height_falloff = 0.15</code>（上下软边）、<code>albedo = profile.albedo</code>、<code>edge_fade</code> 留 0.05。</p>
+<ol><li><code>Environment</code>：<code>volumetric_fog_enabled = true</code>、<code>volumetric_fog_length = 1200</code>、</li></ol>
+<p>   <code>volumetric_fog_detail_spread = 1.5</code>、<code>volumetric_fog_anisotropy = profile.anisotropy</code>、    <code>volumetric_fog_albedo</code> 白、<code>volumetric_fog_sky_affect = 0</code>（⚠ <strong>字段名以你实测的 4.7 API 为准</strong>，    不存在就报出来，不要瞎猜一个近似的）。</p>
+<ol><li><strong>切档不重建节点</strong>：四档只改 <code>density / cloud_base / cloud_top / anisotropy</code>，FogVolume 节点常驻。</li><li><strong>相机在云层之上</strong> 时启 <code>cloud_sea</code>（2 层 2048² α 贴片，<code>scroll_mps</code> 滚动，<code>opacity</code> 按配置），</li></ol>
+<p>   在云层之下时关掉 —— 否则与 FogVolume 叠加会发白。</p>
+<h3 id="2-5-2-验收主场景-楼穿云-必须给调试键">2.5.2 验收主场景：楼穿云（<strong>必须给调试键</strong>）</h3>
+<div class="tw"><table><thead><tr><th>档</th><th>云底</th><th>应看到什么</th></tr></thead><tbody><tr><td><code>mist</code>（<strong>主场景</strong>）</td><td>70 m</td><td><code>city_tower</code>（54–99 m）<strong>塔尖在云上</strong>、中部被云吞没；<code>city_slab</code>（33 m）<strong>整体被淹没</strong></td></tr><tr><td><code>overcast</code></td><td>110 m</td><td><code>city_tower</code> 高层档（≥70 m）露塔尖</td></tr><tr><td><code>clear</code></td><td>—</td><td>无云（密度 0，<strong>不许留一格白框</strong>）</td></tr></tbody></table></div>
+<p>⚠ 没有调试键就没法验收，所以<strong>必须加</strong>：一个键（如 <code>F9</code>）循环四档，并在 HUD 打出当前档名。 ⚠ 相机要能飞到云层之上看云海（<code>CameraRig</code> 的最大高度 ≥ 320 m；不够就临时放宽，别改别的）。</p>
+<h3 id="2-5-3-帧率闸门">2.5.3 帧率闸门</h3>
+<p>1080p 主视角开云层后 <strong>≥ 45 fps</strong>（B5 前 ≥30）。超了<strong>按 <code>perf_gate.downgrade_order</code> 顺序降</strong>：</p>
+<pre class="code"><code>detail_spread 1.5→2.5→4.0  →  length 1200→800→500  →  density_texture 128³→64³  →  fog_quality=low（2 层平面云海）</code></pre>
+<p>⚠ 降级<strong>不许一次全关</strong>，也不许为了过闸门把云整个去掉（那就等于没做）。 汇报里必须给：四档各自的 <strong>实测 fps</strong>（1080p，固定机位）。</p>
+<h3 id="2-5-4-三条禁止">2.5.4 三条禁止</h3>
+<ol><li>⛔ 用"在全景天空图里画云"冒充 —— 楼穿不过去，云也不会动</li><li>⛔ 给云加 <code>emission</code> 冒充阳光 —— 阴天的云会亮得发光（散射走 <code>anisotropy</code> + albedo）</li><li>⛔ 把 <code>length</code> 拉到 5 km 换"远景也有云" —— 帧率一次花光，远景交给 <code>cloud_sea</code></li></ol>
+<hr>
 <h2 id="3-label3d-三处-bug-r75">3 · Label3D 三处 bug（R75）</h2>
 <h3 id="3-1-字号换算-截图里的字比牌高大-3-4-倍">3.1 字号换算（截图里的字比牌高大 3–4 倍）</h3>
 <p>现状是"用字体自身 em 高换算"，结果字溢出到屋顶。改成<strong>用实测校正</strong>：</p>
@@ -207,8 +230,8 @@ label.FontSize   = Mathf.RoundToInt(targetH * 1000f / emToCapRatio);
 <ul><li><code>.gitignore</code> 已加 <code>!assets/env/*.png</code>（天空图 186 KB 可以入库）</li><li><code>check_panels.py</code> 已加 <code>NO_SIGN_PANELS = {tf_lamp, tf_traffic_light}</code>（R76），facilities <strong>FAIL 0</strong></li><li><code>registry.json</code> 已移除 <code>ped_person</code>（R69）</li></ul>
 <h2 id="6-不做的">6 · 不做的</h2>
 <div class="tw"><table><thead><tr><th>不许</th><th>为什么</th></tr></thead><tbody><tr><td>改 <code>.glb</code> / 重烘贴图</td><td>建模线另有单</td></tr><tr><td>写 shader</td><td>仍是 <code>StandardMaterial3D</code> 原生字段</td></tr><tr><td>做 SSR</td><td>这套合批下噪点大</td></tr><tr><td>动 <code>bench/<strong></code>、<code>config/</strong></code></td><td>越界</td></tr></tbody></table></div>
-<h2 id="7-验收-g1-g8">7 · 验收（G1–G8）</h2>
-<div class="tw"><table><thead><tr><th>#</th><th>判据</th></tr></thead><tbody><tr><td>G1</td><td>白天玻璃两机位<strong>能看到云/亮带</strong>，高光位置不同</td></tr><tr><td>G2</td><td>玻璃仍深色，且透出内景</td></tr><tr><td>G3</td><td>抬头<strong>能看到日盘 + 光晕</strong></td></tr><tr><td>G4</td><td>5 块牌 <code>Aabb</code> 高度 vs <code>牌高×0.62</code> 误差 ≤10%（打印）</td></tr><tr><td>G5</td><td>12 块牌 world 坐标两两间距 ≥1.0 m（打印）</td></tr><tr><td>G6</td><td>6 间店名都读得通（截图）</td></tr><tr><td>G7</td><td><code>shop_street</code> 6 间店都有字（截图）</td></tr><tr><td>G8</td><td>build 0 错 0 警；coretest 50 组 0 失败；契约 9 + 自检</td></tr></tbody></table></div>
+<h2 id="7-验收-g1-g13">7 · 验收（G1–G13）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>判据</th></tr></thead><tbody><tr><td>G1</td><td>白天玻璃两机位<strong>能看到云/亮带</strong>，高光位置不同</td></tr><tr><td>G2</td><td>玻璃仍深色，且透出内景</td></tr><tr><td>G3</td><td>抬头<strong>能看到日盘 + 光晕</strong></td></tr><tr><td>G4</td><td>5 块牌 <code>Aabb</code> 高度 vs <code>牌高×0.62</code> 误差 ≤10%（打印）</td></tr><tr><td>G5</td><td>12 块牌 world 坐标两两间距 ≥1.0 m（打印）</td></tr><tr><td>G6</td><td>6 间店名都读得通（截图）</td></tr><tr><td>G7</td><td><code>shop_street</code> 6 间店都有字（截图）</td></tr><tr><td>G8</td><td>build 0 错 0 警；coretest 50 组 0 失败；契约 9 + 自检</td></tr><tr><td><strong>G9</strong></td><td>⭐ <strong><code>mist</code> 档截图</strong>：<code>city_tower</code> 塔尖露出云面、<code>city_slab</code> 被淹没（一张俯视 + 一张平视）</td></tr><tr><td><strong>G10</strong></td><td><code>clear</code> 档<strong>看不到任何云</strong>（不是"很淡"，是没有）；四档切换<strong>不重建节点</strong>（日志打印 <code>FogVolume</code> 实例 id 不变）</td></tr><tr><td><strong>G11</strong></td><td>四档 <strong>1080p 实测 fps</strong> 各打一行；<code>mist</code> 档 ≥45（B5 前 ≥30）</td></tr><tr><td><strong>G12</strong></td><td>相机飞到 320 m 高看云海：能看到 <code>cloud_sea</code> 两层，<strong>不发白</strong>（不叠 FogVolume）</td></tr><tr><td><strong>G13</strong></td><td><code>weather.json</code> 里改 <code>mist.density</code> 0.16→0.10，重启后效果跟着变（<strong>证明没硬编码</strong>）</td></tr></tbody></table></div>
 <h2 id="8-汇报格式">8 · 汇报格式</h2>
 <pre class="code"><code>## 改动
 | 文件 | 改了什么 |
@@ -220,7 +243,7 @@ label.FontSize   = Mathf.RoundToInt(targetH * 1000f / emToCapRatio);
 <hr>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-12-12</strong>：新建。复核 <code>f74272c</code> 的截图后确认三处实证缺陷：玻璃"黑洞"（<code>F0=albedo×metallic</code>，</li></ul>
-<p>  近黑 albedo + metallic 0.9 ⇒ 反射为零）、Label3D 字号过大/重叠/词表错、日盘 13 px 看不见。   对应 R72 / R74 / R75。同时记录：<code>18-signage</code> 没有 §16（旧单笔误），路名规则在 §3.1 / §3.3。</p><div class="pager"><a href="prompts-signage-glass-01.html">← 派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a><a href="prompts-assets-sign-strip-01.html">派工 · 招牌贴图残余（两件 · 小单） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-三条证据-我看你的截图得出的">0 · 三条证据（我看你的截图得出的）</a><a class="l2" href="#1-玻璃改介电体-r72">1 · 玻璃改介电体（R72）</a><a class="l2" href="#2-天空-日盘可见-r74">2 · 天空：日盘可见（R74）</a><a class="l2" href="#3-label3d-三处-bug-r75">3 · Label3D 三处 bug（R75）</a><a class="l3" href="#3-1-字号换算-截图里的字比牌高大-3-4-倍">3.1 字号换算（截图里的字比牌高大 3–4 倍）</a><a class="l3" href="#3-2-重叠-两块文字叠成乱码">3.2 重叠（两块文字叠成乱码）</a><a class="l3" href="#3-3-词表-截图里出现-本科-宅-燥-钣">3.3 词表（截图里出现"本科/宅/燥/钣"）</a><a class="l2" href="#4-牌位上限-3-6-r75">4 · 牌位上限 3 → 6（R75）</a><a class="l2" href="#5-已由我处理-你不用动">5 · 已由我处理，你不用动</a><a class="l2" href="#6-不做的">6 · 不做的</a><a class="l2" href="#7-验收-g1-g8">7 · 验收（G1–G8）</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  近黑 albedo + metallic 0.9 ⇒ 反射为零）、Label3D 字号过大/重叠/词表错、日盘 13 px 看不见。   对应 R72 / R74 / R75。同时记录：<code>18-signage</code> 没有 §16（旧单笔误），路名规则在 §3.1 / §3.3。</p><div class="pager"><a href="prompts-assets-unit-split-01.html">← 建模派工单 · 沿街"多户整件"拆成单栋单元件（R78）</a><a href="prompts-assets-sign-strip-01.html">派工 · 招牌贴图残余（两件 · 小单） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-三条证据-我看你的截图得出的">0 · 三条证据（我看你的截图得出的）</a><a class="l2" href="#1-玻璃改介电体-r72">1 · 玻璃改介电体（R72）</a><a class="l2" href="#2-天空-日盘可见-r74">2 · 天空：日盘可见（R74）</a><a class="l2" href="#2-5-体积云-r77-这一节和-2-同一个文件-必须同一轮做完">2.5 · 体积云：（R77，这一节和 §2 同一个文件，必须同一轮做完）</a><a class="l3" href="#2-5-1-怎么做-用引擎原生-不写-shader">2.5.1 怎么做（用引擎原生，不写 shader）</a><a class="l3" href="#2-5-2-验收主场景-楼穿云-必须给调试键">2.5.2 验收主场景：楼穿云（必须给调试键）</a><a class="l3" href="#2-5-3-帧率闸门">2.5.3 帧率闸门</a><a class="l3" href="#2-5-4-三条禁止">2.5.4 三条禁止</a><a class="l2" href="#3-label3d-三处-bug-r75">3 · Label3D 三处 bug（R75）</a><a class="l3" href="#3-1-字号换算-截图里的字比牌高大-3-4-倍">3.1 字号换算（截图里的字比牌高大 3–4 倍）</a><a class="l3" href="#3-2-重叠-两块文字叠成乱码">3.2 重叠（两块文字叠成乱码）</a><a class="l3" href="#3-3-词表-截图里出现-本科-宅-燥-钣">3.3 词表（截图里出现"本科/宅/燥/钣"）</a><a class="l2" href="#4-牌位上限-3-6-r75">4 · 牌位上限 3 → 6（R75）</a><a class="l2" href="#5-已由我处理-你不用动">5 · 已由我处理，你不用动</a><a class="l2" href="#6-不做的">6 · 不做的</a><a class="l2" href="#7-验收-g1-g13">7 · 验收（G1–G13）</a><a class="l2" href="#8-汇报格式">8 · 汇报格式</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

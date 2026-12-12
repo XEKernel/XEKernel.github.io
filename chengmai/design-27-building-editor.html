@@ -138,6 +138,7 @@
 <a href="prompts-asset-material-01.html" title="派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」">派工 · 材质环境层：一次修好「平涂 + 重复 + 法线失效」</a>
 <a href="prompts-dispatch-signage-interior.html" title="派工 · 去字 + 内景板（招牌只留结构）">派工 · 去字 + 内景板（招牌只留结构）</a>
 <a href="prompts-signage-glass-01.html" title="派工 · 招牌文字生成 + 玻璃/内景 + 天空结构">派工 · 招牌文字生成 + 玻璃/内景 + 天空结构</a>
+<a href="prompts-assets-unit-split-01.html" title="建模派工单 · 沿街"多户整件"拆成单栋单元件（R78）">建模派工单 · 沿街"多户整件"拆成单栋单元件（R78）</a>
 <a href="prompts-signage-glass-fix-01.html" title="派工 · 招牌与玻璃收口（R72–R76）">派工 · 招牌与玻璃收口（R72–R76）</a>
 <a href="prompts-assets-sign-strip-01.html" title="派工 · 招牌贴图残余（两件 · 小单）">派工 · 招牌贴图残余（两件 · 小单）</a>
 <a href="prompts-modeling-rest-01.html" title="🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）">🧱 派工单 · 剩下的建模（住宅 3 栋 + 植被 + 配套 + 工程机械）</a>
@@ -220,6 +221,26 @@ Site {
 <div class="tw"><table><thead><tr><th><code>Site</code> 字段</th><th>从哪来</th><th>层</th><th>零件（<code>batch-08</code>）</th></tr></thead><tbody><tr><td><code>paving</code> 院内铺装</td><td>小面积 → L4 贴花；大面积 → L3 薄板</td><td>L4 / L3</td><td><code>st_pave_concrete / _asphalt / _paver</code></td></tr><tr><td><code>parking</code> 地面车位</td><td>划线贴花 + 挡车器</td><td>L4 + L3</td><td><code>dc_park_line</code> · <code>st_park_stop</code></td></tr><tr><td><code>fence</code> 围墙</td><td>沿 <code>site_size</code> 边界摆段件</td><td>L5 调 L3</td><td><code>st_fence_panel</code> × 3 变体</td></tr><tr><td><code>entrance</code> 入口</td><td>在边界上留洞 + 放大门</td><td>L3</td><td><code>st_gate</code> × 3 变体</td></tr><tr><td><code>greenery</code> 绿化</td><td>树 / 灌木 / 草</td><td>L3</td><td><code>batch-05</code> 树种 + <code>st_tree_pit</code></td></tr><tr><td><code>internal_path</code> 内部路</td><td>窄路，走路网或贴花（<code>17</code> §六 已定）</td><td>L4 / L5</td><td>—</td></tr><tr><td>—— 街具（路灯/垃圾桶/井盖/箱变）</td><td>沿边界与入口生成</td><td>L3</td><td><code>st_bin</code> · <code>tf_lamp</code> · <code>st_grate</code> · <code>st_utility_box</code></td></tr></tbody></table></div>
 <p>⛔ <strong>这七行里的任何一件，都不许出现在楼 glb 里</strong>（<code>17-asset-layers</code> §5.3 是硬红线）。 <code>registry.json</code> 用 <code>site_parts[]</code> 描述摆放（结构见 <code>batch-08</code> §二），与 <code>Site</code> 字段一一对应。</p>
 <hr>
+<h3 id="4-5-沿轴拼接-tiling-r78-2026-12-12">4.5 沿轴拼接：tiling（<strong>R78</strong>，2026-12-12）</h3>
+<blockquote>开发者原话：「那个街区裁成单栋建筑，不可能一次性建三个店吧，当然连接起来就像是一栋」。</blockquote>
+<p><strong>最小可建单位 = 一栋（unit）= 一个 parcel。</strong> 城市是逐块长出来的，不存在"一次长出 3 间店"。</p>
+<pre class="code" data-lang="json"><code>// config/assets/compose.json 新增
+"tiling": {
+  "shop_unit":        { "axis": "x", "min": 1, "max": 6, "gap_mm": 0 },
+  "town_shop_unit":   { "axis": "x", "min": 1, "max": 3, "gap_mm": 0 },
+  "row_house_unit":   { "axis": "x", "min": 1, "max": 4, "gap_mm": 0 },
+  "_note": "repeat 规则：n 个单元沿 axis 首尾相接，中心距 = 单元宽（误差 &lt;=5 mm）"
+}</code></pre>
+<p><code>registry.json</code> 用 <code>repeat</code> 引用它，不再挂单一 glb：</p>
+<pre class="code" data-lang="json"><code>{ "id": "shop_street", "repeat": { "unit": "shop_unit", "min": 1, "max": 6 } }</code></pre>
+<h3 id="4-5-1-四条拼接规则-缺一条就露馅">4.5.1 四条拼接规则（缺一条就露馅）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>规则</th><th>为什么</th></tr></thead><tbody><tr><td>1</td><td>中心距 = 单元宽，<strong>误差 ≤ 5 mm</strong></td><td>有缝就露馅，重叠就闪面</td></tr><tr><td>2</td><td><strong>山墙左右各出 0.12 m 半墙</strong> → 拼成 0.24 m</td><td>两侧都出 0.24 会<strong>重合面 z-fighting</strong>；0.12+0.12 才是真实砖墙厚</td></tr><tr><td>3</td><td><strong>屋顶各自独立</strong>（各自女儿墙、各自坡向山墙）</td><td>中国沿街屋顶本来就各自独立、有高差；通长屋面是最假的</td></tr><tr><td>4</td><td>招牌<strong>分段</strong>：每单元自带自己那段 + <code>sign_panels</code></td><td>36 m 通长招牌违反 CJJ/T 149「宽 ≤ 开间」</td></tr></tbody></table></div>
+<h3 id="4-5-2-相邻单元必须允许不同">4.5.2 相邻单元必须允许不同</h3>
+<p>层数（1/2/3）· 女儿墙高 · 外墙色 · 卷帘门开合 · 招牌。 <strong>同色同高连续超过 4 间即不合格</strong>（这也顺手解了 R64 的"每户一模一样"）。</p>
+<h3 id="4-5-3-拆与不拆的判据">4.5.3 拆与不拆的判据</h3>
+<div class="tw"><table><thead><tr><th>拆</th><th>不拆</th></tr></thead><tbody><tr><td><code>shop_street</code>（6 间店）→ <code>shop_unit</code></td><td><code>county_walkup</code>（3 个楼梯间）</td></tr><tr><td><code>town_shop</code>（3 间店）→ <code>town_shop_unit</code></td><td><code>county_danwei</code>（4 个单元）</td></tr><tr><td><code>vlg_house_row</code>（4 户）→ <code>row_house_unit</code></td><td>—</td></tr></tbody></table></div>
+<p><strong>判据：有独立店面 / 独立产权 ⇒ 拆；共用楼梯、共用屋顶 ⇒ 不拆。</strong></p>
+<hr>
 <h2 id="五-不重复-靠结构-不靠多画模型">五、⭐ "不重复"靠结构，不靠多画模型</h2>
 <blockquote>开发者：「建筑还要<strong>不重复</strong>」。</blockquote>
 <p><strong>穷举 271 个模型永远做不出"不重复"</strong>，但<strong>组合可以</strong>：</p>
@@ -275,7 +296,7 @@ Site {
 <hr>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-11-27</strong>：首版。开发者提出"建筑要不重复 + CS1 有资产编辑器 + 布局绿化道路都是模块拼的"。</li></ul>
-<p>  定下三件核心：   ① <strong><code>blueprint</code> 是唯一装配描述</strong>，系统生成与玩家编辑<strong>同 schema</strong>（否则编辑器上线要重做全部存储）；   ② <strong>能重算的不存</strong>（系统楼只存 <code>archetype + seed</code>），<strong>不能重算的必须存</strong>（玩家蓝图）；   ③ ⭐ <strong>"不重复"靠组合结构</strong>（≥10⁹ 量级），并给出<strong>按玩家可感知顺序</strong>的优先级   （层数/体量 → 场地 → 槽色 → 招牌 → 模块），⚠ 只做模块的千变万化是<strong>最容易犯的错</strong>；   ④ 厘清 <code>compound</code>（小区级）与 <code>blueprint.site</code>（单栋院落）的分界，<strong>不许重复计</strong>；   ⑤ 编辑器六条必备（<strong>一键随机种子</strong>最要紧——编辑器价值是"大量变体"，不是"做一件艺术品"）。</p><div class="pager"><a href="design-26-policy.html">← 26 · 政策：为什么不能照抄 CS1</a><a href="design-28-workshop.html">28 创意工坊与内容分发 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-为什么现在就要定-而不是等做编辑器">一、为什么现在就要定，而不是等做编辑器</a><a class="l2" href="#二-核心判断-blueprint-是唯一的装配描述">二、核心判断：blueprint 是唯一的装配描述</a><a class="l2" href="#三-三层-模板-装配-摆放">三、三层：模板 → 装配 → 摆放</a><a class="l2" href="#四-blueprint-结构">四、blueprint 结构</a><a class="l4" href="#4-0-site-各字段对应哪一层-2026-12-09-补-r60">4.0 ⭐ site 各字段对应哪一层（2026-12-09 补，R60）</a><a class="l2" href="#五-不重复-靠结构-不靠多画模型">五、⭐ "不重复"靠结构，不靠多画模型</a><a class="l2" href="#六-资产编辑器-ui-打磨年-但规格先定">六、资产编辑器 UI（打磨年，但规格先定）</a><a class="l2" href="#七-性能-按-blueprint_id-合并缓存">七、性能：按 blueprint_id 合并缓存</a><a class="l2" href="#八-与其它系统的接口">八、与其它系统的接口</a><a class="l2" href="#九-验收">九、验收</a><a class="l2" href="#十-排期与待定">十、排期与待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  定下三件核心：   ① <strong><code>blueprint</code> 是唯一装配描述</strong>，系统生成与玩家编辑<strong>同 schema</strong>（否则编辑器上线要重做全部存储）；   ② <strong>能重算的不存</strong>（系统楼只存 <code>archetype + seed</code>），<strong>不能重算的必须存</strong>（玩家蓝图）；   ③ ⭐ <strong>"不重复"靠组合结构</strong>（≥10⁹ 量级），并给出<strong>按玩家可感知顺序</strong>的优先级   （层数/体量 → 场地 → 槽色 → 招牌 → 模块），⚠ 只做模块的千变万化是<strong>最容易犯的错</strong>；   ④ 厘清 <code>compound</code>（小区级）与 <code>blueprint.site</code>（单栋院落）的分界，<strong>不许重复计</strong>；   ⑤ 编辑器六条必备（<strong>一键随机种子</strong>最要紧——编辑器价值是"大量变体"，不是"做一件艺术品"）。</p><div class="pager"><a href="design-26-policy.html">← 26 · 政策：为什么不能照抄 CS1</a><a href="design-28-workshop.html">28 创意工坊与内容分发 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-为什么现在就要定-而不是等做编辑器">一、为什么现在就要定，而不是等做编辑器</a><a class="l2" href="#二-核心判断-blueprint-是唯一的装配描述">二、核心判断：blueprint 是唯一的装配描述</a><a class="l2" href="#三-三层-模板-装配-摆放">三、三层：模板 → 装配 → 摆放</a><a class="l2" href="#四-blueprint-结构">四、blueprint 结构</a><a class="l4" href="#4-0-site-各字段对应哪一层-2026-12-09-补-r60">4.0 ⭐ site 各字段对应哪一层（2026-12-09 补，R60）</a><a class="l3" href="#4-5-沿轴拼接-tiling-r78-2026-12-12">4.5 沿轴拼接：tiling（R78，2026-12-12）</a><a class="l3" href="#4-5-1-四条拼接规则-缺一条就露馅">4.5.1 四条拼接规则（缺一条就露馅）</a><a class="l3" href="#4-5-2-相邻单元必须允许不同">4.5.2 相邻单元必须允许不同</a><a class="l3" href="#4-5-3-拆与不拆的判据">4.5.3 拆与不拆的判据</a><a class="l2" href="#五-不重复-靠结构-不靠多画模型">五、⭐ "不重复"靠结构，不靠多画模型</a><a class="l2" href="#六-资产编辑器-ui-打磨年-但规格先定">六、资产编辑器 UI（打磨年，但规格先定）</a><a class="l2" href="#七-性能-按-blueprint_id-合并缓存">七、性能：按 blueprint_id 合并缓存</a><a class="l2" href="#八-与其它系统的接口">八、与其它系统的接口</a><a class="l2" href="#九-验收">九、验收</a><a class="l2" href="#十-排期与待定">十、排期与待定</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>
