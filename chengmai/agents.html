@@ -19,7 +19,7 @@
 <div class="grp">入门</div>
 <a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
-<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。">文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。</a>
 <a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -109,6 +109,7 @@
 <a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
 <a href="reports-2026-12-13-clouds-batch1.html" title="云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）">云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）</a>
 <a href="reports-2026-12-13-三线交付复核与裁决请求.html" title="12-13 三线交付 · 复核结论与裁决请求">12-13 三线交付 · 复核结论与裁决请求</a>
+<a href="reports-2026-12-20-代码量统计与CS1对比.html" title="代码量统计 · 城脉 v2 vs CS1（2026-12-20）">代码量统计 · 城脉 v2 vs CS1（2026-12-20）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -192,6 +193,13 @@
 <p>   实际给的是<strong>预设</strong>，不是<strong>属性全集</strong>。<strong>"我有几个模板" ≠ "这个维度可调"</strong>。</p>
 <p>⚠ 这条与 §二·五·五 不冲突：那里说"别一想起就加一条"（防膨胀）， 这里说"别只做点到的那几个"（防遗漏）。<strong>两者共同的解是：先找全集，再标优先级。</strong></p>
 <hr>
+<h2 id="二-五-七-进本体才算交付-截图只验-ui-2026-12-17-r82">二·五·七、⭐ 进本体才算交付；截图只验 UI（2026-12-17 · R82）</h2>
+<blockquote><strong>开发者原话</strong>：截图有局限（AI 没有人类那样的多模态能力）；除 UI 外截图不需要你做；<br>每加一个功能就加进游戏本体，不要临时场景，然后我来测试 —— 不然一堆临时场景后面不好接，单独测试没问题、接在一起就出问题。</blockquote>
+<p><strong>规则</strong>：</p>
+<ol><li><strong>交付形态 = 游戏本体可达</strong>。本体入口 <code>scenes/main.tscn</code> → <code>world.tscn</code>，玩家路径 = 主菜单 → 新游戏/读档 → 世界 → HUD / 按键。</li></ol>
+<p>   临时场景（<code>road_edit.tscn</code> / <code>road_form_probe.tscn</code>）、启动参数（<code>--gen-roads</code> / <code>--zoning-demo</code> / <code>--weather=*</code>）、探针脚本只是开发期工具，<strong>不算交付</strong>。</p>
+<ol><li>交付报告必须写 <strong>「本体入口」</strong> 一段：哪个节点 / 哪个 HUD 按钮 / 哪个可见快捷键 / 从 <code>main.tscn</code> 怎么走到；并给出从 <code>main.tscn</code> 起步的集成验证输出。只接临时场景 ⇒ 协调者判「未交付」，不得入账。</li><li><strong>截图只用于 UI / 排版</strong>（页面、文字、控件、布局）。玩法、手感、模型观感、场景氛围、性能一律由开发者实测，AI 不再拍这类验收截图，也不必为此准备截图；<code>bench/shots/*.png</code> 只作 bug 定位附件。</li><li>功能落点别只挑「好做的场景」：能进本体就进本体；若本体接入需要改别的文件（装配/场景/HUD），<strong>在报告的「需要协调者做什么」里写清</strong>，由协调者合并，不要另建一个平行场景绕开。</li><li>建模 / 音频同理：模型要登记进 <code>registry</code>、能被 <code>AssetLibrary</code> 加载、在 <code>world</code> 里出现；不是只放了 glb / 只出了画廊图。</li></ol>
+<hr>
 <h2 id="二-六-多子代理并行-靠契约互通-不靠对话互通-2026-11-22">二·六、多子代理并行：靠契约互通，不靠对话互通（2026-11-22）</h2>
 <blockquote>背景：开发者明确「要多开子代理，但子代理上下文要互通，不然模块之间连不起来」。<br><strong>"互通"的正确形态不是把聊天记录互相粘贴</strong>（越传越乱、越传越长），而是：</blockquote>
 <h3 id="四条原则">四条原则</h3>
@@ -211,6 +219,12 @@
 - 受影响的断言：
 - 下游需要做什么：</code></pre>
 <p>没有这一段 ⇒ 视为<strong>未完成</strong>，不许合并。</p>
+<h2 id="二-七-协作者分工-目录所有权-2026-12-19-r86">二·七、协作者分工：目录所有权（2026-12-19 · R86）</h2>
+<blockquote>起因：协作者下载 5 天前快照另做了独立 2D 网页版（<code>web/</code>），主仓已在 main 上前进 20 个提交，直接合并会变成两套实现。裁定见 <code>docs/decisions.md</code> R85（3D 主线）/ R86（分工）。</blockquote>
+<div class="tw"><table><thead><tr><th>目录 / 文件</th><th>Owner</th><th>说明</th></tr></thead><tbody><tr><td><code>scenes/<strong></code> · <code>scripts/view/</strong></code> · <code>scripts/ui/**</code></td><td>开发者</td><td>Godot 3D 本体、HUD、音频外壳、相机、表现</td></tr><tr><td><code>scripts/sim/road/<strong></code> · <code>scripts/sim/zoning/</strong></code></td><td>开发者</td><td>道路修建（B2）/ 分区生长（B3）</td></tr><tr><td><code>assets/<strong></code> · <code>tools/blender/</strong></code></td><td>开发者</td><td>3D 资产与建模脚本</td></tr><tr><td><code>docs/**</code> · <code>docs/decisions.md</code> · 验收 <code>✅</code>（R44）· 进度页 · 导出 exe</td><td>开发者</td><td>主线口径与裁量</td></tr><tr><td><code>scripts/sim/{population,employment,finance,utility,services,traffic}/**</code></td><td><strong>协作者</strong></td><td>B4–B6 的 C# 仿真层（各系统 ≤3 个 <code>.cs</code>，契约见 <code>docs/contracts/*.md</code>）</td></tr><tr><td><code>config/sim/{population,employment,finance,utility,services,traffic}.json</code></td><td><strong>协作者</strong></td><td>只增不改键名；改键要先提裁定</td></tr><tr><td><code>bench/coretest/&amp;lt;System&amp;gt;Tests.cs</code>（新增）</td><td><strong>协作者</strong></td><td>新断言文件；<code>coretest.csproj</code> / <code>Program.cs</code> 只允许各加一行引用（公共文件，由 owner 合并）</td></tr><tr><td>公共文件：<code>scripts/ui/GameBoot.cs</code> · <code>project.godot</code> · <code>assets/registry.json</code> · <code>scripts/sim/zoning/**</code> · <code>bench/coretest/Program.cs</code> 结构改动</td><td>开发者合并</td><td>协作者需要接线时在 PR 描述里写「需要 owner 做的接线」一行，由 owner 接</td></tr><tr><td><code>web/**</code> · <code>.github/workflows/web-ci.yml</code></td><td>协作者自有（<code>second</code> 分支）</td><td>按 R85 不合 main、不进进度页</td></tr></tbody></table></div>
+<p><strong>分工落地（12-19 深夜）</strong>：协作者电脑性能不强 ⇒ 他只做 C# 仿真层（纯写码）；<strong>建模（Blender/GPU 重活）、美术素材、音乐/音频归开发者</strong>，建模与音乐可走豆包额度（<code>modeling-veg-02.md</code> 恢复、<code>audio-round-02.md</code> 派工）。</p>
+<p><strong>协作规矩</strong>：短分支 <code>feat/&amp;lt;系统&amp;gt;-&amp;lt;描述&amp;gt;</code> 从 <code>main</code> 拉；一个 PR 一件事（建议 &lt; 800 行、只动自己目录）；不改 <code>docs/**</code>、不写 <code>✅</code>、不直推 main；合并前自跑 <code>dotnet build</code> 0/0 + <code>coretest</code> 全绿 + <code>ContractCheck 9/9</code>；sim 不得 <code>using</code> view/ui、只读 bus、参数读 config。</p>
+<hr>
 <h2 id="三-派活提示词模板-复制改数字即可">三、派活提示词模板（复制改数字即可）</h2>
 <pre class="code"><code># 任务
 
@@ -262,7 +276,7 @@ godot --headless --path . --script res://tools/Acceptance.cs -- --case=&lt;系�
 <p>实例（<code>23-construction</code> §4.1）：工期公式用"6 层 18 月 / 121 层 72 月"两点拟合， 这两点对上毫无意义。后来开发者补了第三条：<strong>8 栋 15 层、不到 2 年主体完成、只剩绿化道路</strong>—— 公式在没用这个数据的情况下给出<strong>主体 21.4 月 + 场地 6.0 月</strong>，两个数都对上。 <strong>这才是验证。</strong></p>
 <p>⚠ 反之的教训：本项目已四次口头算错数字（169→171、45→48、187→185、124→126）。 <strong>凡是要写进文档的数字，先跑脚本统计，再写。</strong></p>
 <hr>
-<h2 id="五-验收清单-每个子代理提交前自查-9-条">五、验收清单（每个子代理提交前自查，9 条）</h2>
+<h2 id="五-验收清单-每个子代理提交前自查-10-条">五、验收清单（每个子代理提交前自查，10 条）</h2>
 <pre class="code"><code>[ ] extends SimSystem，只重写 simulate()
 [ ] tick_interval 与 tick_budget_ms 明确声明
 [ ] 没有 import / preload 任何 scripts/view/ 或 scripts/ui/
@@ -271,6 +285,7 @@ godot --headless --path . --script res://tools/Acceptance.cs -- --case=&lt;系�
 [ ] 验收命令在 --headless 下跑通，并打印关键数值（不能只写 PASS）
 [ ] 在 F3 / probe_tick 里能看到自己的耗时行，且低于预算
 [ ] 自己的子场景能单独跑：godot --headless scenes/sim/&lt;系统&gt;.tscn --quit-after 60
+[ ] 新功能接进了游戏本体（R82）：报告写明本体入口（按钮/快捷键/节点）+ 从 main.tscn 走通的输出，不是只在临时场景 / 启动参数下可用
 [ ] 写了完成报告（§三 模板最后一段）</code></pre>
 <p><strong>第 6、8 条最容易被跳过，但它们决定"合起来能不能用"。</strong> <strong>第 9 条决定协调者能不能安全合并</strong> —— 子代理不能改装配文件，所以"请把我挂在 X 之后"必须由它写清楚。</p>
 <hr>
@@ -328,12 +343,14 @@ godot --headless --path . --script res://tools/Acceptance.cs -- --case=&lt;系�
 <ol><li><strong>一个子代理只拿一个目录</strong>，明确告诉它"其它目录只读"</li><li><strong>报告是唯一交接物</strong>，会话上下文不会传给下一个会话</li><li><strong>协调者永远是你</strong>（或一个主会话），子代理不改装配</li><li><strong>验收命令必须能复制粘贴跑</strong>，不接受"我看过是对的"</li></ol>
 <hr>
 <h2 id="变更记录">变更记录</h2>
+<ul><li><strong>2026-12-19</strong>：新增 <strong>§二·七 协作者分工：目录所有权（R86）</strong> —— 协作者负责 <code>scripts/sim/{population,employment,finance,utility,services,traffic}/**</code> 与对应 config/新断言文件；开发者保留 3D 本体与公共文件合并。</li></ul>
+<ul><li><strong>2026-12-17</strong>：新增 <strong>§二·五·七 进本体才算交付；截图只验 UI（R82）</strong>；验收清单 9 → 10 条（新增「本体可达」条）。</li></ul>
 <ul><li><strong>2026-11-22</strong>：新增 <strong>§二·六 多子代理并行：靠契约互通</strong>（四条原则 / 并行度 / 契约冻结三步 / 反例 / 接口留痕），</li></ul>
 <p>  配套 <code>docs/contracts/</code> 八张契约卡；完成报告模板加「接口变更」段（缺它视为未完成）。</p>
 <ul><li><strong>2026-12-04</strong>：坑表 17 → <strong>18 条</strong>（补「Godot C# 类名必须等于文件名」，<code>view/</code> 迁移时真踩过）；</li></ul>
 <p>  并把第 14/15 条的「跨语言」注明是 <strong>C#↔Rust native（R32）</strong>，与 R37「全 C#」不冲突。</p>
 <ul><li><strong>2026-11-15</strong>：首版（AI 起草，待开发者拍板）。含六段派活模板、七条禁令、九条验收清单、</li></ul>
-<p>  冲突处理表、15 条已踩过的坑（13 条继承 v1 + 2 条跨语言）。</p><div class="pager"><a href="handoff.html">← 交接单（HANDOFF）</a><a href="glossary.html">术语表 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-什么时候才开">一、什么时候才开</a><a class="l2" href="#二-怎么切-按目录-不按功能">二、怎么切：按目录，不按功能</a><a class="l2" href="#二-五-语言分工-2026-11-17-立-2026-11-28-由-r37-改为全-c">二·五、语言分工（2026-11-17 立，2026-11-28 由 R37 改为全 C</a><a class="l2" href="#二-五-五-接到-新现象-时-先归类-别急着加功能-2026-11-22">二·五·五、接到"新现象"时：先归类，别急着加功能（2026-11-22）</a><a class="l2" href="#二-五-六-开发者点到的只是样本-不是全集-2026-11-25">二·五·六、⭐ 开发者点到的只是样本，不是全集（2026-11-25）</a><a class="l2" href="#二-六-多子代理并行-靠契约互通-不靠对话互通-2026-11-22">二·六、多子代理并行：靠契约互通，不靠对话互通（2026-11-22）</a><a class="l3" href="#四条原则">四条原则</a><a class="l3" href="#并行度-沿用-plan-md-六">并行度（沿用 ../plan.md §六）</a><a class="l3" href="#并行前的-契约冻结-三步-缺一步就会撞车">并行前的"契约冻结"三步（缺一步就会撞车）</a><a class="l3" href="#反例-v1-就是这么散的">反例（v1 就是这么散的）</a><a class="l3" href="#交付时的-接口留痕-并入-八-报告模板">交付时的"接口留痕"（并入 §八 报告模板）</a><a class="l2" href="#三-派活提示词模板-复制改数字即可">三、派活提示词模板（复制改数字即可）</a><a class="l2" href="#四-子代理不许做的七件事">四、子代理不许做的七件事</a><a class="l2" href="#四-五-数字的三种可信度-2026-11-26-立-起因一次真实误判">四·五、数字的三种可信度（2026-11-26 立，起因一次真实误判）</a><a class="l2" href="#五-验收清单-每个子代理提交前自查-9-条">五、验收清单（每个子代理提交前自查，9 条）</a><a class="l2" href="#六-冲突处理">六、冲突处理</a><a class="l2" href="#七-已知的坑-18-条-13-条-v1-实测-2-条跨语言-c-rust-native-r32-1-条空桩装配-1-条别让用户点编辑器-1-条-godot-c-命名">七、已知的坑（18 条 = 13 条 v1 实测 + 2 条跨语言（C#↔Rust na</a><a class="l3" href="#跨语言-c-rust-native-r32-三条门槛全过才用-与-r37-的-全-c-不冲突-那说的是-gdscript-已取消">跨语言：C# ↔ Rust native（R32 三条门槛全过才用，与 R37 的"全 </a><a class="l2" href="#八-完成报告模板">八、完成报告模板</a><a class="l2" href="#九-在各工具里怎么落地">九、在各工具里怎么落地</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  冲突处理表、15 条已踩过的坑（13 条继承 v1 + 2 条跨语言）。</p><div class="pager"><a href="handoff.html">← 交接单（HANDOFF）</a><a href="glossary.html">术语表 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-什么时候才开">一、什么时候才开</a><a class="l2" href="#二-怎么切-按目录-不按功能">二、怎么切：按目录，不按功能</a><a class="l2" href="#二-五-语言分工-2026-11-17-立-2026-11-28-由-r37-改为全-c">二·五、语言分工（2026-11-17 立，2026-11-28 由 R37 改为全 C</a><a class="l2" href="#二-五-五-接到-新现象-时-先归类-别急着加功能-2026-11-22">二·五·五、接到"新现象"时：先归类，别急着加功能（2026-11-22）</a><a class="l2" href="#二-五-六-开发者点到的只是样本-不是全集-2026-11-25">二·五·六、⭐ 开发者点到的只是样本，不是全集（2026-11-25）</a><a class="l2" href="#二-五-七-进本体才算交付-截图只验-ui-2026-12-17-r82">二·五·七、⭐ 进本体才算交付；截图只验 UI（2026-12-17 · R82）</a><a class="l2" href="#二-六-多子代理并行-靠契约互通-不靠对话互通-2026-11-22">二·六、多子代理并行：靠契约互通，不靠对话互通（2026-11-22）</a><a class="l3" href="#四条原则">四条原则</a><a class="l3" href="#并行度-沿用-plan-md-六">并行度（沿用 ../plan.md §六）</a><a class="l3" href="#并行前的-契约冻结-三步-缺一步就会撞车">并行前的"契约冻结"三步（缺一步就会撞车）</a><a class="l3" href="#反例-v1-就是这么散的">反例（v1 就是这么散的）</a><a class="l3" href="#交付时的-接口留痕-并入-八-报告模板">交付时的"接口留痕"（并入 §八 报告模板）</a><a class="l2" href="#二-七-协作者分工-目录所有权-2026-12-19-r86">二·七、协作者分工：目录所有权（2026-12-19 · R86）</a><a class="l2" href="#三-派活提示词模板-复制改数字即可">三、派活提示词模板（复制改数字即可）</a><a class="l2" href="#四-子代理不许做的七件事">四、子代理不许做的七件事</a><a class="l2" href="#四-五-数字的三种可信度-2026-11-26-立-起因一次真实误判">四·五、数字的三种可信度（2026-11-26 立，起因一次真实误判）</a><a class="l2" href="#五-验收清单-每个子代理提交前自查-10-条">五、验收清单（每个子代理提交前自查，10 条）</a><a class="l2" href="#六-冲突处理">六、冲突处理</a><a class="l2" href="#七-已知的坑-18-条-13-条-v1-实测-2-条跨语言-c-rust-native-r32-1-条空桩装配-1-条别让用户点编辑器-1-条-godot-c-命名">七、已知的坑（18 条 = 13 条 v1 实测 + 2 条跨语言（C#↔Rust na</a><a class="l3" href="#跨语言-c-rust-native-r32-三条门槛全过才用-与-r37-的-全-c-不冲突-那说的是-gdscript-已取消">跨语言：C# ↔ Rust native（R32 三条门槛全过才用，与 R37 的"全 </a><a class="l2" href="#八-完成报告模板">八、完成报告模板</a><a class="l2" href="#九-在各工具里怎么落地">九、在各工具里怎么落地</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>

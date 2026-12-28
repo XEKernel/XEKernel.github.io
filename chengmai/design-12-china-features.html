@@ -19,7 +19,7 @@
 <div class="grp">入门</div>
 <a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
-<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。">文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。</a>
 <a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -109,6 +109,7 @@
 <a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
 <a href="reports-2026-12-13-clouds-batch1.html" title="云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）">云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）</a>
 <a href="reports-2026-12-13-三线交付复核与裁决请求.html" title="12-13 三线交付 · 复核结论与裁决请求">12-13 三线交付 · 复核结论与裁决请求</a>
+<a href="reports-2026-12-20-代码量统计与CS1对比.html" title="代码量统计 · 城脉 v2 vs CS1（2026-12-20）">代码量统计 · 城脉 v2 vs CS1（2026-12-20）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -369,7 +370,7 @@
 <p>这样不需要科技树 UI，也不会退化成 4X 游戏；<strong>8 个系统的划分完全不动</strong>。</p>
 <div class="tw"><table><thead><tr><th>主线</th><th>演进</th><th>改变什么参数</th><th>置信度</th></tr></thead><tbody><tr><td><strong>交通</strong></td><td>燃油 → 电动（2026–35）→ 自动驾驶（2040s）</td><td>加油站需求 ↓60 %；<strong>道路通行能力 ↑40 %</strong>；停车需求 ↓50 %；出租车司机职业消失</td><td>电动车【确认】，自动驾驶【推测】</td></tr><tr><td><strong>能源</strong></td><td>煤电 → 光伏 / 风电（2030–50）→ ?（2100+）</td><td><strong>动力煤需求 ↓，但化工用煤 ↑</strong>（见 §14.3）；屋顶光伏租金（F83）成为村庄收入</td><td>【确认】方向</td></tr><tr><td><strong>化石工业</strong></td><td><strong>不是衰落，是"减燃料增化工"</strong> —— 见 §14.3</td><td>石油与煤炭<strong>同样适用于"减燃料增化工"</strong>；燃料端萎缩、化工端上升</td><td>【确认】</td></tr><tr><td><strong>建筑</strong></td><td>现浇 → 装配式（2030s）→ 模块化（2050+）</td><td><strong>建造工期 ↓40 %</strong>；塔吊形态变化；建筑可更高更细</td><td>【推测】</td></tr><tr><td><strong>信息</strong></td><td>5G（2026）→ 6G（2035s）</td><td>高新产业（<code>M3h</code>）门槛变化；基站密度需求</td><td>【推测】</td></tr><tr><td><strong>人口</strong></td><td>老龄化加速</td><td>劳动力 ↓；养老金支出 ↑；<strong>学校需求 ↓、医院需求 ↑</strong></td><td>【确认】方向</td></tr></tbody></table></div>
 <p>⚠ <strong>2050 年之后全部标【推测】，且必须做成"可关闭"</strong>： 有些玩家就想玩"当下的中国城市"，不想看科幻。</p>
-<p>⚠ 关闭科技演进 = 沙盒开关之一（<code>01-playable-definition</code> §5.1）， 但<strong>开了它里程碑仍记录</strong>（它不是作弊，是另一种玩法）。</p>
+<p>⚠ 关闭科技演进 = <strong>规则选项</strong>（<code>freeze_tech</code>，<code>01-playable-definition</code> §5.1）， <strong>不计入 <code>sandbox_flags</code></strong>，<strong>开了它里程碑仍记录</strong>（它不是作弊，是另一种玩法）。</p>
 <h3 id="14-3-石油天然气与煤炭-同一个故事-减燃料增化工">14.3 石油天然气与煤炭：同一个故事——"减燃料增化工"</h3>
 <blockquote>用户：「石油天然气呢，石油工业我觉得不会衰落，毕竟石油又不是只能用来提炼燃料油的，<br>况且内燃机在一些情况是电力代替不了的。」<br>补一句：<strong>「煤炭资源也是」</strong>。</blockquote>
 <p><strong>这两条纠正了我的粗心。</strong> 我上一版把能源演进简写成"煤矿需求 ↓"， 隐含了"化石能源整体衰落"——<strong>不成立</strong>。石油和煤炭面临的是<strong>同一个结构位移</strong>：</p>

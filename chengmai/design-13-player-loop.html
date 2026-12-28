@@ -19,7 +19,7 @@
 <div class="grp">入门</div>
 <a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
-<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。">文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。</a>
 <a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -109,6 +109,7 @@
 <a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
 <a href="reports-2026-12-13-clouds-batch1.html" title="云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）">云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）</a>
 <a href="reports-2026-12-13-三线交付复核与裁决请求.html" title="12-13 三线交付 · 复核结论与裁决请求">12-13 三线交付 · 复核结论与裁决请求</a>
+<a href="reports-2026-12-20-代码量统计与CS1对比.html" title="代码量统计 · 城脉 v2 vs CS1（2026-12-20）">代码量统计 · 城脉 v2 vs CS1（2026-12-20）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -218,7 +219,7 @@ GameOver（三种失败）
 │                                                     │
 │                          [ 返回 ]   [ 开 始 ]        │
 └─────────────────────────────────────────────────────┘</code></pre>
-<div class="tw"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td><strong>模式选择后不能改</strong></td><td>中途不可改（<code>01-playable</code> §5.1），界面要<strong>明确写"开始后不可更改"</strong></td></tr><tr><td><strong>种子可编辑</strong></td><td>想复现同一张图要能输入</td></tr><tr><td><strong>预览必须有</strong></td><td>不给预览 = 开局盲选地图，玩家会反复重开</td></tr><tr><td>沙盒</td><td>选沙盒后<strong>展开五个开关</strong>（无限资金 / 全解锁 / 无视规范 / 无污染沉陷 / 不破产）</td></tr><tr><td>⚠ 警告</td><td>沙盒开启后<strong>顶部常驻"沙盒：不记录成就"</strong></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td><strong>模式选择后不能改</strong></td><td>中途不可改（<code>01-playable</code> §5.1），界面要<strong>明确写"开始后不可更改"</strong></td></tr><tr><td><strong>种子可编辑</strong></td><td>想复现同一张图要能输入</td></tr><tr><td><strong>预览必须有</strong></td><td>不给预览 = 开局盲选地图，玩家会反复重开</td></tr><tr><td>沙盒</td><td>选沙盒后<strong>展开七个开关</strong>（全部默认开、可逐项关）：无限资金 / 无限自然资源 / 手绘资源点 / 无视规范 / 关闭污染与沉陷 / 不破产 / 全解锁；「关闭科技演进」为独立规则选项（<code>freeze_tech</code>，任意模式可开、<strong>不算作弊</strong>）</td></tr><tr><td>⚠ 警告</td><td>沙盒开启后<strong>顶部常驻"沙盒：不记录成就"</strong></td></tr></tbody></table></div>
 <h3 id="1-3-读取存档-卡片要显示-足够判断的信息">1.3 读取存档：卡片要显示"足够判断的信息"</h3>
 <pre class="code"><code>┌─ 读取存档 ──────────────────────────────────────────┐
 │ ┌─────┐ 我的城市          2026年3月 · 第 7 年        │

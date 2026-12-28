@@ -19,7 +19,7 @@
 <div class="grp">入门</div>
 <a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
-<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。">文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。</a>
 <a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -109,6 +109,7 @@
 <a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
 <a href="reports-2026-12-13-clouds-batch1.html" title="云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）">云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）</a>
 <a href="reports-2026-12-13-三线交付复核与裁决请求.html" title="12-13 三线交付 · 复核结论与裁决请求">12-13 三线交付 · 复核结论与裁决请求</a>
+<a href="reports-2026-12-20-代码量统计与CS1对比.html" title="代码量统计 · 城脉 v2 vs CS1（2026-12-20）">代码量统计 · 城脉 v2 vs CS1（2026-12-20）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -202,11 +203,13 @@
 <blockquote>用户：「当然也可以'开挂'，CS 有无限金钱和无限自然资源，也有模组可以无中生有<br>自己画出有自然资源的区域，游戏做太难了也不好，可以给一些'外挂'。」</blockquote>
 <p><strong>判断：沙盒不是妥协，是刚需。</strong> 城建游戏有相当一部分玩家是来造景的， 不是来被财政卡死的。但<strong>必须处理一个副作用：开了挂之后，统计与里程碑还准不准。</strong></p>
 <h4 id="三档模式-开局选-中途不可改">三档模式（开局选，中途不可改）</h4>
-<div class="tw"><table><thead><tr><th>模式</th><th>内容</th><th>适合谁</th></tr></thead><tbody><tr><td><strong>标准</strong></td><td>完整经济约束（默认）</td><td>想玩挑战的</td></tr><tr><td><strong>宽松</strong></td><td>破产宽限期 ×3、需求波动减半、事件频率减半</td><td>"我就想安静建个城市"</td></tr><tr><td><strong>沙盒</strong></td><td>资金无限 + 资源无限 + 无视规范 + 关闭灾害；<strong>但人口/交通/地价照常跑</strong></td><td>造景、测试、教学</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>模式</th><th>内容</th><th>适合谁</th></tr></thead><tbody><tr><td><strong>标准</strong></td><td>完整经济约束（默认）</td><td>想玩挑战的</td></tr><tr><td><strong>宽松</strong></td><td>破产宽限期 ×3、需求波动减半、事件频率减半</td><td>"我就想安静建个城市"</td></tr><tr><td><strong>沙盒</strong></td><td><strong>默认打开全部七个沙盒开关</strong>（见下表前七项：资金无限 + 无限自然资源 + 手绘资源点 + 无视规范 + 关闭污染与沉陷 + 不破产 + 全解锁）且可逐项关；<strong>但人口/交通/地价照常跑</strong></td><td>造景、测试、教学</td></tr></tbody></table></div>
 <p>⚠ <strong>沙盒模式仍然跑模拟</strong>（不等于"不跑"）。这样城市还是活的：人会搬进来、车会堵、地价会涨。 只是不会因为没钱而停摆。<strong>这比"完全不跑"有用得多。</strong></p>
 <h4 id="独立开关-任意模式下都可单独打开">独立开关（任意模式下都可单独打开）</h4>
-<div class="tw"><table><thead><tr><th>开关</th><th>作用</th><th>为什么单独给</th></tr></thead><tbody><tr><td><strong>无限资金</strong></td><td>财政不扣款</td><td>CS 同款；最常见的需求</td></tr><tr><td><strong>无限自然资源</strong></td><td>储量不递减、永不枯竭</td><td>CS 同款；让"资源诅咒"不适用</td></tr><tr><td><strong>手绘资源点</strong></td><td><strong>开局可在空白地图上手动放置资源点</strong></td><td>CS 的 mod 功能进本体——解决"我这张图没煤"</td></tr><tr><td><strong>无视规范</strong></td><td>限高 / 日照间距 / 容积率不校验</td><td>造超高塔楼、做奇观</td></tr><tr><td><strong>关闭污染与沉陷</strong></td><td>不做负面反馈</td><td>只想看漂亮城市</td></tr><tr><td><strong>不破产</strong></td><td>余额可为负但不停摆</td><td>比"无限资金"温和，财政数字仍有意义</td></tr><tr><td><strong>关闭科技演进</strong></td><td>技术与规范冻结在开局年代，400 年不变</td><td>有些玩家就想玩"当下的中国城市"，不想看科幻。<strong>它不算作弊，开了仍记录里程碑</strong></td></tr></tbody></table></div>
-<p>⚠ <strong>上表前六项计入 <code>sandbox_flags</code>；最后一项「关闭科技演进」不计入</strong> —— 它是规则选项，不是作弊（详见 <code>12-china-features</code> §14.2）。</p>
+<div class="tw"><table><thead><tr><th>开关</th><th>作用</th><th>为什么单独给</th></tr></thead><tbody><tr><td><strong>无限资金</strong></td><td>财政不扣款</td><td>CS 同款；最常见的需求</td></tr><tr><td><strong>无限自然资源</strong></td><td>储量不递减、永不枯竭</td><td>CS 同款；让"资源诅咒"不适用</td></tr><tr><td><strong>手绘资源点</strong></td><td><strong>开局可在空白地图上手动放置资源点</strong></td><td>CS 的 mod 功能进本体——解决"我这张图没煤"</td></tr><tr><td><strong>无视规范</strong></td><td>限高 / 日照间距 / 容积率不校验</td><td>造超高塔楼、做奇观</td></tr><tr><td><strong>关闭污染与沉陷</strong></td><td>不做负面反馈</td><td>只想看漂亮城市</td></tr><tr><td><strong>不破产</strong></td><td>余额可为负但不停摆</td><td>比"无限资金"温和，财政数字仍有意义</td></tr><tr><td><strong>全解锁</strong></td><td>解锁全部建筑 / 服务 / 政策 / 工具，不受里程碑或人口门槛限制</td><td>沙盒 / 造景 / 测试；CS「全部解锁」同款（<code>unlock_all</code>）</td></tr><tr><td><strong>关闭科技演进</strong></td><td>技术与规范冻结在开局年代，400 年不变</td><td>有些玩家就想玩"当下的中国城市"，不想看科幻。<strong>它不算作弊，开了仍记录里程碑</strong></td></tr></tbody></table></div>
+<p>⚠ <strong>上表前七项计入 <code>sandbox_flags</code>；最后一项「关闭科技演进」不计入</strong> —— 它是规则选项，不是作弊（<code>freeze_tech</code>，详见 <code>12-china-features</code> §14.2）。</p>
+<p><strong><code>sandbox_flags</code> 位掩码（2026-12-20 合并统一，以本表为准；<code>config/difficulty/modes.json</code> 已同步）</strong>：</p>
+<p><code>bit0</code> 无限资金 · <code>bit1</code> 无限自然资源 · <code>bit2</code> 手绘资源点 · <code>bit3</code> 无视规范 · <code>bit4</code> 关闭污染与沉陷 · <code>bit5</code> 不破产 · <code>bit6</code> 全解锁（沙盒默认全开 = <code>0x7F</code> = 127，可逐项关）。 <code>关闭科技演进</code> 单独存 <code>freeze_tech</code>（布尔），不进位掩码。</p>
 <p>⚠ <strong>"手绘资源点"是最值得加的一个</strong>：它把"地图不合我意"从"忍着"变成"自己画"， 成本极低（复用资源点数据结构），却是 mod 生态的雏形。</p>
 <h4 id="存档标记-防止挂污染统计">存档标记（防止挂污染统计）</h4>
 <div class="tw"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td>存档头</td><td>记录 <code>sandbox_flags</code> 位掩码（哪个开关开着）</td></tr><tr><td>里程碑</td><td>开了任一开关 → <strong>里程碑不写入记录</strong>，面板显示「（沙盒）」</td></tr><tr><td>统计曲线</td><td>照常绘制，但顶部标注沙盒标记</td></tr><tr><td>成就</td><td>禁用</td></tr><tr><td><strong>验收断言</strong></td><td><strong>必须在 <code>sandbox_flags = 0</code> 下跑</strong>，否则 A1–A10 全部作废</td></tr></tbody></table></div>
@@ -263,7 +266,7 @@
 <p>  ① §四 去掉"提案/待拍板"（<strong>R7 已裁定</strong>），并补 R7 的"收储成本必须进循环"；   ② <strong>§三 PK4 的"1 万→30 万"改为"0→100 万"</strong>（原写法与 R1 的 100 万可玩目标不一致）；   ③ §五 <strong>地图编辑器从"后期做"改为"B3 前必须可用"</strong>（R17）；   ④ §五 <strong>失败条件补第三条</strong>（满意度崩盘连续 12 月），指向 <code>13-player-loop</code> §五；   ⑤ ⚠ <strong>§六 整节标注"已被 plan.md 批次制取代"</strong>，并作废 <strong>Q1「汇合两套代码」</strong>      ——那是 v1 时代 <code>cs1_replica</code> 并轨计划，<strong>R8 已定"只读不搬"，不存在汇合</strong>；   ⑥ §七 砍掉清单的"环境"<strong>收窄为 DLC1</strong>，但<strong>水体与雨水管网进本体</strong>（F95 内涝是必修项）。</p>
 <ul><li><strong>2026-11-15（六）</strong>：新增 <strong>§5.2 评价体系</strong>（原四级演进顺延为 §5.3）。</li></ul>
 <p>  依据用户「<strong>里程碑不要像 CS 那样按人口来，印度人口那么多也不见得过得很好</strong>」：   <strong>拆成双轨</strong> —— 轨一行政层级（人口驱动、只升不降、<strong>只决定适用规范，不代表好坏</strong>）；   轨二发展评级 <code>D/C/B/A/S</code>（财政健康 30 % / 生活质量 30 % / 产业层次 25 % / 环境 15 %，   <strong>全部按人均或比率，人口不参与</strong>）。   新增<strong>城市类型</strong>（资源型/工业型/商贸型/综合型/创新型）与<strong>成就式里程碑</strong>（取消"人口到 X 就解锁"）。   同步 <code>09-core-tick</code> §3.2 双轨判定、§六 年边界职责。</p>
-<ul><li><strong>2026-11-15（五）</strong>：新增 <strong>§5.1 游戏模式与"外挂"开关</strong>。</li></ul>
+<ul><li><strong>2026-12-20</strong>：§5.1 开关清单<strong>合并统一</strong>（开发者「都有」）：沙盒开关 = <strong>七个</strong>（原六项 + <strong>全解锁</strong>），位掩码 <code>bit0–bit6</code>、沙盒默认 <code>127</code> 可逐项关；<code>关闭科技演进</code> 仍为单独 <code>freeze_tech</code> 不计入；<code>13-player-loop</code> §1.2 / <code>config/difficulty/modes.json</code> / <code>12-china-features</code> §14.2 同步。</li><li><strong>2026-11-15（五）</strong>：新增 <strong>§5.1 游戏模式与"外挂"开关</strong>。</li></ul>
 <p>  依据用户「CS 有无限金钱和无限自然资源，也有模组可以无中生有自己画出有自然资源的区域，   游戏做太难了也不好，可以给一些'外挂'」：   三档模式（标准 / 宽松 / 沙盒）+ 六个独立开关（无限资金 / 无限资源 / <strong>手绘资源点</strong> /   无视规范 / 关闭污染沉陷 / 不破产）+ <strong>存档标记 <code>sandbox_flags</code></strong>。   ⚠ 硬纪律：<strong>验收断言必须在 <code>sandbox_flags = 0</code> 下跑</strong>，否则 A1–A10 全部作废。</p>
 <ul><li><strong>2026-11-15（四）</strong>：<strong>开局修正</strong>（见 <code>decisions.md</code> R11）。上一版把「开局从村庄开始」误读成</li></ul>
 <p>  「开局就有一座村庄」，已改回 <strong>空白地图 + 启动资金</strong>（与 CS 一致）。   新增「起点 ≠ 成长路径」澄清：村庄是<strong>玩家建出来的形态</strong>，不是初始状态。   同轮确认：地图编辑器推后期，但地形数据契约从 B1 就支持外部地图；§七 砍掉清单明确为 <strong>DLC 池</strong>（R12）。</p>

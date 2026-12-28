@@ -19,7 +19,7 @@
 <div class="grp">入门</div>
 <a href="NEXT.html" title="NEXT · 当前进度与下一批任务">NEXT · 当前进度与下一批任务</a>
 <a href="acceptance-log.html" title="验收记录（ACCEPTANCE LOG）">验收记录（ACCEPTANCE LOG）</a>
-<a href="gaps.html" title="文档空白登记（边做边补）">文档空白登记（边做边补）</a>
+<a href="gaps.html" title="文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。">文档空白登记（边做边补）&gt; 为什么有这份文件：设计文档写得再细，也会有一批东西只有动手写代码时才发现"文档没说"。&gt; 不登记就会变成三种坏结果：① 每个人凭感觉定、互相打架 ② 事后忘了为什么这么做 ③ 反复重新讨论。&gt;&gt; 纪律（NEXT.md §六·二）：撞到空白 → 先查 decisions.md / 19-tradeoffs / 12 台账 →&gt; 都没有就按最小可行做 + 在这里登记一行（同一次提交里）→ 若涉及数据形状/存档/Tick/bus，停下提裁定。&gt;&gt; ⚠ 这份表只记"文档没写"的东西，不记待办（待办在 NEXT.md）、不记裁定（裁定在 decisions.md）。</a>
 <a href="INDEX-doc.html" title="INDEX · 按任务查（加功能前先看这一页）">INDEX · 按任务查（加功能前先看这一页）</a>
 <a href="DOCS.html" title="文档地图（按分类）">文档地图（按分类）</a>
 <div class="grp">立法与裁定</div>
@@ -109,6 +109,7 @@
 <a href="reports-2026-12-06-建模重做诊断.html" title="建模重做诊断（2026-12-06）">建模重做诊断（2026-12-06）</a>
 <a href="reports-2026-12-13-clouds-batch1.html" title="云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）">云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）</a>
 <a href="reports-2026-12-13-三线交付复核与裁决请求.html" class="on" title="12-13 三线交付 · 复核结论与裁决请求">12-13 三线交付 · 复核结论与裁决请求</a>
+<a href="reports-2026-12-20-代码量统计与CS1对比.html" title="代码量统计 · 城脉 v2 vs CS1（2026-12-20）">代码量统计 · 城脉 v2 vs CS1（2026-12-20）</a>
 <a href="reports-index.html" title="报告索引">报告索引</a>
 <div class="grp">参考资料</div>
 <a href="reference-gb-standards.html" title="中国规范参考 · 建筑形态相关（只读）">中国规范参考 · 建筑形态相关（只读）</a>
@@ -195,7 +196,7 @@ ORM 贴图：body/roof/base/glass/metal 的 md5 五个各不相同（只有 sign
 <hr>
 <h2 id="5-我这一轮做了什么-没做什么">5 · 我这一轮做了什么 / 没做什么</h2>
 <p><strong>做了</strong>：重跑四条基线、拆 5 辆车的 GLB（因子 + ORM 指纹）、看 4 张关键截图（<code>g9_mist_aerial</code> / <code>g20_above_up</code> / <code>g21_crop50</code> / <code>zoning_shops</code>）、 逐符号核对 <code>AssetLibrary</code> 两方改动是否共存、核对 <code>uses[]</code> 与 zoning 规模。</p>
-<p><strong>没做</strong>：未改任何代码、未 <code>git add</code>、未 commit、未 push、未动任何他人未提交文件。</p><div class="pager"><a href="reports-2026-12-13-clouds-batch1.html">← 云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）</a><a href="reports-index.html">报告索引 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-一句话">0 · 一句话</a><a class="l2" href="#1-复核结论-我自己跑-不采信汇报">1 · 复核结论（我自己跑，不采信汇报）</a><a class="l3" href="#1-1-云-两个真-bug-修对了-这是这轮最有价值的">1.1 云：两个真 bug 修对了（这是这轮最有价值的）</a><a class="l3" href="#1-2-车辆-r-4-那条-fail-是误报-但汇报的说法不成立">1.2 车辆：R-4 那条 FAIL 是误报，但汇报的说法不成立</a><a class="l2" href="#2-三条请你裁决">2 · 三条请你裁决</a><a class="l3" href="#2-1-g9-city_slab-33-m-被淹没-判据写错了-不是实现错了">2.1 ⭐ G9「city_slab 33 m 被淹没」——判据写错了，不是实现错了</a><a class="l3" href="#2-2-塔尖穿云-云海平面必须在云顶之下">2.2 ⭐ 塔尖穿云 ⇔ 云海平面必须在云顶之下</a><a class="l3" href="#2-3-fps-被另一会话干扰-建议不阻塞">2.3 fps 被另一会话干扰 —— 建议不阻塞</a><a class="l2" href="#3-四条新风险-我认为要记-但不必现在决策">3 · 四条新风险（我认为要记，但不必现在决策）</a><a class="l2" href="#4-我建议的下一步顺序">4 · 我建议的下一步顺序</a><a class="l2" href="#5-我这一轮做了什么-没做什么">5 · 我这一轮做了什么 / 没做什么</a></div></div></main>
+<p><strong>没做</strong>：未改任何代码、未 <code>git add</code>、未 commit、未 push、未动任何他人未提交文件。</p><div class="pager"><a href="reports-2026-12-13-clouds-batch1.html">← 云层第一批交付报告（R74 日盘 / R77 两处 AddChild / R80 云体积与高度分层）</a><a href="reports-2026-12-20-代码量统计与CS1对比.html">代码量统计 · 城脉 v2 vs CS1（2026-12-20） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#0-一句话">0 · 一句话</a><a class="l2" href="#1-复核结论-我自己跑-不采信汇报">1 · 复核结论（我自己跑，不采信汇报）</a><a class="l3" href="#1-1-云-两个真-bug-修对了-这是这轮最有价值的">1.1 云：两个真 bug 修对了（这是这轮最有价值的）</a><a class="l3" href="#1-2-车辆-r-4-那条-fail-是误报-但汇报的说法不成立">1.2 车辆：R-4 那条 FAIL 是误报，但汇报的说法不成立</a><a class="l2" href="#2-三条请你裁决">2 · 三条请你裁决</a><a class="l3" href="#2-1-g9-city_slab-33-m-被淹没-判据写错了-不是实现错了">2.1 ⭐ G9「city_slab 33 m 被淹没」——判据写错了，不是实现错了</a><a class="l3" href="#2-2-塔尖穿云-云海平面必须在云顶之下">2.2 ⭐ 塔尖穿云 ⇔ 云海平面必须在云顶之下</a><a class="l3" href="#2-3-fps-被另一会话干扰-建议不阻塞">2.3 fps 被另一会话干扰 —— 建议不阻塞</a><a class="l2" href="#3-四条新风险-我认为要记-但不必现在决策">3 · 四条新风险（我认为要记，但不必现在决策）</a><a class="l2" href="#4-我建议的下一步顺序">4 · 我建议的下一步顺序</a><a class="l2" href="#5-我这一轮做了什么-没做什么">5 · 我这一轮做了什么 / 没做什么</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>
