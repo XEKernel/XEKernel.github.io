@@ -47,6 +47,8 @@
 <a href="design-26-policy.html" title="26 · 政策：为什么不能照抄 CS1">26 · 政策：为什么不能照抄 CS1</a>
 <a href="design-27-building-editor.html" title="27 建筑装配与资产编辑器">27 建筑装配与资产编辑器</a>
 <a href="design-28-workshop.html" title="28 创意工坊与内容分发">28 创意工坊与内容分发</a>
+<a href="design-29-water.html" title="29 · 水：水源、水体与流体模拟（R90 新增）">29 · 水：水源、水体与流体模拟（R90 新增）</a>
+<a href="design-30-asset-editor.html" title="30 · 资产编辑器设计（组合资产 / 自定义模型 / 地基内规划 / 游戏内放置）">30 · 资产编辑器设计（组合资产 / 自定义模型 / 地基内规划 / 游戏内放置）</a>
 <div class="grp">规模与特色</div>
 <a href="design-11-scale.html" title="11 · 规模架构（Megacity Scale）">11 · 规模架构（Megacity Scale）</a>
 <a href="design-12-china-features.html" title="12 · 中国特色机制台账（含 DLC 池）">12 · 中国特色机制台账（含 DLC 池）</a>
@@ -70,6 +72,7 @@
 <a href="assets-modeling-backlog.html" title="建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）">建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a>
 <a href="assets-agent-plan.html" class="on" title="资产任务分包方案（可直接交给另一个 AI 开子代理）">资产任务分包方案（可直接交给另一个 AI 开子代理）</a>
 <div class="grp">计划与纪律</div>
+<a href="design-31-play-differentiation.html" title="31 · 差异化玩法深化与建造底线战略（2026-12-28 拍板）">31 · 差异化玩法深化与建造底线战略（2026-12-28 拍板）</a>
 <a href="design-16-progressive-play.html" title="16 · 渐进可玩：按城市等级切片，边做边玩">16 · 渐进可玩：按城市等级切片，边做边玩</a>
 <a href="design-19-tradeoffs.html" title="19 · 取舍登记册：性能 vs 现实 vs 效果">19 · 取舍登记册：性能 vs 现实 vs 效果</a>
 <a href="plan.html" title="v2 推进规划 · 按批次">v2 推进规划 · 按批次</a>
@@ -312,7 +315,7 @@ SA-4 验收工具（独立，不参与制作）
 <p>⚠ <strong>任何一项 FAIL 不要自行降标消化</strong>，写进"未决问题"由主 agent 与开发者裁定。</p>
 <h2 id="变更记录">变更记录</h2>
 <ul><li><strong>2026-11-24</strong>：首版。4 个子任务（SA-1 材质库地基 / SA-2 第一批返修 / SA-3 第二批新建 / SA-4 独立验收），</li></ul>
-<p>  给出依赖图、每任务的边界与硬约束、可直接粘贴的总提示词。   ⭐ 分包的核心动机：<strong>第一批的失败不是质量差，是"做的人和判的人是一个"</strong>——SA-4 必须独立。   新增 <code>check_realism.py</code> 的 <strong>R-4（材质参数指纹不得与同批完全相同）</strong>，专门防"一套参数打天下"重演。</p><div class="pager"><a href="assets-modeling-backlog.html">← 建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a><a href="design-16-progressive-play.html">16 · 渐进可玩：按城市等级切片，边做边玩 →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-为什么要分包-而不是一个人从头做到尾">一、为什么要分包（而不是一个人从头做到尾）</a><a class="l2" href="#二-任务树与依赖">二、任务树与依赖</a><a class="l2" href="#三-sa-1-材质库-渲染配置-地基">三、SA-1 材质库 + 渲染配置（地基）</a><a class="l3" href="#3-1-任务边界">3.1 任务边界</a><a class="l3" href="#3-2-输入">3.2 输入</a><a class="l3" href="#3-3-交付">3.3 交付</a><a class="l3" href="#3-4-硬约束-违反即退回">3.4 硬约束（违反即退回）</a><a class="l3" href="#3-5-验收">3.5 验收</a><a class="l2" href="#四-sa-2-第一批返修-8-个">四、SA-2 第一批返修（8 个）</a><a class="l3" href="#4-1-任务边界">4.1 任务边界</a><a class="l3" href="#4-2-输入">4.2 输入</a><a class="l3" href="#4-3-交付">4.3 交付</a><a class="l3" href="#4-4-硬约束">4.4 硬约束</a><a class="l3" href="#4-5-验收">4.5 验收</a><a class="l2" href="#五-sa-3-第二批新建-16-个">五、SA-3 第二批新建（16 个）</a><a class="l3" href="#5-1-任务边界">5.1 任务边界</a><a class="l3" href="#5-2-输入">5.2 输入</a><a class="l3" href="#5-3-三组各自的额外要求">5.3 三组各自的额外要求</a><a class="l3" href="#5-4-验收">5.4 验收</a><a class="l2" href="#六-sa-4-验收工具-独立-不参与制作">六、SA-4 验收工具（独立，不参与制作）</a><a class="l3" href="#6-1-要写的两个脚本">6.1 要写的两个脚本</a><a class="l3" href="#6-2-sa-4-的独立性要求">6.2 SA-4 的独立性要求</a><a class="l2" href="#七-分包提示词-可直接粘给另一个-ai">七、分包提示词（可直接粘给另一个 AI）</a><a class="l2" href="#八-汇总与回传">八、汇总与回传</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
+<p>  给出依赖图、每任务的边界与硬约束、可直接粘贴的总提示词。   ⭐ 分包的核心动机：<strong>第一批的失败不是质量差，是"做的人和判的人是一个"</strong>——SA-4 必须独立。   新增 <code>check_realism.py</code> 的 <strong>R-4（材质参数指纹不得与同批完全相同）</strong>，专门防"一套参数打天下"重演。</p><div class="pager"><a href="assets-modeling-backlog.html">← 建模清单 · 执行版（建筑 / 道路 / 小物件 / 地面 / 车辆人物）</a><a href="design-31-play-differentiation.html">31 · 差异化玩法深化与建造底线战略（2026-12-28 拍板） →</a></div></article><div class="toc"><b>本页目录</b><a class="l2" href="#一-为什么要分包-而不是一个人从头做到尾">一、为什么要分包（而不是一个人从头做到尾）</a><a class="l2" href="#二-任务树与依赖">二、任务树与依赖</a><a class="l2" href="#三-sa-1-材质库-渲染配置-地基">三、SA-1 材质库 + 渲染配置（地基）</a><a class="l3" href="#3-1-任务边界">3.1 任务边界</a><a class="l3" href="#3-2-输入">3.2 输入</a><a class="l3" href="#3-3-交付">3.3 交付</a><a class="l3" href="#3-4-硬约束-违反即退回">3.4 硬约束（违反即退回）</a><a class="l3" href="#3-5-验收">3.5 验收</a><a class="l2" href="#四-sa-2-第一批返修-8-个">四、SA-2 第一批返修（8 个）</a><a class="l3" href="#4-1-任务边界">4.1 任务边界</a><a class="l3" href="#4-2-输入">4.2 输入</a><a class="l3" href="#4-3-交付">4.3 交付</a><a class="l3" href="#4-4-硬约束">4.4 硬约束</a><a class="l3" href="#4-5-验收">4.5 验收</a><a class="l2" href="#五-sa-3-第二批新建-16-个">五、SA-3 第二批新建（16 个）</a><a class="l3" href="#5-1-任务边界">5.1 任务边界</a><a class="l3" href="#5-2-输入">5.2 输入</a><a class="l3" href="#5-3-三组各自的额外要求">5.3 三组各自的额外要求</a><a class="l3" href="#5-4-验收">5.4 验收</a><a class="l2" href="#六-sa-4-验收工具-独立-不参与制作">六、SA-4 验收工具（独立，不参与制作）</a><a class="l3" href="#6-1-要写的两个脚本">6.1 要写的两个脚本</a><a class="l3" href="#6-2-sa-4-的独立性要求">6.2 SA-4 的独立性要求</a><a class="l2" href="#七-分包提示词-可直接粘给另一个-ai">七、分包提示词（可直接粘给另一个 AI）</a><a class="l2" href="#八-汇总与回传">八、汇总与回传</a><a class="l2" href="#变更记录">变更记录</a></div></div></main>
 </div>
 <footer>城脉 v2 · 设计文档 · 由 <code>tools/build_docs_site.py</code> 从仓库 Markdown 生成</footer>
 </body></html>
