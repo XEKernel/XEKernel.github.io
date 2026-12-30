@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2026-12-30 12:26 · 分支 main · HEAD 7e0bca6f · 本地领先 origin/main 1 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2026-12-30 23:55 · 分支 main · HEAD b1dbfda5 · 本地领先 origin/main 19 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -89,10 +89,10 @@
       <div class="row" style="align-items:center">
         <div style="font-size:13px;font-weight:700;color:#8a94a6">已验收　1 项</div>
         <div class="hl" style="padding:0">按 <b>R44</b>：只有开发者实机试过并确认的才算数。
-          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>26</b> 条。
+          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>32</b> 条。
             「写完了」和「做好了」是两件事，上面那条是前者。</span></div>
       </div>
-      <div class="bar" style="height:8px"><i style="width:3.7037037037037037%;background:#1e8449"></i></div>
+      <div class="bar" style="height:8px"><i style="width:3.0303030303030303%;background:#1e8449"></i></div>
     </div>
   </div>
 
@@ -305,21 +305,30 @@
         </div>
       </div>
       <div class="trow">
-        <div class="tid" style="color:#8a94a6">land-02</div>
+        <div class="tid" style="color:#f0ede8">land-02</div>
         <div class="tmain">
-          <div><b>第二刀：土地财政收储—一级开发—挂牌出让（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，可与 polish-01 / 蜂群并行发 GPT</span>
-            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div><b>第二刀：土地财政收储—一级开发—挂牌出让（已合入）</b> <span class="eta">🧪 代码已合 main · 待开发者实机验收（A27–A28）</span>
+            <span class="tag" style="border-color:#f0ede8;color:#f0ede8">已实现·待验收</span></div>
           <div class="goal">目标 · 圈地收储（接 TryAcquireLand 与占补平衡）→ 一级开发生地转熟地 → 年度额度挂牌出让与流拍再挂 + 自给率/债务/胜利 UI 反馈</div>
-          <div class="detail">提示词 docs/prompts/land-02-land-finance-reserve-01.md（含 -resume.md）；预建副本 D:/Jarvis/temp/gpt-land02-run/repo（分支 gpt/land-02），基线 coretest 380/0 全绿且 git 干净。与在跑 polish-01 和蜂群 Wave 4 文件零交叉（G101）。</div>
+          <div class="detail">GPT 分支 gpt/land-02（854f61d）已合入 main（merge 246943c）。合并版回归与窗口 land-smoke 全 PASS，10 张实机图干净。注意首次确认征收后全城切主动挂牌并清旧池，出让金不计税收自给率（G101）。</div>
         </div>
       </div>
       <div class="trow">
-        <div class="tid" style="color:#8a94a6">swarm-04</div>
+        <div class="tid" style="color:#f0ede8">swarm-04</div>
         <div class="tmain">
-          <div><b>蜂群 Wave 4 四泳道补强包（预建就绪）</b> <span class="eta">把预建目录 00-orchestrator.md 发给蜂群总控 AI</span>
-            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div><b>蜂群 Wave 4 四泳道补强包（已合入，部分缺陷转 fix-02）</b> <span class="eta">🧪 已合 main · 6 项视图/互斥缺陷修复中</span>
+            <span class="tag" style="border-color:#f0ede8;color:#f0ede8">已实现·待验收</span></div>
           <div class="goal">目标 · W4A 林荫行道树绿化 · W4B 官方活水示范图自动播种与选图含活水筛选 · W4C 白模目录手动摆楼 · W4D 发电厂/变电站落位电网连线</div>
-          <div class="detail">manifest tools/swarm/manifest-wave4.json；已预建 D:/Jarvis/swarm/wave4，4 个 lane 离线编译通过且基线 coretest 均 380/0、git 干净、提示词路径已渲染。与 polish-01 及 GPT land-02 三方隔离（G102）。</div>
+          <div class="detail">swarm/integrated（5d14745）已合入 main（merge b6e1371）。合并版 coretest 406/0、契约 9/9、10 冒烟 10/10（load 160 ms）。活水播种开新局真河渲染已通过；实机窗口新揪出的刷电/连线乱棍、目录为空、水务双开、选图卡片、树冠造型等已派 GPT fix-02（G103–G108）。</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">fix-02</div>
+        <div class="tmain">
+          <div><b>Wave 4 实机复核 6 项缺陷修复（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，发 GPT 修复（与 polish-01 文件隔离）</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · P0 刷电漏洞+连线乱棍 ERROR、白模目录为空 → P1 水务与 W4 工具互斥、选图卡片标题徽标与详情同步 → P2 树冠造型与按钮按下态</div>
+          <div class="detail">提示词 docs/prompts/fix-02-wave4-review-01.md（含 -resume.md）；预建副本 D:/Jarvis/temp/gpt-fix02-run/repo（分支 gpt/fix-02）。禁改在跑 polish-01 文件与 power_grid.cs，优先不改 GameRoot/WaterUtilityTool（G103–G108）。</div>
         </div>
       </div>
       <div class="trow">
@@ -328,7 +337,7 @@
           <div><b>内置地图自带水系配置</b> <span class="eta">发布前置 / 体验改善</span>
             <span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
           <div class="goal">目标 · 给内置 4 张测试图（或新增可玩内置图）补合理的 water.json 河流/湖水源与海平面关系</div>
-          <div class="detail">当前内置 4 张图无 water.json 河流源，洪峰/流域/取水菜单在无河图置灰；蜂群 Wave 4 的 W4B 已派单负责官方活水示范图自动播种与选图含水源筛选（不改原内置图哈希），后续可将优质图固化走 R43。</div>
+          <div class="detail">当前内置 4 张图无 water.json 河流源，洪峰/流域/取水菜单在无河图置灰；蜂群 Wave 4 的 W4B 官方活水示范图自动播种与选图含水源筛选已合入（🧪 待验收；卡片标题/徽标小瑕疵由 fix-02 修），内置 4 图本身仍无 water.json 河流源，后续可将优质图固化走 R43。</div>
         </div>
       </div>
       <div class="trow">
@@ -363,18 +372,18 @@
         <div class="detail">五总线 + 设置页滑条持久化与暂停闪避；4 个玩法 SFX；fluid-05 新增代码合成无缝循环雨声挂 Ambience 总线并随雨势变音量（电平数值验证通过，扬声器实听未验）</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>测试与闸门</b><span class="pct" style="color:#d2382c">coretest 380 组 0 失败 · 契约 9/9 · 10 冒烟 10/10 PASS</span></div>
+        <div class="ohead"><b>测试与闸门</b><span class="pct" style="color:#d2382c">coretest 406 组 0 失败 · 契约 9/9 · 10 冒烟 10/10 PASS</span></div>
         <div class="bar" style="height:5px"><i style="width:93%;background:#d2382c"></i></div>
-        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-29 本机实测）。load 最大帧 145 ms · i18n 中英各 1180 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
+        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 160 ms · i18n 中英各 1389 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">255 个 docs/md · gaps 102 条（✅11 / 🧪46 / 🟡30 / ⬜10）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">257 个 docs/md · gaps 108 条（✅12 / 🧪45 / 🟡36 / ⬜10）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
 
   <footer>
-    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 26 条）·
+    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 32 条）·
     <code>reports/2026-11-29-道路系统收尾.md</code>（RD 逐条）· <code>design/29-water.md</code> §4（水体 W 阶段表）·
     <code>gaps.md</code>（G 条目状态分布）· <code>assets/registry.json</code>（archetype 实时计数）<br>
     本页由 <code>python tools/build_progress.py</code> 生成：验收条数、RD 状态、批次状态徽章、水体 W 状态、coretest/i18n/hud-smoke 实测指标、registry 与 gaps 数字<b>全部从上述文档/文件实时解析</b>，不手写；配色读 <code>config/ui/theme.json</code>，直角、零外部依赖、双击即开。<br>
