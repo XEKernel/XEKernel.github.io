@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2026-12-29 23:43 · 分支 main · HEAD 567a91c5 · 与 origin/main 同步 · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2026-12-30 12:26 · 分支 main · HEAD 7e0bca6f · 本地领先 origin/main 1 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -305,12 +305,30 @@
         </div>
       </div>
       <div class="trow">
+        <div class="tid" style="color:#8a94a6">land-02</div>
+        <div class="tmain">
+          <div><b>第二刀：土地财政收储—一级开发—挂牌出让（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，可与 polish-01 / 蜂群并行发 GPT</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 圈地收储（接 TryAcquireLand 与占补平衡）→ 一级开发生地转熟地 → 年度额度挂牌出让与流拍再挂 + 自给率/债务/胜利 UI 反馈</div>
+          <div class="detail">提示词 docs/prompts/land-02-land-finance-reserve-01.md（含 -resume.md）；预建副本 D:/Jarvis/temp/gpt-land02-run/repo（分支 gpt/land-02），基线 coretest 380/0 全绿且 git 干净。与在跑 polish-01 和蜂群 Wave 4 文件零交叉（G101）。</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">swarm-04</div>
+        <div class="tmain">
+          <div><b>蜂群 Wave 4 四泳道补强包（预建就绪）</b> <span class="eta">把预建目录 00-orchestrator.md 发给蜂群总控 AI</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · W4A 林荫行道树绿化 · W4B 官方活水示范图自动播种与选图含活水筛选 · W4C 白模目录手动摆楼 · W4D 发电厂/变电站落位电网连线</div>
+          <div class="detail">manifest tools/swarm/manifest-wave4.json；已预建 D:/Jarvis/swarm/wave4，4 个 lane 离线编译通过且基线 coretest 均 380/0、git 干净、提示词路径已渲染。与 polish-01 及 GPT land-02 三方隔离（G102）。</div>
+        </div>
+      </div>
+      <div class="trow">
         <div class="tid" style="color:#8a94a6">M-RIVER</div>
         <div class="tmain">
           <div><b>内置地图自带水系配置</b> <span class="eta">发布前置 / 体验改善</span>
             <span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
           <div class="goal">目标 · 给内置 4 张测试图（或新增可玩内置图）补合理的 water.json 河流/湖水源与海平面关系</div>
-          <div class="detail">当前内置 4 张图无 water.json 河流源，洪峰/流域/取水菜单在无河图置灰；W3D 预设模板落地后可把优质模板固化为正式内置图（走 R43 发布流程）。</div>
+          <div class="detail">当前内置 4 张图无 water.json 河流源，洪峰/流域/取水菜单在无河图置灰；蜂群 Wave 4 的 W4B 已派单负责官方活水示范图自动播种与选图含水源筛选（不改原内置图哈希），后续可将优质图固化走 R43。</div>
         </div>
       </div>
       <div class="trow">
@@ -350,7 +368,7 @@
         <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-29 本机实测）。load 最大帧 145 ms · i18n 中英各 1180 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">247 个 docs/md · gaps 100 条（✅11 / 🧪44 / 🟡30 / ⬜10）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">255 个 docs/md · gaps 102 条（✅11 / 🧪46 / 🟡30 / ⬜10）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
