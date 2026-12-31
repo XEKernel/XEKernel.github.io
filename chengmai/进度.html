@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2026-12-30 23:55 · 分支 main · HEAD b1dbfda5 · 本地领先 origin/main 19 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2026-12-31 12:11 · 分支 main · HEAD 38c47709 · 本地领先 origin/main 1 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -325,10 +325,19 @@
       <div class="trow">
         <div class="tid" style="color:#8a94a6">fix-02</div>
         <div class="tmain">
-          <div><b>Wave 4 实机复核 6 项缺陷修复（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，发 GPT 修复（与 polish-01 文件隔离）</span>
+          <div><b>Wave 4 实机复核 6 项缺陷修复（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，发 GPT 修复（文件与 policy-03/polish-01 隔离）</span>
             <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
           <div class="goal">目标 · P0 刷电漏洞+连线乱棍 ERROR、白模目录为空 → P1 水务与 W4 工具互斥、选图卡片标题徽标与详情同步 → P2 树冠造型与按钮按下态</div>
-          <div class="detail">提示词 docs/prompts/fix-02-wave4-review-01.md（含 -resume.md）；预建副本 D:/Jarvis/temp/gpt-fix02-run/repo（分支 gpt/fix-02）。禁改在跑 polish-01 文件与 power_grid.cs，优先不改 GameRoot/WaterUtilityTool（G103–G108）。</div>
+          <div class="detail">提示词 docs/prompts/fix-02-wave4-review-01.md（含 -resume.md）；预建副本 D:/Jarvis/temp/gpt-fix02-run/repo（分支 gpt/fix-02）。禁改 polish-01 文件与 power_grid.cs，优先不改 GameRoot/WaterUtilityTool（G103–G108）。</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">policy-03</div>
+        <div class="tmain">
+          <div><b>第三刀：政策治理中心 + 邻避 NIMBY + 三种失败/输赢闭环（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，发 GPT 开发（可与 fix-02 并行）</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 片区范围+连续力度+可见滞后+民意副作用+冲突标红不阻止+12 次历史 · 邻避地价扣减与补偿/外运/工业缓冲三选一 · 破产/空城/满意度崩盘连续月门槛+提前预警+GameOver 三按钮与评级胜利卡</div>
+          <div class="detail">提示词 docs/prompts/policy-03-governance-nimby-failure-01.md（含 -resume.md）；预建副本 D:/Jarvis/temp/gpt-policy03-run/repo（分支 gpt/policy-03，基线 coretest 406/0 已实测全绿）。避开 fix-02 与 polish-01 全部文件（G109）。</div>
         </div>
       </div>
       <div class="trow">
@@ -377,7 +386,7 @@
         <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 160 ms · i18n 中英各 1389 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">257 个 docs/md · gaps 108 条（✅12 / 🧪45 / 🟡36 / ⬜10）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">259 个 docs/md · gaps 109 条（✅12 / 🧪46 / 🟡36 / ⬜10）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
