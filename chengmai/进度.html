@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2026-12-31 12:11 · 分支 main · HEAD 38c47709 · 本地领先 origin/main 1 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2026-12-31 23:14 · 分支 main · HEAD ade1194a · 本地领先 origin/main 1 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -341,6 +341,15 @@
         </div>
       </div>
       <div class="trow">
+        <div class="tid" style="color:#8a94a6">swarm-05</div>
+        <div class="tmain">
+          <div><b>超级蜂群 Wave 5 · 13 条并行泳道（总控与各泳道提示词已写好，预建中）</b> <span class="eta">预建根 E:/GoDot/swarm/wave5 · 就绪后发总控 00-orchestrator.md 并发派子 Agent</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · W5A 里程碑与城市史 · W5B 自动存档 5 槽轮转+自动驱动 · W5C 繁中/日/韩语言包 · W5D 新手引导 · W5E 全城搜索飞镜 · W5F 摄影模式 F10 · W5G F3 性能浮层 · W5H F8 城市报告 · W5I 季节粒子 · W5J 6–8 地标白模 · W5K F4 趋势小图 · W5L F1 操作手册 · W5M 法/西/俄语言包</div>
+          <div class="detail">主包 docs/prompts/swarm-05/ + tools/swarm/manifest-wave5.json（163 条全局禁改，与 polish-01/fix-02/policy-03 文件隔离，13 泳道所有权零重叠）；预建根放 E 盘（D 盘剩 47 GB 不够 13 条克隆）。按新规无 resume 单；Godot 槽位限流 3（G110）。</div>
+        </div>
+      </div>
+      <div class="trow">
         <div class="tid" style="color:#8a94a6">M-RIVER</div>
         <div class="tmain">
           <div><b>内置地图自带水系配置</b> <span class="eta">发布前置 / 体验改善</span>
@@ -386,7 +395,7 @@
         <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 160 ms · i18n 中英各 1389 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">259 个 docs/md · gaps 109 条（✅12 / 🧪46 / 🟡36 / ⬜10）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">274 个 docs/md · gaps 110 条（✅12 / 🧪47 / 🟡36 / ⬜10）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
