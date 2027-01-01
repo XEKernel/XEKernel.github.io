@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2026-12-31 23:56 · 分支 main · HEAD 9f68d273 · 本地领先 origin/main 2 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2027-01-01 08:32 · 分支 main · HEAD a818aa7a · 本地领先 origin/main 17 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -89,10 +89,10 @@
       <div class="row" style="align-items:center">
         <div style="font-size:13px;font-weight:700;color:#8a94a6">已验收　1 项</div>
         <div class="hl" style="padding:0">按 <b>R44</b>：只有开发者实机试过并确认的才算数。
-          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>32</b> 条。
+          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>44</b> 条。
             「写完了」和「做好了」是两件事，上面那条是前者。</span></div>
       </div>
-      <div class="bar" style="height:8px"><i style="width:3.0303030303030303%;background:#1e8449"></i></div>
+      <div class="bar" style="height:8px"><i style="width:2.2222222222222223%;background:#1e8449"></i></div>
     </div>
   </div>
 
@@ -341,12 +341,21 @@
         </div>
       </div>
       <div class="trow">
-        <div class="tid" style="color:#8a94a6">swarm-05</div>
+        <div class="tid" style="color:#f0ede8">swarm-05</div>
         <div class="tmain">
-          <div><b>超级蜂群 Wave 5 · 13 条并行泳道（已预建完成，可直接发总控并发派子 Agent）</b> <span class="eta">13 条泳道已就绪（D:/Jarvis/swarm/wave5）· 发渲染版 00-orchestrator.md 即可开跑</span>
+          <div><b>超级蜂群 Wave 5 · 13 条并行泳道（已合入，2 处红项与 4 项视觉缺陷转 fix-03）</b> <span class="eta">🧪 已合 main · 待开发者实机验收（部分项先别测，详见 fix-03）</span>
+            <span class="tag" style="border-color:#f0ede8;color:#f0ede8">已实现·待验收</span></div>
+          <div class="goal">目标 · W5A 里程碑与城市史 · W5B 自动存档 5 槽轮转+自动驱动 · W5C 繁中/日/韩语言包 · W5D 新手引导 · W5E 全城搜索飞镜 · W5F 摄影模式 F10 · W5G F3 性能浮层 · W5H F8 城市报告 · W5I 季节粒子 · W5J 7 地标白模 · W5K F4 趋势小图 · W5L F1 操作手册 · W5M 法/西/俄语言包</div>
+          <div class="detail">swarm/integrated（dfef80ff）已合入 main（merge 6e9401c）+ 49 个 .cs.uid（a818aa7）；7 地标模型平铺拷入 assets/models/buildings/<id>/ 并 --import 生成 28 缓存。E 盘实测：契约 9/9、lint 0、i18n 中英各 1591 差集 0、9/10 主线冒烟（load 216 ms 超 200 ms）、map-editor 7/7、asset/prefab/fluid/plansim/land 全 PASS；coretest 461 组 3 失败（6 新语各缺 202 新键，运行期回退简中）。红项与 W5I 粒子不可见/百科右栏窄条/教程条与导出 toast 被底栏遮/百科过时文案已派 fix-03（G111–G114）。</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#8a94a6">fix-03</div>
+        <div class="tmain">
+          <div><b>Wave 5 复核修复：六语补译 + load 200ms + 氛围粒子重做 + 三处 UI 布局（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，发 GPT 修复（与在跑的 fix-02/policy-03 文件隔离）</span>
             <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
-          <div class="goal">目标 · W5A 里程碑与城市史 · W5B 自动存档 5 槽轮转+自动驱动 · W5C 繁中/日/韩语言包 · W5D 新手引导 · W5E 全城搜索飞镜 · W5F 摄影模式 F10 · W5G F3 性能浮层 · W5H F8 城市报告 · W5I 季节粒子 · W5J 6–8 地标白模 · W5K F4 趋势小图 · W5L F1 操作手册 · W5M 法/西/俄语言包</div>
-          <div class="detail">主包 docs/prompts/swarm-05/ + tools/swarm/manifest-wave5.json（163 条全局禁改，与 polish-01/fix-02/policy-03 文件隔离，13 泳道所有权零重叠）；预建根 D:/Jarvis/swarm/wave5（D 盘 SSD，模型资产 junction 共享单份，110 秒 13 条全绿；E 盘是机械盘不做批量克隆）。按新规无 resume 单；Godot 槽位限流 3（G110）。</div>
+          <div class="goal">目标 · P0-1 6 语补齐 202 新键（coretest 461/0） · P0-2 load 最大帧 216→<200 ms（10 新图层延迟建 UI） · P0-3 W5I 氛围粒子重做绘制层（diff_pixels>0） · P1 百科右栏列宽 / 教程条与导出 toast 上移 / 百科过时文案</div>
+          <div class="detail">提示词 docs/prompts/fix-03-wave5-review-01.md（无 resume 单）；预建副本 D:/Jarvis/temp/gpt-fix03-run/repo（分支 gpt/fix-03，基线为合并 Wave5 后 main，已知 coretest 461/3 与 load 216 ms 两处基线红项）。不改 GameRoot/GameBoot/session.cs 与 Wave4 源码。</div>
         </div>
       </div>
       <div class="trow">
@@ -380,7 +389,7 @@
   <h2>其它维度</h2>
   
       <div class="orow">
-        <div class="ohead"><b>资产（建筑/道路件/桥/车辆/植被/小物件）</b><span class="pct" style="color:#d2382c">registry 131 条（whole 115 / composed 16，多数 🧪 待验收）</span></div>
+        <div class="ohead"><b>资产（建筑/道路件/桥/车辆/植被/小物件）</b><span class="pct" style="color:#d2382c">registry 138 条（whole 122 / composed 16，多数 🧪 待验收）</span></div>
         <div class="bar" style="height:5px"><i style="width:86%;background:#d2382c"></i></div>
         <div class="detail">数据源：assets/registry.json 实时计数。含村庄/镇级/城市多层住宅、学校医疗市政公共白模、11+ 车型与特种车、5 树种 4 灌木 4 农田与大量 L3 场地摆件；余：R88 后续中式白模批次（W3C 已派）、R45 图集口径整理与建模观感人工抽查</div>
       </div>
@@ -390,18 +399,18 @@
         <div class="detail">五总线 + 设置页滑条持久化与暂停闪避；4 个玩法 SFX；fluid-05 新增代码合成无缝循环雨声挂 Ambience 总线并随雨势变音量（电平数值验证通过，扬声器实听未验）</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>测试与闸门</b><span class="pct" style="color:#d2382c">coretest 406 组 0 失败 · 契约 9/9 · 10 冒烟 10/10 PASS</span></div>
+        <div class="ohead"><b>测试与闸门</b><span class="pct" style="color:#d2382c">coretest 340 组 0 失败 · 契约 9/9 · 10 冒烟 9/10 PASS</span></div>
         <div class="bar" style="height:5px"><i style="width:93%;background:#d2382c"></i></div>
-        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 160 ms · i18n 中英各 1389 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
+        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 216 ms · i18n 中英各 1591 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">274 个 docs/md · gaps 110 条（✅12 / 🧪47 / 🟡36 / ⬜10）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">275 个 docs/md · gaps 114 条（✅12 / 🧪47 / 🟡40 / ⬜10）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
 
   <footer>
-    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 32 条）·
+    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 44 条）·
     <code>reports/2026-11-29-道路系统收尾.md</code>（RD 逐条）· <code>design/29-water.md</code> §4（水体 W 阶段表）·
     <code>gaps.md</code>（G 条目状态分布）· <code>assets/registry.json</code>（archetype 实时计数）<br>
     本页由 <code>python tools/build_progress.py</code> 生成：验收条数、RD 状态、批次状态徽章、水体 W 状态、coretest/i18n/hud-smoke 实测指标、registry 与 gaps 数字<b>全部从上述文档/文件实时解析</b>，不手写；配色读 <code>config/ui/theme.json</code>，直角、零外部依赖、双击即开。<br>
