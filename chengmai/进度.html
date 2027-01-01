@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2027-01-01 21:01 · 分支 main · HEAD aed6be7a · 本地领先 origin/main 3 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2027-01-01 21:12 · 分支 main · HEAD 79040cdd · 本地领先 origin/main 1 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -368,21 +368,30 @@
         </div>
       </div>
       <div class="trow">
+        <div class="tid" style="color:#8a94a6">release-prep-01</div>
+        <div class="tmain">
+          <div><b>发布就绪第一单：HUD 68 行收口 + 内置地图水系（GPT 派工包已预建）</b> <span class="eta">提示词与预建副本就绪，发 GPT 开发（G116–G117）</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · P0 HUD 剩余 68 行：真实字段优先 / 无后端改诚实口径（八语），--hud-smoke unsupported 68→0、total_rows=125 不变；P1 内置水系地图（优先新增官方预设图 + 生成脚本），开新局 Inlets>0、取水/流域/洪峰可用</div>
+          <div class="detail">提示词 docs/prompts/release-prep-01-hud-river.md（无 resume 单）；预建副本 D:/Jarvis/temp/gpt-release-prep-01-run/repo（分支 gpt/release-prep-01）。基线 coretest 474/0、hud filled=57/unsupported=68、契约 9/9、10 冒烟 10/10。</div>
+        </div>
+      </div>
+      <div class="trow">
         <div class="tid" style="color:#8a94a6">M-RIVER</div>
         <div class="tmain">
-          <div><b>内置地图自带水系配置</b> <span class="eta">发布前置 / 体验改善</span>
-            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
-          <div class="goal">目标 · 给内置 4 张测试图（或新增可玩内置图）补合理的 water.json 河流/湖水源与海平面关系</div>
-          <div class="detail">当前内置 4 张图无 water.json 河流源，洪峰/流域/取水菜单在无河图置灰；蜂群 Wave 4 的 W4B 官方活水示范图自动播种与选图含水源筛选已合入（🧪 待验收；卡片标题/徽标小瑕疵由 fix-02 修），内置 4 图本身仍无 water.json 河流源，后续可将优质图固化走 R43。</div>
+          <div><b>内置地图自带水系配置（已并入 release-prep-01 P1）</b> <span class="eta">已派单：GPT release-prep-01 P1</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 给内置图或新增官方可玩预设图补合法 water.json（河/湖/泉源 + 海平面关系），开新局后取水/流域/洪峰不再置灰</div>
+          <div class="detail">内置 4 图（config/maps/test_*）只有 height/meta/preview/surface，无 water.json；W4B 官方活水示范图属另一套播种机制。已写入 docs/prompts/release-prep-01-hud-river.md P1（优先新增预设图 + 生成脚本），预建副本 D:/Jarvis/temp/gpt-release-prep-01-run/repo。</div>
         </div>
       </div>
       <div class="trow">
         <div class="tid" style="color:#8a94a6">HUD-68</div>
         <div class="tmain">
-          <div><b>HUD 剩余 68 行面板真值</b> <span class="eta">fluid-07 先补其中水系/水质/排涝诊断数行</span>
-            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">未开工</span></div>
-          <div class="goal">目标 · 剩余 unsupported 行接真实后端或替换为诚实可解释的口径，消灭误导性 —</div>
-          <div class="detail">plan.md §七 实测 hud-smoke filled=57/125（unsupported=68）。水侧 5 行已进 fluid-07 P1，其它主题按后端真实字段逐批接，不接无后端的假数字。</div>
+          <div><b>HUD 剩余 68 行面板真值（已并入 release-prep-01 P0）</b> <span class="eta">已派单：GPT release-prep-01 P0</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 68 个 unsupported 行先穷尽真实公开字段，确无后端的改诚实可解释口径（八语 i18n），消灭误导性 —；--hud-smoke unsupported→0、total_rows=125 不变</div>
+          <div class="detail">实测 --hud-smoke filled=57/125（unsupported=68，21 个面板）；已写入 docs/prompts/release-prep-01-hud-river.md P0（含 68 行分组清单、禁改 GameRoot.RunHudSmoke 断言），预建副本 D:/Jarvis/temp/gpt-release-prep-01-run/repo。</div>
         </div>
       </div>
       <div class="trow">
@@ -413,7 +422,7 @@
         <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 138 ms · i18n 中英各 962 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">277 个 docs/md · gaps 115 条（✅12 / 🧪58 / 🟡30 / ⬜10）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">278 个 docs/md · gaps 117 条（✅12 / 🧪58 / 🟡32 / ⬜10）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
