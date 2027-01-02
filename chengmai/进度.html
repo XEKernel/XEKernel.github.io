@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2027-01-02 20:29 · 分支 main · HEAD 7e69ba98 · 本地领先 origin/main 7 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2027-01-02 20:41 · 分支 main · HEAD 99330b45 · 本地领先 origin/main 1 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -422,6 +422,15 @@
         </div>
       </div>
       <div class="trow">
+        <div class="tid" style="color:#d2382c">replay-a3b</div>
+        <div class="tmain">
+          <div><b>方案 B 续作：A3 3b 分区布局器接入（GPT 进行中）</b> <span class="eta">🟡 已派 GPT（gpt/replay-a3b，基线 6a899f0）· 等交付</span>
+            <span class="tag" style="border-color:#d2382c;color:#d2382c">进行中</span></div>
+          <div class="goal">目标 · A3 3b：FarTenths>0 时 R 住宅走新布局器（FAR→层数 + 限高/TOD/年代默认 proto/日照间距/沿街），整合 main W3C 候选池与 res_* 新白模；FarTenths==0 旧路径与 main 778 组行为不变；补 3b 审计测试组</div>
+          <div class="detail">G122 第一优先；主单 docs/prompts/replay-a3b-layout-01.md；预建 D:/Jarvis/temp/gpt-replay-a3b-run/repo（分支 gpt/replay-a3b，基线 6a899f0，coretest 778/0）。验收：coretest ≥778 且新增 3b 组 0 失败、plansim natural_growth_after_open 绿、land/hud/map/gov/10 冒烟、契约 9/9、i18n 2005、FORMAT_VERSION=6。下一单 A7 2b 视图/地形/可达性。</div>
+        </div>
+      </div>
+      <div class="trow">
         <div class="tid" style="color:#c0392b">N10</div>
         <div class="tmain">
           <div><b>真 V3 旧档迁移链验证</b> <span class="eta">阻塞（不造假档）</span>
@@ -449,7 +458,7 @@
         <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 73 ms · i18n 中英各 962 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">302 个 docs/md · gaps 122 条（✅12 / 🧪64 / 🟡32 / ⬜9）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">303 个 docs/md · gaps 123 条（✅12 / 🧪64 / 🟡33 / ⬜9）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
