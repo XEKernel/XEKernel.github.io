@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2027-01-02 08:13 · 分支 main · HEAD 44022ae9 · 本地领先 origin/main 1 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2027-01-02 17:07 · 分支 main · HEAD 7f30720d · 本地领先 origin/main 8 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -89,10 +89,10 @@
       <div class="row" style="align-items:center">
         <div style="font-size:13px;font-weight:700;color:#8a94a6">已验收　1 项</div>
         <div class="hl" style="padding:0">按 <b>R44</b>：只有开发者实机试过并确认的才算数。
-          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>54</b> 条。
+          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>61</b> 条。
             「写完了」和「做好了」是两件事，上面那条是前者。</span></div>
       </div>
-      <div class="bar" style="height:8px"><i style="width:1.8181818181818181%;background:#1e8449"></i></div>
+      <div class="bar" style="height:8px"><i style="width:1.6129032258064515%;background:#1e8449"></i></div>
     </div>
   </div>
 
@@ -343,10 +343,10 @@
       <div class="trow">
         <div class="tid" style="color:#f0ede8">swarm-06</div>
         <div class="tmain">
-          <div><b>超级蜂群 Wave 6「城市之志」· 10 条并行泳道（已合入，待回归与实机复核）</b> <span class="eta">🧪 已合 main（merge 596cc55）· coretest 528/0 · 待全量回归与实机验收</span>
+          <div><b>超级蜂群 Wave 6「城市之志」· 10 条并行泳道（已合入，全量回归通过，待实机验收）</b> <span class="eta">🧪 已合 main（merge 596cc55）· coretest 529/0 · 窗口 load 10/10 · 待实机验收（A55–A59）</span>
             <span class="tag" style="border-color:#f0ede8;color:#f0ede8">已实现·待验收</span></div>
           <div class="goal">目标 · W6A 城脉日报 F6（月结头条+底部滚动条+历史面板）· W6B 成就 F7（24 项跨存档）· W6C 月结账本 F2 · W6D 导出中心 F12（JSON/CSV）· W6E 宜居指数 F5 · W6F 相册 F11 · W6G 镜湖/平川两张官方活水图 · W6H 地标白模二期 6 座 · W6I 城市年鉴（底左槽位#1）· W6J 地图海报（底左槽位#2）</div>
-          <div class="detail">提示词包 docs/prompts/swarm-06/（10 条 lane + 00-orchestrator + README）；静态清单 tools/swarm/manifest-wave6.json（i18n_files 扩到 8 个语言文件，新增键八语同落）；预建 D:/Jarvis/swarm/wave6（基线 3d01990，10 lane 139.6 s 就绪，共享模型 junction wave6-shared，合计 11.6 GiB）；总控提示词渲染版 D:/Jarvis/swarm/wave6/00-orchestrator.md。</div>
+          <div class="detail">提示词包 docs/prompts/swarm-06/（10 条 lane + 00-orchestrator + README）；静态清单 tools/swarm/manifest-wave6.json（i18n_files 扩到 8 个语言文件，新增键八语同落）；预建 D:/Jarvis/swarm/wave6（基线 3d01990，10 lane 139.6 s 就绪，共享模型 junction wave6-shared，合计 11.6 GiB）；总控提示词渲染版 D:/Jarvis/swarm/wave6/00-orchestrator.md。2027-01-02 主会话全量回归与窗口复核通过：coretest 529/0、契约 9/9、i18n 八语 2005、10 冒烟 10/10（load 100/70/82 ms）、窗口 load 10/10（峰值 108 ms、中位 97）、map-editor 7/7、专项全 PASS；A55–A59 待实机验收。</div>
         </div>
       </div>
       <div class="trow">
@@ -386,12 +386,12 @@
         </div>
       </div>
       <div class="trow">
-        <div class="tid" style="color:#8a94a6">release-prep-02</div>
+        <div class="tid" style="color:#f0ede8">release-prep-02</div>
         <div class="tmain">
-          <div><b>发布就绪第二单：真实窗口读档尖峰（G118）+ 砂石/土路专用 PBR 贴图（G41 收尾）</b> <span class="eta">🟡 已派 GPT（副本 D:/Jarvis/temp/gpt-release-prep-02-run，分支 gpt/release-prep-02），等交付</span>
-            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div><b>发布就绪第二单：真实窗口读档尖峰（G118）+ 砂石/土路专用 PBR 贴图（G41 收尾）</b> <span class="eta">🧪 已合 main（merge 95f3c9f）· coretest 529/0 · 窗口 load 10/10 峰值 108 ms · 待实机验收（A60/A61）</span>
+            <span class="tag" style="border-color:#f0ede8;color:#f0ede8">已实现·待验收</span></div>
           <div class="goal">目标 · P0-1 真实窗口 --load-smoke 10 次 ≥9 次 ≤200 ms、中位 ≤150 ms、无 >250 ms 帧、揭幕后 3 秒内亦 ≤200 ms（headless 保持 ≤110 ms，不改阈值/统计）；P0-2 砂石/土路专用 albedo/normal/orm 贴图（512² 无缝、脚本可复现）+ config 与 road_geometry 默认表同改去 approx，四路面可辨</div>
-          <div class="detail">提示词 docs/prompts/release-prep-02-window-load-road-textures-01.md（无 resume 单）。主会话 2027-01-02 早在 E 盘窗口 4/4 败（295/310/331/386 ms）、headless 热跑 103 ms、冷跑 235 ms（assets.models 冷读 41 s）；G41 现状 gravel/dirt 借用 base_road/base_concrete + 染色（approx）。PNG 被 .gitignore 忽略，需另交付到 D:/Jarvis/temp/gpt-release-prep-02/assets/materials/tex/ 由主会话拷入 E 盘 --import。</div>
+          <div class="detail">提示词 docs/prompts/release-prep-02-window-load-road-textures-01.md（无 resume 单，已标已交付勿重发）。GPT 分支 gpt/release-prep-02（头 93589d3，6 提交，28 文件 +727/−113）已合入 main（merge 95f3c9f）；6 张 PNG 拷入 E 盘 assets/materials/tex/ 并 gen_road_textures.py --init-import + --import 生成缓存。主会话合并版复测 ALL_OK：coretest 529/0、契约 9/9、i18n 八语 2005、10 冒烟 10/10（load 100/70/82 ms）、D 盘窗口 --load-smoke 10/10（82/82/95/96/97/97/98/98/99/108 ms，峰值 108、中位 97，新局 36–46 ms）、四路材质 normal=1 orm=1 无 approx=。G41/G118 改 🧪，A60/A61 待实机验收。</div>
         </div>
       </div>
       <div class="trow">
@@ -437,16 +437,16 @@
       <div class="orow">
         <div class="ohead"><b>测试与闸门</b><span class="pct" style="color:#d2382c">coretest 340 组 0 失败 · 契约 9/9 · 10 冒烟 10/10 PASS</span></div>
         <div class="bar" style="height:5px"><i style="width:93%;background:#d2382c"></i></div>
-        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 103 ms · i18n 中英各 962 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
+        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 100 ms · i18n 中英各 962 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">291 个 docs/md · gaps 120 条（✅12 / 🧪61 / 🟡33 / ⬜9）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">291 个 docs/md · gaps 120 条（✅12 / 🧪63 / 🟡31 / ⬜9）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
 
   <footer>
-    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 54 条）·
+    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 61 条）·
     <code>reports/2026-11-29-道路系统收尾.md</code>（RD 逐条）· <code>design/29-water.md</code> §4（水体 W 阶段表）·
     <code>gaps.md</code>（G 条目状态分布）· <code>assets/registry.json</code>（archetype 实时计数）<br>
     本页由 <code>python tools/build_progress.py</code> 生成：验收条数、RD 状态、批次状态徽章、水体 W 状态、coretest/i18n/hud-smoke 实测指标、registry 与 gaps 数字<b>全部从上述文档/文件实时解析</b>，不手写；配色读 <code>config/ui/theme.json</code>，直角、零外部依赖、双击即开。<br>
