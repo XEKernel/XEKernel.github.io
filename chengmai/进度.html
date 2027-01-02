@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2027-01-02 20:41 · 分支 main · HEAD 99330b45 · 本地领先 origin/main 1 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2027-01-02 21:23 · 分支 main · HEAD 43b38212 · 本地领先 origin/main 9 个提交（未推送） · 有未提交改动 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -89,10 +89,10 @@
       <div class="row" style="align-items:center">
         <div style="font-size:13px;font-weight:700;color:#8a94a6">已验收　1 项</div>
         <div class="hl" style="padding:0">按 <b>R44</b>：只有开发者实机试过并确认的才算数。
-          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>66</b> 条。
+          <span>目前 <code>docs/acceptance-log.md</code> §一 有 <b>1</b> 条、§二 待验收 <b>67</b> 条。
             「写完了」和「做好了」是两件事，上面那条是前者。</span></div>
       </div>
-      <div class="bar" style="height:8px"><i style="width:1.492537313432836%;background:#1e8449"></i></div>
+      <div class="bar" style="height:8px"><i style="width:1.4705882352941178%;background:#1e8449"></i></div>
     </div>
   </div>
 
@@ -422,10 +422,19 @@
         </div>
       </div>
       <div class="trow">
-        <div class="tid" style="color:#d2382c">replay-a3b</div>
+        <div class="tid" style="color:#d2382c">swarm-07</div>
         <div class="tmain">
-          <div><b>方案 B 续作：A3 3b 分区布局器接入（GPT 进行中）</b> <span class="eta">🟡 已派 GPT（gpt/replay-a3b，基线 6a899f0）· 等交付</span>
+          <div><b>超级蜂群 Wave 7「方案 B 收尾」8 泳道（已预建，待交付）</b> <span class="eta">🟡 已预建 D:/Jarvis/swarm/wave7 · 等蜂群交付后合并验收</span>
             <span class="tag" style="border-color:#d2382c;color:#d2382c">进行中</span></div>
+          <div class="goal">目标 · W7A A0 里程碑规则 / W7B A7 视图接线+可达性 / W7C A5 财政土地政策+月结字段 / W7D A6 水设施+NIMBY / W7E A4 就业成本 / W7F A1 provider / W7G A2 OD 交通 / W7H lint 收口</div>
+          <div class="detail">G122 方案 B 延后项一次交蜂群收尾（GPT 额度用尽）。提示词包 docs/prompts/swarm-07/；清单 tools/swarm/manifest-wave7.json；预建 D:/Jarvis/swarm/wave7（8 lane，共享模型 junction 复用 wave6-shared）。验收：并入 main 后 coretest >=799 且 0 失败、契约 9/9、i18n 八语同步、load <200ms、10 冒烟全过。</div>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="tid" style="color:#f0ede8">replay-a3b</div>
+        <div class="tmain">
+          <div><b>方案 B 续作：A3 3b 分区布局器接入（已合入待验收）</b> <span class="eta">🧪 已合 main（merge c927d26，分支头 39ff5bb）· coretest 799/0 · 待实机验收 A67</span>
+            <span class="tag" style="border-color:#f0ede8;color:#f0ede8">已实现·待验收</span></div>
           <div class="goal">目标 · A3 3b：FarTenths>0 时 R 住宅走新布局器（FAR→层数 + 限高/TOD/年代默认 proto/日照间距/沿街），整合 main W3C 候选池与 res_* 新白模；FarTenths==0 旧路径与 main 778 组行为不变；补 3b 审计测试组</div>
           <div class="detail">G122 第一优先；主单 docs/prompts/replay-a3b-layout-01.md；预建 D:/Jarvis/temp/gpt-replay-a3b-run/repo（分支 gpt/replay-a3b，基线 6a899f0，coretest 778/0）。验收：coretest ≥778 且新增 3b 组 0 失败、plansim natural_growth_after_open 绿、land/hud/map/gov/10 冒烟、契约 9/9、i18n 2005、FORMAT_VERSION=6。下一单 A7 2b 视图/地形/可达性。</div>
         </div>
@@ -455,16 +464,16 @@
       <div class="orow">
         <div class="ohead"><b>测试与闸门</b><span class="pct" style="color:#d2382c">coretest 340 组 0 失败 · 契约 9/9 · 10 冒烟 10/10 PASS</span></div>
         <div class="bar" style="height:5px"><i style="width:93%;background:#d2382c"></i></div>
-        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 73 ms · i18n 中英各 962 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
+        <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 66 ms · i18n 中英各 962 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">303 个 docs/md · gaps 123 条（✅12 / 🧪64 / 🟡33 / ⬜9）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">313 个 docs/md · gaps 125 条（✅12 / 🧪65 / 🟡34 / ⬜9）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
 
   <footer>
-    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 66 条）·
+    数据出处：<code>plan.md</code> §七（批次状态与实测基线指标段）· <code>acceptance-log.md</code>（§一 已验收 1 条 / §二 待验收队列 67 条）·
     <code>reports/2026-11-29-道路系统收尾.md</code>（RD 逐条）· <code>design/29-water.md</code> §4（水体 W 阶段表）·
     <code>gaps.md</code>（G 条目状态分布）· <code>assets/registry.json</code>（archetype 实时计数）<br>
     本页由 <code>python tools/build_progress.py</code> 生成：验收条数、RD 状态、批次状态徽章、水体 W 状态、coretest/i18n/hud-smoke 实测指标、registry 与 gaps 数字<b>全部从上述文档/文件实时解析</b>，不手写；配色读 <code>config/ui/theme.json</code>，直角、零外部依赖、双击即开。<br>
