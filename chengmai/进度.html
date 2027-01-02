@@ -72,7 +72,7 @@
 <body><div class="wrap">
 
   <h1>城脉 v2 · 开发进度</h1>
-  <div class="meta">更新于 2027-01-02 17:11 · 分支 main · HEAD afb5b341 · 本地领先 origin/main 1 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
+  <div class="meta">更新于 2027-01-02 18:25 · 分支 main · HEAD dd9d236e · 本地领先 origin/main 2 个提交（未推送） · 工作区干净 · 目标里程碑 <b>V0 村庄实机验收</b> → 本体完整 V3</div>
 
   <div class="hero">
     <div class="row">
@@ -413,12 +413,12 @@
         </div>
       </div>
       <div class="trow">
-        <div class="tid" style="color:#c0392b">merge-third</div>
+        <div class="tid" style="color:#8a94a6">third-replay</div>
         <div class="tmain">
-          <div><b>朋友分支 origin/third 评估（CV-cooperation A0–A7 后端补齐快照）</b> <span class="eta">🟡 已评估 · 未合入 · 待用户拍板（24 冲突文件/101 块；FORMAT_VERSION 6 vs 7 硬矛盾）</span>
-            <span class="tag" style="border-color:#c0392b;color:#c0392b">阻塞</span></div>
-          <div class="goal">目标 · 评估 origin/third（906ed15）与 main（3bc5da1）的冲突与可合性；在用户拍板前不合入 main、不推送</div>
-          <div class="detail">D 盘 scratch 预演：24 冲突文件 101 冲突块（main 1,295 行 vs third 2,894 行）+ 21 个自动合并语义复核；third FormatVersion=7 与 main 6 冲突且 RoadTests 断言自相矛盾；third GameBoot 依赖 8 个 main 缺失 API；third 复活 milestones.cs 与 Wave 5 MilestoneStore 并存；选项见 docs/gaps.md G121 与 docs/NEXT.md 第 88 条。</div>
+          <div><b>third 方案 B：A0–A7 后端缺口逐系统重放（Phase 0 完成，Phase 2 开工）</b> <span class="eta">🟡 方案 B 执行中 · Phase 0 八域盘点完成 · Phase 1 进行中 · Phase 2 A0/A7(2a) 已开工 · 待用户确认 5 项</span>
+            <span class="tag" style="border-color:#8a94a6;color:#8a94a6">待开工</span></div>
+          <div class="goal">目标 · 以 origin/third（f51cc9f）的 backend gap + traceability 为纲、以 main 为基线，逐系统重放 A0–A7；不整体 merge、不 theirs 覆盖；FORMAT_VERSION=6、不复活 milestones.cs、main 现有功能/测试只增不减；Phase 1–6 每轮全量门禁后合入 main</div>
+          <div class="detail">Phase 0 报告：D:/Jarvis/temp/third-replay/out/domain-A{0..7}.md（8 域）；24 冲突文件/101 块（main 1,295 行 vs third 2,894 行）+ 17 个 auto-merge 语义复核文件；预计 coretest 529→约 740–790 组、生产 +12k–15k 行（多轮 Phase 2–6）。计划/裁决（ClockConfig 方案 B、PlanSim 唯一、保 main use_code/N82/land-02/policy-03、A5 方案 R、A6 Tier1/2、A7 2a→2b）与待确认 D1–D5 见 docs/replay-third-plan.md；G121 改 Phase B 执行中，NEXT 89。</div>
         </div>
       </div>
       <div class="trow">
@@ -449,7 +449,7 @@
         <div class="detail">数据源：docs/plan.md §七 基线实测核验段（2026-12-30 本机实测）。load 最大帧 100 ms · i18n 中英各 962 键差集 0 · --hud-smoke filled=57/125（unsupported=68）PASS · map/asset 编辑器冒烟与 fluid-smoke 均 PASS</div>
       </div>
       <div class="orow">
-        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">291 个 docs/md · gaps 121 条（✅12 / 🧪63 / 🟡32 / ⬜9）</span></div>
+        <div class="ohead"><b>文档与缺口台账</b><span class="pct" style="color:#1e8449">302 个 docs/md · gaps 121 条（✅12 / 🧪63 / 🟡32 / ⬜9）</span></div>
         <div class="bar" style="height:5px"><i style="width:100%;background:#1e8449"></i></div>
         <div class="detail">数据源：docs/ 下 Markdown 实时计数与 docs/gaps.md 状态列统计。lint_docs rc=0；gaps 大量 🧪 表示代码已实现并待开发者实机验收（R44）</div>
       </div>
